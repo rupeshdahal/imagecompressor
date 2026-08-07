@@ -581,18 +581,6 @@
 
 <body class="bg-gray-50 text-gray-900 font-sans min-h-screen">
 
-    {{-- BeginnerSoft Promo Top Bar --}}
-    <div class="bg-gradient-to-r from-violet-600 via-indigo-600 to-purple-700 text-white py-2 px-4 text-center text-xs sm:text-sm font-medium shadow-inner relative z-50 flex items-center justify-center gap-2 flex-wrap">
-        <span class="inline-flex items-center gap-1 bg-white/20 backdrop-blur-md text-white font-extrabold px-2.5 py-0.5 rounded-full text-[11px] uppercase tracking-wider">
-            🔥 Exclusive Offer
-        </span>
-        <span>Need custom software or web app development at a discounted price?</span>
-        <a href="https://beginnersoft.com" target="_blank" rel="noopener noreferrer" class="underline font-bold text-amber-300 hover:text-white transition-colors inline-flex items-center gap-1">
-            Build with BeginnerSoft.com
-            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25"/></svg>
-        </a>
-    </div>
-
     {{-- Navigation --}}
     <nav class="bg-gradient-to-r from-gray-900 via-indigo-950 to-gray-900 border-b border-indigo-800/40 sticky top-0 z-50 shadow-lg">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -622,40 +610,17 @@
     </nav>
 
     {{-- Hero Section --}}
-    <header class="hero-bg pt-10 pb-6 sm:pt-14 sm:pb-8">
+    <header class="hero-bg pt-6 pb-4 sm:pt-8 sm:pb-5">
         <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <div class="inline-flex items-center gap-2 bg-brand-50 text-brand-700 text-sm font-medium px-4 py-1.5 rounded-full mb-4 animate-slide-down">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
-                100% Free · No Signup · 7 Powerful Tools
+            <div class="inline-flex items-center gap-1.5 bg-brand-50 text-brand-700 text-xs sm:text-sm font-semibold px-3.5 py-1 rounded-full mb-3 shadow-sm border border-brand-100">
+                ⚡ 100% Free · No Signup · Unlimited Usage
             </div>
-            {{-- Social proof --}}
-            <div class="flex items-center justify-center gap-2 mb-5 animate-slide-down">
-                <div class="flex items-center gap-0.5">
-                    @for($i=0;$i<5;$i++)<svg class="w-4 h-4 text-yellow-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>@endfor
-                </div>
-                <span class="text-sm font-semibold text-gray-700">4.8/5</span>
-                <span class="text-sm text-gray-400">·</span>
-                <span class="text-sm text-gray-500">4,200+ happy users</span>
-                <span class="text-sm text-gray-400">·</span>
-                <span class="text-sm text-gray-500">4.2M+ images compressed</span>
-            </div>
-            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight mb-5">
-                Compress Images
-                <span class="gradient-text">Online Free</span>
+            <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight mb-3">
+                Compress Images <span class="gradient-text">Online Free</span>
             </h1>
-            <p class="text-lg sm:text-xl text-gray-500 max-w-2xl mx-auto leading-relaxed mb-6">
-                <strong class="text-gray-700">Reduce JPG, PNG &amp; WebP up to 90% smaller</strong> — plus convert formats, resize, add watermarks, batch compress &amp; convert Image ↔ PDF. Free, no signup, no limits.
+            <p class="text-base sm:text-lg text-gray-500 max-w-xl mx-auto leading-relaxed">
+                Reduce JPG, PNG &amp; WebP file sizes <strong class="text-gray-700">up to 90% smaller</strong> in seconds. Free, instant, and 100% private.
             </p>
-            {{-- Quick tool pills --}}
-            <div class="flex flex-wrap justify-center gap-2 text-xs font-semibold">
-                <a href="#compress" class="bg-brand-100 text-brand-700 px-3 py-1.5 rounded-full hover:bg-brand-200 transition-colors">🗜️ Compress</a>
-                <a href="#convert" class="bg-purple-100 text-purple-700 px-3 py-1.5 rounded-full hover:bg-purple-200 transition-colors">🔄 Convert</a>
-                <a href="#batch" class="bg-blue-100 text-blue-700 px-3 py-1.5 rounded-full hover:bg-blue-200 transition-colors">📦 Batch ZIP</a>
-                <a href="#resize" class="bg-orange-100 text-orange-700 px-3 py-1.5 rounded-full hover:bg-orange-200 transition-colors">↔ Resize</a>
-                <a href="#tools" class="bg-pink-100 text-pink-700 px-3 py-1.5 rounded-full hover:bg-pink-200 transition-colors">🖊️ Watermark</a>
-                <a href="#tools" class="bg-red-100 text-red-700 px-3 py-1.5 rounded-full hover:bg-red-200 transition-colors">📄 Image→PDF</a>
-                <a href="#tools" class="bg-indigo-100 text-indigo-700 px-3 py-1.5 rounded-full hover:bg-indigo-200 transition-colors">🖼️ PDF→Image</a>
-            </div>
         </div>
     </header>
 
