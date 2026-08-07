@@ -41,6 +41,27 @@
                 "priceCurrency": "USD",
                 "availability": "https://schema.org/InStock"
             }
+        },
+        {
+            "@type": "FAQPage",
+            "mainEntity": [
+                {
+                    "@type": "Question",
+                    "name": "Why should I compress WebP images?",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "Compressing WebP images reduces page load time, saves server bandwidth, and improves Google Core Web Vitals (LCP scores)."
+                    }
+                },
+                {
+                    "@type": "Question",
+                    "name": "Does WebP compression reduce visual quality?",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "CompresslyPro optimizes WebP files using advanced lossy and lossless algorithms that maintain visual crispness while eliminating redundant data."
+                    }
+                }
+            ]
         }
     ]
 }
@@ -81,6 +102,19 @@
     <div class="bg-white rounded-2xl border border-gray-200/60 shadow-sm p-8 sm:p-10 mb-10 prose max-w-none">
         <h2>Why Use WebP Compression?</h2>
         <p>WebP developed by Google provides superior lossy and lossless compression for images on the web. Further compressing WebP files removes redundant internal data and optimizes palette quality for ultra-fast LCP (Largest Contentful Paint) benchmarks.</p>
+    </div>
+
+    {{-- Related Tools & Guides --}}
+    <div class="bg-gradient-to-br from-gray-900 to-indigo-950 rounded-3xl p-8 sm:p-10 text-white shadow-xl">
+        <h3 class="text-xl font-bold mb-4">Related Tools &amp; Compression Guides</h3>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 text-sm">
+            <a href="{{ route('tool.compress.jpg') }}" class="p-4 bg-white/10 hover:bg-white/20 rounded-2xl transition-all font-semibold">JPG Compressor &rarr;</a>
+            <a href="{{ route('tool.convert') }}" class="p-4 bg-white/10 hover:bg-white/20 rounded-2xl transition-all font-semibold">Image Format Converter &rarr;</a>
+            <a href="{{ route('tool.resize') }}" class="p-4 bg-white/10 hover:bg-white/20 rounded-2xl transition-all font-semibold">Image Resizer &rarr;</a>
+            <a href="/blog/webp-vs-jpg-vs-png" class="p-4 bg-white/10 hover:bg-white/20 rounded-2xl transition-all font-semibold">WebP vs JPG vs PNG Guide &rarr;</a>
+            <a href="/blog/core-web-vitals-image-optimization" class="p-4 bg-white/10 hover:bg-white/20 rounded-2xl transition-all font-semibold">Core Web Vitals Guide &rarr;</a>
+            <a href="/blog/how-to-compress-images-for-web" class="p-4 bg-white/10 hover:bg-white/20 rounded-2xl transition-all font-semibold">Web Image Optimization &rarr;</a>
+        </div>
     </div>
 
 </div>

@@ -67,6 +67,27 @@
                     "text": "Preview the compressed image and click Download to save."
                 }
             ]
+        },
+        {
+            "@type": "FAQPage",
+            "mainEntity": [
+                {
+                    "@type": "Question",
+                    "name": "How do I compress a JPG file online for free?",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "Upload your JPG or JPEG image to CompresslyPro JPG Compressor, adjust the quality slider to your preferred setting (50-60% recommended), and click Download."
+                    }
+                },
+                {
+                    "@type": "Question",
+                    "name": "Can I compress a JPG image to 100KB or 200KB?",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "Yes, adjusting the quality slider allows you to reduce JPG file size to under 100KB or 200KB depending on initial image dimensions."
+                    }
+                }
+            ]
         }
     ]
 }
@@ -93,7 +114,7 @@
     {{-- Call to Action Card --}}
     <div class="bg-white rounded-3xl border-2 border-dashed border-brand-300 p-10 text-center mb-14 hover:border-brand-500 hover:shadow-lg transition-all">
         <div class="mx-auto w-20 h-20 bg-gradient-to-br from-brand-500 to-brand-700 rounded-3xl flex items-center justify-center mb-5 shadow-xl shadow-brand-500/25">
-            <svg class="w-10 h-10 text-white" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 001.5-1.5V6a1.5 1.5 0 00-1.5-1.5H3.75A1.5 1.5 0 002.25 6v12a1.5 1.5 0 001.5 1.5zm10.5-11.25h.008v.008h-.008V8.25zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z"/></svg>
+            <svg class="w-10 h-10 text-white" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 001.5-1.5V6a1.5 1.5 0 00-1.5-1.5H3.75A1.5 1.5 0 002.25 6v12a1.5 1.5 0 001.5 1.5zm10.5-11.25h.008v.008h-.008V8.25zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z"/></svg>
         </div>
         <h2 class="text-xl font-bold mb-2">Compress Your JPG Photo Now</h2>
         <p class="text-gray-500 mb-6 max-w-md mx-auto">Upload any .jpg or .jpeg photo up to 20 MB for instant server-side lossy compression.</p>
@@ -114,6 +135,19 @@
             <li><strong>50–60%:</strong> Standard web optimization. Achieves 60–80% size reduction.</li>
             <li><strong>30–45%:</strong> High compression for email newsletters and rapid mobile loading.</li>
         </ul>
+    </div>
+
+    {{-- Related Tools & Guides --}}
+    <div class="bg-gradient-to-br from-gray-900 to-indigo-950 rounded-3xl p-8 sm:p-10 text-white shadow-xl">
+        <h3 class="text-xl font-bold mb-4">Related Tools &amp; Compression Guides</h3>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 text-sm">
+            <a href="{{ route('tool.compress.webp') }}" class="p-4 bg-white/10 hover:bg-white/20 rounded-2xl transition-all font-semibold">WebP Compressor &rarr;</a>
+            <a href="{{ route('tool.convert') }}" class="p-4 bg-white/10 hover:bg-white/20 rounded-2xl transition-all font-semibold">Image Format Converter &rarr;</a>
+            <a href="{{ route('tool.resize') }}" class="p-4 bg-white/10 hover:bg-white/20 rounded-2xl transition-all font-semibold">Image Resizer &rarr;</a>
+            <a href="/blog/webp-vs-jpg-vs-png" class="p-4 bg-white/10 hover:bg-white/20 rounded-2xl transition-all font-semibold">WebP vs JPG vs PNG Guide &rarr;</a>
+            <a href="/blog/how-to-compress-images-for-web" class="p-4 bg-white/10 hover:bg-white/20 rounded-2xl transition-all font-semibold">Web Image Optimization Guide &rarr;</a>
+            <a href="/blog/image-seo-best-practices" class="p-4 bg-white/10 hover:bg-white/20 rounded-2xl transition-all font-semibold">Image SEO Best Practices &rarr;</a>
+        </div>
     </div>
 
 </div>

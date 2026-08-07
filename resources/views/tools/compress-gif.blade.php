@@ -41,6 +41,27 @@
                 "priceCurrency": "USD",
                 "availability": "https://schema.org/InStock"
             }
+        },
+        {
+            "@type": "FAQPage",
+            "mainEntity": [
+                {
+                    "@type": "Question",
+                    "name": "How do I reduce GIF file size online?",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "Upload your GIF file to CompresslyPro GIF Compressor, choose your preferred compression level, and click Download."
+                    }
+                },
+                {
+                    "@type": "Question",
+                    "name": "Does GIF compression preserve animation?",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "Yes, CompresslyPro preserves animation frame sequences while optimizing color palettes and reducing file weight."
+                    }
+                }
+            ]
         }
     ]
 }
@@ -81,6 +102,19 @@
     <div class="bg-white rounded-2xl border border-gray-200/60 shadow-sm p-8 sm:p-10 mb-10 prose max-w-none">
         <h2>How GIF Compression Works</h2>
         <p>GIF animations often contain large amounts of redundant color data across frames. By re-encoding color tables and optimizing frame diffs, GIF file size can be reduced dramatically while retaining full animation flow.</p>
+    </div>
+
+    {{-- Related Tools & Guides --}}
+    <div class="bg-gradient-to-br from-gray-900 to-indigo-950 rounded-3xl p-8 sm:p-10 text-white shadow-xl">
+        <h3 class="text-xl font-bold mb-4">Related Tools &amp; Compression Guides</h3>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 text-sm">
+            <a href="{{ route('tool.compress.jpg') }}" class="p-4 bg-white/10 hover:bg-white/20 rounded-2xl transition-all font-semibold">JPG Compressor &rarr;</a>
+            <a href="{{ route('tool.compress.webp') }}" class="p-4 bg-white/10 hover:bg-white/20 rounded-2xl transition-all font-semibold">WebP Compressor &rarr;</a>
+            <a href="{{ route('tool.convert') }}" class="p-4 bg-white/10 hover:bg-white/20 rounded-2xl transition-all font-semibold">Image Format Converter &rarr;</a>
+            <a href="/blog/best-image-formats-for-social-media" class="p-4 bg-white/10 hover:bg-white/20 rounded-2xl transition-all font-semibold">Social Media Image Formats &rarr;</a>
+            <a href="/blog/webp-vs-jpg-vs-png" class="p-4 bg-white/10 hover:bg-white/20 rounded-2xl transition-all font-semibold">WebP vs JPG vs PNG Guide &rarr;</a>
+            <a href="/blog/how-to-compress-images-for-web" class="p-4 bg-white/10 hover:bg-white/20 rounded-2xl transition-all font-semibold">Web Image Optimization &rarr;</a>
+        </div>
     </div>
 
 </div>
