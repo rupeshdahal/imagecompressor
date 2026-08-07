@@ -161,6 +161,18 @@
 
 <body class="bg-gray-50 text-gray-900 font-sans min-h-screen flex flex-col" x-data="{ mobileMenuOpen: false, toolsDropdownOpen: false }">
 
+    {{-- BeginnerSoft Promo Top Bar --}}
+    <div class="bg-gradient-to-r from-violet-600 via-indigo-600 to-purple-700 text-white py-2 px-4 text-center text-xs sm:text-sm font-medium shadow-inner relative z-50 flex items-center justify-center gap-2 flex-wrap">
+        <span class="inline-flex items-center gap-1 bg-white/20 backdrop-blur-md text-white font-extrabold px-2.5 py-0.5 rounded-full text-[11px] uppercase tracking-wider">
+            🔥 Exclusive Offer
+        </span>
+        <span>Need custom software or web app development at a discounted price?</span>
+        <a href="https://beginnersoft.com" target="_blank" rel="noopener noreferrer" class="underline font-bold text-amber-300 hover:text-white transition-colors inline-flex items-center gap-1">
+            Build with BeginnerSoft.com
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25"/></svg>
+        </a>
+    </div>
+
     {{-- Navigation --}}
     <nav class="bg-gradient-to-r from-gray-900 via-indigo-950 to-gray-900 border-b border-indigo-800/40 sticky top-0 z-50 shadow-lg">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -263,6 +275,32 @@
     <main class="flex-1">
         @yield('content')
     </main>
+
+    {{-- BeginnerSoft Custom Software Promo Banner --}}
+    <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 my-10 w-full">
+        <div class="relative bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 rounded-3xl p-8 sm:p-10 border border-indigo-500/30 shadow-2xl overflow-hidden group">
+            <div class="absolute -right-16 -top-16 w-64 h-64 bg-indigo-500/10 rounded-full blur-3xl group-hover:bg-indigo-500/20 transition-all"></div>
+            <div class="relative z-10 flex flex-col md:flex-row items-center justify-between gap-8 text-center md:text-left">
+                <div class="space-y-3 max-w-2xl">
+                    <div class="inline-flex items-center gap-2 bg-gradient-to-r from-amber-400/20 to-amber-500/20 border border-amber-400/30 text-amber-300 text-xs font-bold px-3.5 py-1 rounded-full">
+                        ✨ Partner Offer · Build Any Software
+                    </div>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+                        Build Custom Web Apps &amp; Software at Discounted Prices
+                    </h2>
+                    <p class="text-indigo-200/80 text-sm sm:text-base leading-relaxed">
+                        Transform your ideas into high-performance web applications, mobile apps, SaaS products &amp; enterprise software with <strong>BeginnerSoft</strong> at exclusive discounted rates.
+                    </p>
+                </div>
+                <div class="flex-shrink-0">
+                    <a href="https://beginnersoft.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2.5 bg-gradient-to-r from-amber-500 via-orange-500 to-amber-600 hover:from-amber-400 hover:to-orange-500 text-slate-950 font-extrabold px-7 py-4 rounded-2xl shadow-xl shadow-amber-500/20 hover:scale-105 active:scale-95 transition-all text-base">
+                        Get Free Quote on BeginnerSoft
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25"/></svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
 
     {{-- Footer --}}
     <footer class="bg-gradient-to-r from-gray-900 via-indigo-950 to-gray-900 border-t border-indigo-800/40 pt-14 pb-6">
