@@ -1,10 +1,25 @@
-                            <button x-on:click="period = opt.value; applyFilters()"
-                                    :class="period === opt.value ? 'bg-brand-600 text-white border-brand-600' : 'bg-white dark:bg-gray-900 text-gray-700 dark:text-gray-300 border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-800'"
-                                    class="px-4 py-2 rounded-lg text-sm font-medium transition-all border"
-                                    x-text="opt.label">
-                            </button>
-                        </template>
-                        </div>
+@extends('layouts.admin')
+
+@section('title', 'Compression Reports – CompresslyPro Admin')
+@section('header-title', 'Compression Reports')
+
+@section('head')
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+@endsection
+
+@section('content')
+<div x-data="reportsPage()" x-init="initApp()" class="animate-slide-up">
+    {{-- Filters --}}
+    <div class="mb-6 space-y-3">
+        <div class="flex flex-wrap items-center gap-2">
+            <template x-for="opt in periodOptions" :key="opt.value">
+                <button x-on:click="period = opt.value; applyFilters()"
+                        :class="period === opt.value ? 'bg-brand-600 text-white border-brand-600' : 'bg-white dark:bg-gray-900 text-gray-700 dark:text-gray-300 border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-800'"
+                        class="px-4 py-2 rounded-lg text-sm font-medium transition-all border"
+                        x-text="opt.label">
+                </button>
+            </template>
+        </div>
 
                         <div class="flex flex-wrap items-center gap-2">
                             <select x-model="actionFilter" x-on:change="applyFilters()"
