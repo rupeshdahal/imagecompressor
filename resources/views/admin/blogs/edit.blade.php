@@ -1,7 +1,7 @@
 @extends('layouts.admin')
 
 @section('title', 'Edit Blog Article Studio – CompresslyPro Admin')
-@section('header-title', 'Edit Article Studio')
+@section('header-title', 'Edit Article Studio (Shadcn UI)')
 
 @section('content')
 <div x-data="blogStudio({
@@ -35,27 +35,27 @@
     </div>
 
     {{-- Header Bar --}}
-    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-2xl p-6 shadow-sm">
-        <div>
-            <a href="{{ route('admin.blogs.index') }}" class="text-xs font-bold text-brand-600 dark:text-brand-400 hover:underline inline-flex items-center gap-1 mb-1">
-                &larr; Back to Articles List
-            </a>
-            <h2 class="text-2xl font-extrabold text-gray-900 dark:text-gray-100">Edit Article #{{ $post->id }}</h2>
-            <p class="text-xs text-gray-500 dark:text-gray-400 mt-0.5">Modify article content, featured media, advanced SEO &amp; OpenGraph tags, and SERP preview.</p>
+    <x-ui.card class="p-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+                <a href="{{ route('admin.blogs.index') }}" class="text-xs font-bold text-brand-600 dark:text-brand-400 hover:underline inline-flex items-center gap-1 mb-1">
+                    &larr; Back to Articles List
+                </a>
+                <h2 class="text-2xl font-extrabold text-slate-900 dark:text-slate-100">Edit Article #{{ $post->id }}</h2>
+                <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Shadcn UI powered article editor with featured media, SERP preview, and taxonomy.</p>
+            </div>
+            <div class="flex items-center gap-3">
+                <span class="text-xs text-slate-400 font-medium" x-text="lastSavedText"></span>
+                <x-ui.button variant="outline" x-on:click="autoSave()" ::disabled="saving">
+                    <svg x-show="saving" class="animate-spin h-3.5 w-3.5 text-brand-500 mr-2" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg>
+                    <span>Auto-Save</span>
+                </x-ui.button>
+                <x-ui.button variant="brand" x-on:click="updateArticle()" ::disabled="saving">
+                    Update Article
+                </x-ui.button>
+            </div>
         </div>
-        <div class="flex items-center gap-3">
-            <span class="text-xs text-gray-400 font-medium" x-text="lastSavedText"></span>
-            <button type="button" x-on:click="autoSave()" :disabled="saving"
-                    class="px-4 py-2 rounded-xl border border-gray-300 dark:border-gray-700 text-xs font-bold hover:bg-gray-100 dark:hover:bg-gray-800 transition-all flex items-center gap-2">
-                <svg x-show="saving" class="animate-spin h-3.5 w-3.5 text-brand-500" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg>
-                <span>Auto-Save</span>
-            </button>
-            <button type="button" x-on:click="updateArticle()" :disabled="saving"
-                    class="bg-brand-600 hover:bg-brand-500 text-white font-bold px-5 py-2 rounded-xl shadow-lg shadow-brand-500/25 transition-all text-xs flex items-center gap-2">
-                Update Article
-            </button>
-        </div>
-    </div>
+    </x-ui.card>
 
     {{-- Main Studio Grid --}}
     <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
@@ -64,131 +64,122 @@
         <div class="lg:col-span-2 space-y-6">
 
             {{-- Title & Slug Card --}}
-            <div class="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-2xl p-6 shadow-sm space-y-4">
+            <x-ui.card class="p-6 space-y-4">
                 <div>
-                    <label class="block text-xs font-bold uppercase tracking-wider text-gray-500 dark:text-gray-400 mb-2">Article Title</label>
-                    <input type="text" x-model="title" x-on:input="generateSlug()"
-                           class="w-full bg-gray-50 dark:bg-gray-800/80 border border-gray-200 dark:border-gray-700 rounded-xl px-4 py-3 text-lg font-bold focus:outline-none focus:ring-2 focus:ring-brand-500">
+                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">Article Title</label>
+                    <x-ui.input type="text" x-model="title" x-on:input="generateSlug()" class="text-base font-bold h-12" />
                 </div>
 
                 <div>
                     <div class="flex items-center justify-between mb-1">
-                        <label class="block text-xs font-semibold text-gray-500">URL Slug</label>
+                        <label class="block text-xs font-semibold text-slate-500">URL Slug</label>
                         <a href="/blog/{{ $post->slug }}" target="_blank" class="text-[11px] font-mono text-brand-600 dark:text-brand-400 hover:underline" x-text="`View Live &rarr; https://compresslypro.com/blog/${slug}`"></a>
                     </div>
-                    <input type="text" x-model="slug"
-                           class="w-full bg-gray-50 dark:bg-gray-800/80 border border-gray-200 dark:border-gray-700 rounded-xl px-4 py-2 text-xs font-mono focus:outline-none focus:ring-2 focus:ring-brand-500">
+                    <x-ui.input type="text" x-model="slug" class="font-mono text-xs" />
                 </div>
-            </div>
+            </x-ui.card>
 
             {{-- Featured Media Section Card --}}
-            <div class="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-2xl p-6 shadow-sm space-y-4">
-                <h3 class="text-xs font-bold uppercase tracking-wider text-gray-500 dark:text-gray-400 flex items-center justify-between">
+            <x-ui.card class="p-6 space-y-4">
+                <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 flex items-center justify-between">
                     <span>Featured Media Cover Image</span>
-                    <span class="text-[10px] text-gray-400">URL / Asset Path</span>
+                    <span class="text-[10px] text-slate-400">URL / Asset Path</span>
                 </h3>
 
                 <div>
-                    <input type="text" x-model="featuredImage" placeholder="https://images.unsplash.com/photo-... or /images/banner.webp"
-                           class="w-full bg-gray-50 dark:bg-gray-800/80 border border-gray-200 dark:border-gray-700 rounded-xl px-4 py-2.5 text-xs font-mono focus:outline-none focus:ring-2 focus:ring-brand-500 mb-3">
+                    <x-ui.input type="text" x-model="featuredImage" placeholder="https://images.unsplash.com/photo-... or /images/banner.webp" class="font-mono text-xs mb-3" />
 
                     <template x-if="featuredImage">
-                        <div class="relative rounded-xl overflow-hidden border border-gray-200 dark:border-gray-800 max-h-48 bg-gray-100 dark:bg-gray-950 flex items-center justify-center">
+                        <div class="relative rounded-xl overflow-hidden border border-slate-200 dark:border-slate-800 max-h-48 bg-slate-100 dark:bg-slate-950 flex items-center justify-center">
                             <img :src="featuredImage" alt="Featured Cover" class="w-full h-48 object-cover">
                         </div>
                     </template>
                 </div>
-            </div>
+            </x-ui.card>
 
             {{-- WYSIWYG Editor Card --}}
-            <div class="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-2xl p-6 shadow-sm space-y-4">
-                <div class="flex items-center justify-between border-b border-gray-200 dark:border-gray-800 pb-3">
+            <x-ui.card class="p-6 space-y-4">
+                <div class="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-3">
                     <div class="flex items-center gap-2">
-                        <span class="text-xs font-bold uppercase tracking-wider text-gray-500">Editor</span>
-                        <span class="text-xs px-2 py-0.5 rounded-md bg-brand-50 dark:bg-brand-900/30 text-brand-700 dark:text-brand-300 font-bold" x-text="`~${readingTime} min read`"></span>
+                        <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Editor</span>
+                        <x-ui.badge variant="brand" x-text="`~${readingTime} min read`"></x-ui.badge>
                     </div>
                     
                     {{-- Segmented Mode Toggle --}}
-                    <div class="inline-flex p-1 bg-gray-100 dark:bg-gray-800 rounded-xl">
+                    <div class="inline-flex p-1 bg-slate-100 dark:bg-slate-800 rounded-xl">
                         <button type="button" x-on:click="activeTab = 'write'"
-                                :class="activeTab === 'write' ? 'bg-white dark:bg-gray-900 text-gray-900 dark:text-gray-100 shadow-sm' : 'text-gray-500 hover:text-gray-900 dark:hover:text-gray-100'"
+                                :class="activeTab === 'write' ? 'bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 shadow-sm' : 'text-slate-500 hover:text-slate-900 dark:hover:text-slate-100'"
                                 class="px-3 py-1 text-xs font-bold rounded-lg transition-all">Write</button>
                         <button type="button" x-on:click="activeTab = 'preview'"
-                                :class="activeTab === 'preview' ? 'bg-white dark:bg-gray-900 text-gray-900 dark:text-gray-100 shadow-sm' : 'text-gray-500 hover:text-gray-900 dark:hover:text-gray-100'"
+                                :class="activeTab === 'preview' ? 'bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 shadow-sm' : 'text-slate-500 hover:text-slate-900 dark:hover:text-slate-100'"
                                 class="px-3 py-1 text-xs font-bold rounded-lg transition-all">Preview</button>
                     </div>
                 </div>
 
                 {{-- Format Toolbar --}}
-                <div x-show="activeTab === 'write'" class="flex flex-wrap gap-1.5 p-2 bg-gray-50 dark:bg-gray-800/50 rounded-xl border border-gray-200 dark:border-gray-800 text-xs font-semibold">
-                    <button type="button" x-on:click="insertFormat('h2')" class="px-2.5 py-1 rounded hover:bg-gray-200 dark:hover:bg-gray-700 font-bold">H2</button>
-                    <button type="button" x-on:click="insertFormat('h3')" class="px-2.5 py-1 rounded hover:bg-gray-200 dark:hover:bg-gray-700 font-bold">H3</button>
-                    <button type="button" x-on:click="insertFormat('b')" class="px-2.5 py-1 rounded hover:bg-gray-200 dark:hover:bg-gray-700 font-extrabold">B</button>
-                    <button type="button" x-on:click="insertFormat('i')" class="px-2.5 py-1 rounded hover:bg-gray-200 dark:hover:bg-gray-700 italic">I</button>
-                    <button type="button" x-on:click="insertFormat('ul')" class="px-2.5 py-1 rounded hover:bg-gray-200 dark:hover:bg-gray-700">• List</button>
-                    <button type="button" x-on:click="insertFormat('quote')" class="px-2.5 py-1 rounded hover:bg-gray-200 dark:hover:bg-gray-700">“ Quote</button>
-                    <button type="button" x-on:click="insertFormat('code')" class="px-2.5 py-1 rounded hover:bg-gray-200 dark:hover:bg-gray-700 font-mono">&lt;/&gt;</button>
-                    <button type="button" x-on:click="insertFormat('link')" class="px-2.5 py-1 rounded hover:bg-gray-200 dark:hover:bg-gray-700 text-brand-600 dark:text-brand-400">🔗 Link</button>
+                <div x-show="activeTab === 'write'" class="flex flex-wrap gap-1.5 p-2 bg-slate-50 dark:bg-slate-800/50 rounded-xl border border-slate-200 dark:border-slate-800 text-xs font-semibold">
+                    <x-ui.button variant="ghost" size="sm" x-on:click="insertFormat('h2')">H2</x-ui.button>
+                    <x-ui.button variant="ghost" size="sm" x-on:click="insertFormat('h3')">H3</x-ui.button>
+                    <x-ui.button variant="ghost" size="sm" x-on:click="insertFormat('b')">B</x-ui.button>
+                    <x-ui.button variant="ghost" size="sm" x-on:click="insertFormat('i')">I</x-ui.button>
+                    <x-ui.button variant="ghost" size="sm" x-on:click="insertFormat('ul')">• List</x-ui.button>
+                    <x-ui.button variant="ghost" size="sm" x-on:click="insertFormat('quote')">“ Quote</x-ui.button>
+                    <x-ui.button variant="ghost" size="sm" x-on:click="insertFormat('code')">&lt;/&gt;</x-ui.button>
+                    <x-ui.button variant="ghost" size="sm" x-on:click="insertFormat('link')" class="text-brand-600 dark:text-brand-400">🔗 Link</x-ui.button>
                 </div>
 
                 {{-- Write Textarea --}}
                 <div x-show="activeTab === 'write'">
-                    <textarea x-model="content" x-on:input="calculateMetrics()" rows="16" required
-                              class="w-full bg-gray-50 dark:bg-gray-800/60 border border-gray-200 dark:border-gray-700 rounded-xl p-4 text-sm font-mono focus:outline-none focus:ring-2 focus:ring-brand-500 leading-relaxed"></textarea>
+                    <x-ui.textarea x-model="content" x-on:input="calculateMetrics()" rows="16" required class="font-mono text-sm leading-relaxed" />
                 </div>
 
                 {{-- Preview Box --}}
-                <div x-show="activeTab === 'preview'" class="p-6 bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl min-h-[350px] prose dark:prose-invert max-w-none">
-                    <div x-html="content || '<p class=\'text-gray-400 italic\'>No content...</p>'"></div>
+                <div x-show="activeTab === 'preview'" class="p-6 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl min-h-[350px] prose dark:prose-invert max-w-none">
+                    <div x-html="content || '<p class=\'text-slate-400 italic\'>No content...</p>'"></div>
                 </div>
 
-                <div class="flex items-center justify-between text-xs text-gray-400 pt-2 border-t border-gray-100 dark:border-gray-800">
+                <div class="flex items-center justify-between text-xs text-slate-400 pt-2 border-t border-slate-100 dark:border-slate-800">
                     <span x-text="`${wordCount} words`"></span>
                     <span x-text="`${characterCount} characters`"></span>
                 </div>
-            </div>
+            </x-ui.card>
 
             {{-- Advanced SEO & OpenGraph Section Card --}}
-            <div class="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-2xl p-6 shadow-sm space-y-4">
-                <h3 class="text-xs font-bold uppercase tracking-wider text-gray-500 dark:text-gray-400 border-b border-gray-200 dark:border-gray-800 pb-3">
+            <x-ui.card class="p-6 space-y-4">
+                <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 border-b border-slate-200 dark:border-slate-800 pb-3">
                     Advanced SEO &amp; OpenGraph Metadata
                 </h3>
 
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div>
-                        <label class="block text-xs font-semibold text-gray-500 mb-1">SEO Title Override (meta_title)</label>
-                        <input type="text" x-model="metaTitle" placeholder="Custom SERP title..."
-                               class="w-full bg-gray-50 dark:bg-gray-800/80 border border-gray-200 dark:border-gray-700 rounded-xl px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-brand-500">
+                        <label class="block text-xs font-semibold text-slate-500 mb-1">SEO Title Override (meta_title)</label>
+                        <x-ui.input type="text" x-model="metaTitle" placeholder="Custom SERP title..." />
                     </div>
 
                     <div>
-                        <label class="block text-xs font-semibold text-gray-500 mb-1">SEO Keywords (comma separated)</label>
-                        <input type="text" x-model="metaKeywords" placeholder="image compressor, webp, photo size..."
-                               class="w-full bg-gray-50 dark:bg-gray-800/80 border border-gray-200 dark:border-gray-700 rounded-xl px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-brand-500">
+                        <label class="block text-xs font-semibold text-slate-500 mb-1">SEO Keywords (comma separated)</label>
+                        <x-ui.input type="text" x-model="metaKeywords" placeholder="image compressor, webp, photo size..." />
                     </div>
                 </div>
 
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div>
-                        <label class="block text-xs font-semibold text-gray-500 mb-1">Canonical URL Override</label>
-                        <input type="text" x-model="canonicalUrl" placeholder="https://compresslypro.com/blog/..."
-                               class="w-full bg-gray-50 dark:bg-gray-800/80 border border-gray-200 dark:border-gray-700 rounded-xl px-3 py-2 text-xs font-mono focus:outline-none focus:ring-2 focus:ring-brand-500">
+                        <label class="block text-xs font-semibold text-slate-500 mb-1">Canonical URL Override</label>
+                        <x-ui.input type="text" x-model="canonicalUrl" placeholder="https://compresslypro.com/blog/..." class="font-mono text-xs" />
                     </div>
 
                     <div>
-                        <label class="block text-xs font-semibold text-gray-500 mb-1">Social OG Image URL (og_image)</label>
-                        <input type="text" x-model="ogImage" placeholder="https://.../og-cover.png"
-                               class="w-full bg-gray-50 dark:bg-gray-800/80 border border-gray-200 dark:border-gray-700 rounded-xl px-3 py-2 text-xs font-mono focus:outline-none focus:ring-2 focus:ring-brand-500">
+                        <label class="block text-xs font-semibold text-slate-500 mb-1">Social OG Image URL (og_image)</label>
+                        <x-ui.input type="text" x-model="ogImage" placeholder="https://.../og-cover.png" class="font-mono text-xs" />
                     </div>
                 </div>
-            </div>
+            </x-ui.card>
 
             {{-- Excerpt Card --}}
-            <div class="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-2xl p-6 shadow-sm space-y-2">
-                <label class="block text-xs font-bold uppercase tracking-wider text-gray-500 dark:text-gray-400">Article Excerpt</label>
-                <textarea x-model="excerpt" rows="3"
-                          class="w-full bg-gray-50 dark:bg-gray-800/80 border border-gray-200 dark:border-gray-700 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500"></textarea>
-            </div>
+            <x-ui.card class="p-6 space-y-2">
+                <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Article Excerpt</label>
+                <x-ui.textarea x-model="excerpt" rows="3" />
+            </x-ui.card>
 
         </div>
 
@@ -196,93 +187,91 @@
         <div class="space-y-6">
 
             {{-- Publish & Status Card --}}
-            <div class="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-2xl p-6 shadow-sm space-y-4">
-                <h3 class="text-sm font-extrabold text-gray-900 dark:text-gray-100 border-b border-gray-200 dark:border-gray-800 pb-3 flex items-center justify-between">
+            <x-ui.card class="p-6 space-y-4">
+                <h3 class="text-sm font-extrabold text-slate-900 dark:text-slate-100 border-b border-slate-200 dark:border-slate-800 pb-3 flex items-center justify-between">
                     <span>Publish Settings</span>
                     <span class="w-2.5 h-2.5 rounded-full" :class="status === 'published' ? 'bg-emerald-500' : 'bg-amber-500'"></span>
                 </h3>
 
                 <div>
-                    <label class="block text-xs font-semibold text-gray-500 mb-2">Status</label>
-                    <div class="grid grid-cols-3 gap-2 p-1 bg-gray-100 dark:bg-gray-800 rounded-xl text-xs font-bold">
-                        <button type="button" x-on:click="status = 'published'" :class="status === 'published' ? 'bg-white dark:bg-gray-900 text-emerald-600 dark:text-emerald-400 shadow-sm' : 'text-gray-500'" class="py-2 rounded-lg transition-all text-center">Published</button>
-                        <button type="button" x-on:click="status = 'draft'" :class="status === 'draft' ? 'bg-white dark:bg-gray-900 text-amber-600 dark:text-amber-400 shadow-sm' : 'text-gray-500'" class="py-2 rounded-lg transition-all text-center">Draft</button>
-                        <button type="button" x-on:click="status = 'scheduled'" :class="status === 'scheduled' ? 'bg-white dark:bg-gray-900 text-indigo-600 dark:text-indigo-400 shadow-sm' : 'text-gray-500'" class="py-2 rounded-lg transition-all text-center">Schedule</button>
+                    <label class="block text-xs font-semibold text-slate-500 mb-2">Status</label>
+                    <div class="grid grid-cols-3 gap-2 p-1 bg-slate-100 dark:bg-slate-800 rounded-xl text-xs font-bold">
+                        <button type="button" x-on:click="status = 'published'" :class="status === 'published' ? 'bg-white dark:bg-slate-900 text-emerald-600 dark:text-emerald-400 shadow-sm' : 'text-slate-500'" class="py-2 rounded-lg transition-all text-center">Published</button>
+                        <button type="button" x-on:click="status = 'draft'" :class="status === 'draft' ? 'bg-white dark:bg-slate-900 text-amber-600 dark:text-amber-400 shadow-sm' : 'text-slate-500'" class="py-2 rounded-lg transition-all text-center">Draft</button>
+                        <button type="button" x-on:click="status = 'scheduled'" :class="status === 'scheduled' ? 'bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-400 shadow-sm' : 'text-slate-500'" class="py-2 rounded-lg transition-all text-center">Schedule</button>
                     </div>
                 </div>
-            </div>
+            </x-ui.card>
 
             {{-- Taxonomy Card: Category & Topics --}}
-            <div class="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-2xl p-6 shadow-sm space-y-4">
-                <div class="flex items-center justify-between border-b border-gray-200 dark:border-gray-800 pb-3">
-                    <h3 class="text-sm font-extrabold text-gray-900 dark:text-gray-100">Taxonomy &amp; Topics</h3>
+            <x-ui.card class="p-6 space-y-4">
+                <div class="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-3">
+                    <h3 class="text-sm font-extrabold text-slate-900 dark:text-slate-100">Taxonomy &amp; Topics</h3>
                     <a href="{{ route('admin.categories.index') }}" target="_blank" class="text-[10px] text-brand-600 dark:text-brand-400 hover:underline">Manage CRUD &rarr;</a>
                 </div>
 
                 <div>
-                    <label class="block text-xs font-semibold text-gray-500 mb-2">Category (from DB)</label>
-                    <select x-model="category" class="w-full bg-gray-50 dark:bg-gray-800/80 border border-gray-200 dark:border-gray-700 rounded-xl px-4 py-2.5 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-brand-500">
+                    <label class="block text-xs font-semibold text-slate-500 mb-2">Category (from DB)</label>
+                    <x-ui.select x-model="category">
                         @foreach($categories as $cat)
                         <option value="{{ $cat->name }}">{{ $cat->name }}</option>
                         @endforeach
-                    </select>
+                    </x-ui.select>
                 </div>
 
                 <div>
-                    <label class="block text-xs font-semibold text-gray-500 mb-2">Select Topic Tags (from DB)</label>
+                    <label class="block text-xs font-semibold text-slate-500 mb-2">Select Topic Tags (from DB)</label>
                     <div class="flex flex-wrap gap-1.5">
                         @foreach($topics as $top)
                         <button type="button" x-on:click="toggleTag('{{ $top->name }}')"
-                                :class="topics.includes('{{ $top->name }}') ? 'bg-brand-600 text-white' : 'bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300 hover:bg-gray-200'"
+                                :class="topics.includes('{{ $top->name }}') ? 'bg-brand-600 text-white' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200'"
                                 class="px-2.5 py-1 rounded-full text-xs font-semibold transition-all">
                             <span>#{{ $top->name }}</span>
                         </button>
                         @endforeach
                     </div>
                 </div>
-            </div>
+            </x-ui.card>
 
             {{-- Author & Role Card --}}
-            <div class="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-2xl p-6 shadow-sm space-y-4">
-                <h3 class="text-sm font-extrabold text-gray-900 dark:text-gray-100 border-b border-gray-200 dark:border-gray-800 pb-3">Author Details</h3>
+            <x-ui.card class="p-6 space-y-4">
+                <h3 class="text-sm font-extrabold text-slate-900 dark:text-slate-100 border-b border-slate-200 dark:border-slate-800 pb-3">Author Details</h3>
 
                 <div>
-                    <label class="block text-xs font-semibold text-gray-500 mb-1">Author Name</label>
-                    <input type="text" x-model="authorName"
-                           class="w-full bg-gray-50 dark:bg-gray-800/80 border border-gray-200 dark:border-gray-700 rounded-xl px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-brand-500">
+                    <label class="block text-xs font-semibold text-slate-500 mb-1">Author Name</label>
+                    <x-ui.input type="text" x-model="authorName" />
                 </div>
 
                 <div>
-                    <label class="block text-xs font-semibold text-gray-500 mb-1">Author Role</label>
-                    <select x-model="authorRole" class="w-full bg-gray-50 dark:bg-gray-800/80 border border-gray-200 dark:border-gray-700 rounded-xl px-3 py-2 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-brand-500">
+                    <label class="block text-xs font-semibold text-slate-500 mb-1">Author Role</label>
+                    <x-ui.select x-model="authorRole">
                         <option value="SEO Specialist">SEO Specialist</option>
                         <option value="Senior Editor">Senior Editor</option>
                         <option value="Technical Lead">Technical Lead</option>
                         <option value="Guest Writer">Guest Writer</option>
-                    </select>
+                    </x-ui.select>
                 </div>
-            </div>
+            </x-ui.card>
 
             {{-- Live Google SERP Preview Card --}}
-            <div class="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-2xl p-6 shadow-sm space-y-3">
-                <h3 class="text-sm font-extrabold text-gray-900 dark:text-gray-100 border-b border-gray-200 dark:border-gray-800 pb-3 flex items-center justify-between">
+            <x-ui.card class="p-6 space-y-3">
+                <h3 class="text-sm font-extrabold text-slate-900 dark:text-slate-100 border-b border-slate-200 dark:border-slate-800 pb-3 flex items-center justify-between">
                     <span>Google SERP Preview</span>
-                    <span class="text-[10px] bg-blue-50 dark:bg-blue-900/40 text-blue-600 dark:text-blue-300 font-bold px-2 py-0.5 rounded">Live</span>
+                    <x-ui.badge variant="brand">Live</x-ui.badge>
                 </h3>
 
                 {{-- SERP Card --}}
-                <div class="p-4 bg-gray-50 dark:bg-gray-950 rounded-xl border border-gray-200 dark:border-gray-800 space-y-1">
-                    <p class="text-[11px] text-gray-600 dark:text-gray-400 font-mono truncate">https://compresslypro.com &rsaquo; blog &rsaquo; <span x-text="slug || 'url-slug'"></span></p>
+                <div class="p-4 bg-slate-50 dark:bg-slate-950 rounded-xl border border-slate-200 dark:border-slate-800 space-y-1">
+                    <p class="text-[11px] text-slate-600 dark:text-slate-400 font-mono truncate">https://compresslypro.com &rsaquo; blog &rsaquo; <span x-text="slug || 'url-slug'"></span></p>
                     <h4 class="text-sm font-semibold text-blue-700 dark:text-blue-400 hover:underline leading-snug cursor-pointer" x-text="metaTitle || title || 'Your Article Title Search Preview'"></h4>
-                    <p class="text-xs text-gray-600 dark:text-gray-400 line-clamp-2 leading-relaxed" x-text="metaDescription || excerpt || 'Enter meta description tag to preview how Google displays article snippet...'"></p>
+                    <p class="text-xs text-slate-600 dark:text-slate-400 line-clamp-2 leading-relaxed" x-text="metaDescription || excerpt || 'Enter meta description tag to preview how Google displays article snippet...'"></p>
                 </div>
 
                 <div>
-                    <label class="block text-xs font-semibold text-gray-500 mb-1">SEO Meta Description Tag</label>
-                    <textarea x-model="metaDescription" rows="2"
-                              class="w-full bg-gray-50 dark:bg-gray-800/80 border border-gray-200 dark:border-gray-700 rounded-xl px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-brand-500"></textarea>
+                    <label class="block text-xs font-semibold text-slate-500 mb-1">SEO Meta Description Tag</label>
+                    <x-ui.textarea x-model="metaDescription" rows="2" />
                 </div>
-            </div>
+            </x-ui.card>
 
         </div>
 
