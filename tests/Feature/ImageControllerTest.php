@@ -64,8 +64,10 @@ class ImageControllerTest extends TestCase
         @mkdir($dir, 0755, true);
 
         // Remove any leftover files from other tests so the count is predictable
-        foreach (glob($dir . '/compresslypro-*') as $leftover) {
-            @unlink($leftover);
+        foreach (glob($dir . '/*') as $leftover) {
+            if (is_file($leftover)) {
+                @unlink($leftover);
+            }
         }
 
         // Write a file and backdate its mtime by 35 minutes

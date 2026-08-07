@@ -110,10 +110,13 @@
         ::-webkit-scrollbar-track { background: transparent; }
         ::-webkit-scrollbar-thumb { background: rgb(var(--muted-foreground) / 0.3); border-radius: 3px; }
         ::-webkit-scrollbar-thumb:hover { background: rgb(var(--muted-foreground) / 0.5); }
+        .dark select option { background-color: #0f172a; color: #f1f5f9; }
+        .dark select optgroup { background-color: #0f172a; color: #cbd5e1; }
     </style>
     <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
 
     @yield('head')
+    @stack('styles')
 </head>
 
 <body class="min-h-full font-sans transition-colors duration-300"
@@ -238,5 +241,6 @@
 
     </div>
 
+    @stack('scripts')
 </body>
 </html>

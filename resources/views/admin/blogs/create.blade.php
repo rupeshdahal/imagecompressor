@@ -149,13 +149,13 @@
                     </div>
 
                     <div>
-                        <label class="block text-xs font-semibold text-slate-500 mb-1">Subtitle / Article Tagline</label>
+                        <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">Subtitle / Article Tagline</label>
                         <x-ui.input type="text" x-model="subtitle" placeholder="e.g. Step-by-step guide to reducing payload sizes without quality loss" />
                     </div>
 
                     <div>
                         <div class="flex items-center justify-between mb-1">
-                            <label class="block text-xs font-semibold text-slate-500">URL Slug</label>
+                            <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400">URL Slug</label>
                             <span class="text-[11px] font-mono text-slate-400" x-text="`https://compresslypro.com/blog/${slug}`"></span>
                         </div>
                         <x-ui.input type="text" x-model="slug" placeholder="how-to-compress-webp-images" class="font-mono text-xs" />
@@ -166,21 +166,21 @@
                 <x-ui.card class="p-6 space-y-4">
                     <div class="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-3">
                         <div class="flex items-center gap-2">
-                            <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Visual Quill Editor</span>
+                            <span class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Visual Quill Editor</span>
                             <x-ui.badge variant="brand" x-text="`~${readingTime} min read`"></x-ui.badge>
                         </div>
                         <span class="text-xs text-slate-400 font-mono" x-text="`${wordCount} words | ${characterCount} chars`"></span>
                     </div>
 
                     {{-- Quill Editor Container --}}
-                    <div x-show="quillLoaded">
+                    <div x-show="quillLoaded" x-cloak>
                         <div id="quill-editor-container" class="rounded-xl overflow-hidden border border-slate-200 dark:border-slate-800">
                             <div id="quill-editor"></div>
                         </div>
                     </div>
 
                     {{-- Fallback Textarea Container --}}
-                    <div x-show="!quillLoaded">
+                    <div x-show="!quillLoaded" x-cloak>
                         <x-ui.textarea x-model="content" x-on:input="calculateMetrics()" rows="14" placeholder="Write article content here (HTML/Markdown)..." class="font-mono text-sm leading-relaxed" />
                     </div>
                 </x-ui.card>
@@ -200,17 +200,17 @@
                     <h3 class="text-sm font-extrabold text-slate-900 dark:text-slate-100 border-b border-slate-200 dark:border-slate-800 pb-3">Featured Cover Image</h3>
 
                     <div>
-                        <label class="block text-xs font-semibold text-slate-500 mb-1">Cover Image URL</label>
+                        <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">Cover Image URL</label>
                         <x-ui.input type="text" x-model="featuredImage" placeholder="https://images.unsplash.com/photo-... or /images/banner.webp" class="font-mono text-xs" />
                     </div>
 
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                         <div>
-                            <label class="block text-xs font-semibold text-slate-500 mb-1">Cover Alt Text (SEO)</label>
+                            <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">Cover Alt Text (SEO)</label>
                             <x-ui.input type="text" x-model="featuredImageAlt" placeholder="Descriptive image text for accessibility..." />
                         </div>
                         <div>
-                            <label class="block text-xs font-semibold text-slate-500 mb-1">Image Caption / Credit</label>
+                            <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">Image Caption / Credit</label>
                             <x-ui.input type="text" x-model="featuredImageCaption" placeholder="Photo by Unsplash / CompresslyPro" />
                         </div>
                     </div>
@@ -227,7 +227,7 @@
                     <h3 class="text-sm font-extrabold text-slate-900 dark:text-slate-100 border-b border-slate-200 dark:border-slate-800 pb-3">Video Embed URL</h3>
 
                     <div>
-                        <label class="block text-xs font-semibold text-slate-500 mb-1">YouTube / Vimeo Video URL</label>
+                        <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">YouTube / Vimeo Video URL</label>
                         <x-ui.input type="text" x-model="videoUrl" placeholder="https://www.youtube.com/watch?v=..." class="font-mono text-xs" />
                     </div>
                 </x-ui.card>
@@ -242,11 +242,11 @@
 
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                         <div>
-                            <label class="block text-xs font-semibold text-slate-500 mb-1">Author Name *</label>
+                            <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">Author Name *</label>
                             <x-ui.input type="text" x-model="authorName" placeholder="Rupesh Dahal" />
                         </div>
                         <div>
-                            <label class="block text-xs font-semibold text-slate-500 mb-1">Author Role *</label>
+                            <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">Author Role *</label>
                             <x-ui.select x-model="authorRole">
                                 <option value="SEO Specialist">SEO Specialist</option>
                                 <option value="Senior Editor">Senior Editor</option>
@@ -257,22 +257,22 @@
                     </div>
 
                     <div>
-                        <label class="block text-xs font-semibold text-slate-500 mb-1">Author Avatar Image URL</label>
+                        <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">Author Avatar Image URL</label>
                         <x-ui.input type="text" x-model="authorAvatar" placeholder="https://.../avatar.jpg" class="font-mono text-xs" />
                     </div>
 
                     <div>
-                        <label class="block text-xs font-semibold text-slate-500 mb-1">Author Bio</label>
+                        <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">Author Bio</label>
                         <x-ui.textarea x-model="authorBio" rows="3" placeholder="Short biography displayed at the bottom of the article..." />
                     </div>
 
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                         <div>
-                            <label class="block text-xs font-semibold text-slate-500 mb-1">Twitter / X Handle</label>
+                            <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">Twitter / X Handle</label>
                             <x-ui.input type="text" x-model="authorTwitter" placeholder="@username" />
                         </div>
                         <div>
-                            <label class="block text-xs font-semibold text-slate-500 mb-1">LinkedIn Profile URL</label>
+                            <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">LinkedIn Profile URL</label>
                             <x-ui.input type="text" x-model="authorLinkedin" placeholder="https://linkedin.com/in/..." />
                         </div>
                     </div>
@@ -288,24 +288,24 @@
 
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                         <div>
-                            <label class="block text-xs font-semibold text-slate-500 mb-1">SEO Title Override (meta_title)</label>
+                            <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">SEO Title Override (meta_title)</label>
                             <x-ui.input type="text" x-model="metaTitle" placeholder="Custom SERP title..." />
                         </div>
 
                         <div>
-                            <label class="block text-xs font-semibold text-slate-500 mb-1">SEO Keywords (comma separated)</label>
+                            <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">SEO Keywords (comma separated)</label>
                             <x-ui.input type="text" x-model="metaKeywords" placeholder="image compressor, webp, photo size..." />
                         </div>
                     </div>
 
                     <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
                         <div>
-                            <label class="block text-xs font-semibold text-slate-500 mb-1">Canonical URL</label>
+                            <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">Canonical URL</label>
                             <x-ui.input type="text" x-model="canonicalUrl" placeholder="https://compresslypro.com/..." class="font-mono text-xs" />
                         </div>
 
                         <div>
-                            <label class="block text-xs font-semibold text-slate-500 mb-1">Robots Directives</label>
+                            <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">Robots Directives</label>
                             <x-ui.select x-model="robotsMeta">
                                 <option value="index, follow">index, follow (Default)</option>
                                 <option value="noindex, follow">noindex, follow</option>
@@ -314,7 +314,7 @@
                         </div>
 
                         <div>
-                            <label class="block text-xs font-semibold text-slate-500 mb-1">Schema Type</label>
+                            <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">Schema Type</label>
                             <x-ui.select x-model="schemaType">
                                 <option value="BlogPosting">BlogPosting</option>
                                 <option value="TechArticle">TechArticle</option>
@@ -325,7 +325,7 @@
                     </div>
 
                     <div>
-                        <label class="block text-xs font-semibold text-slate-500 mb-1">Social OpenGraph Image URL (og_image)</label>
+                        <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">Social OpenGraph Image URL (og_image)</label>
                         <x-ui.input type="text" x-model="ogImage" placeholder="https://.../og-cover.png" class="font-mono text-xs" />
                     </div>
                 </x-ui.card>
@@ -345,7 +345,7 @@
                 </h3>
 
                 <div>
-                    <label class="block text-xs font-semibold text-slate-500 mb-2">Status</label>
+                    <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-2">Status</label>
                     <div class="grid grid-cols-3 gap-2 p-1 bg-slate-100 dark:bg-slate-800 rounded-xl text-xs font-bold">
                         <button type="button" x-on:click="status = 'published'" :class="status === 'published' ? 'bg-white dark:bg-slate-900 text-emerald-600 dark:text-emerald-400 shadow-sm' : 'text-slate-500'" class="py-2 rounded-lg transition-all text-center">Published</button>
                         <button type="button" x-on:click="status = 'draft'" :class="status === 'draft' ? 'bg-white dark:bg-slate-900 text-amber-600 dark:text-amber-400 shadow-sm' : 'text-slate-500'" class="py-2 rounded-lg transition-all text-center">Draft</button>
@@ -357,17 +357,17 @@
                 <div class="space-y-3 pt-3 border-t border-slate-100 dark:border-slate-800 text-xs font-semibold">
                     <label class="flex items-center justify-between cursor-pointer">
                         <span class="text-slate-700 dark:text-slate-300">⭐ Featured Star Article</span>
-                        <input type="checkbox" x-model="isFeatured" class="w-4 h-4 rounded text-brand-600 focus:ring-brand-500">
+                        <input type="checkbox" x-model="isFeatured" class="w-4 h-4 rounded text-brand-600 focus:ring-brand-500 dark:bg-slate-800 dark:border-slate-600">
                     </label>
 
                     <label class="flex items-center justify-between cursor-pointer">
                         <span class="text-slate-700 dark:text-slate-300">📌 Pin to Top of Blog List</span>
-                        <input type="checkbox" x-model="isPinned" class="w-4 h-4 rounded text-brand-600 focus:ring-brand-500">
+                        <input type="checkbox" x-model="isPinned" class="w-4 h-4 rounded text-brand-600 focus:ring-brand-500 dark:bg-slate-800 dark:border-slate-600">
                     </label>
 
                     <label class="flex items-center justify-between cursor-pointer">
                         <span class="text-slate-700 dark:text-slate-300">📑 Auto Table of Contents</span>
-                        <input type="checkbox" x-model="tableOfContents" class="w-4 h-4 rounded text-brand-600 focus:ring-brand-500">
+                        <input type="checkbox" x-model="tableOfContents" class="w-4 h-4 rounded text-brand-600 focus:ring-brand-500 dark:bg-slate-800 dark:border-slate-600">
                     </label>
                 </div>
             </x-ui.card>
@@ -380,7 +380,7 @@
                 </div>
 
                 <div>
-                    <label class="block text-xs font-semibold text-slate-500 mb-2">Primary Category</label>
+                    <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-2">Primary Category</label>
                     <x-ui.select x-model="category">
                         @foreach($categories as $cat)
                         <option value="{{ $cat->name }}">{{ $cat->name }}</option>
@@ -389,7 +389,7 @@
                 </div>
 
                 <div>
-                    <label class="block text-xs font-semibold text-slate-500 mb-2">Select Topic Tags</label>
+                    <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-2">Select Topic Tags</label>
                     <div class="flex flex-wrap gap-1.5">
                         @foreach($topics as $top)
                         <button type="button" x-on:click="toggleTag('{{ $top->name }}')"
@@ -416,7 +416,7 @@
                 </div>
 
                 <div>
-                    <label class="block text-xs font-semibold text-slate-500 mb-1">SEO Meta Description Tag</label>
+                    <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">SEO Meta Description Tag</label>
                     <x-ui.textarea x-model="metaDescription" rows="2" placeholder="SEO description tag for search engines..." />
                 </div>
             </x-ui.card>
