@@ -393,7 +393,7 @@
                     <div class="flex flex-wrap gap-1.5">
                         @foreach($topics as $top)
                         <button type="button" x-on:click="toggleTag('{{ $top->name }}')"
-                                :class="topics.includes('{{ $top->name }}') ? 'bg-brand-600 text-white' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200'"
+                                :class="topics.includes('{{ $top->name }}') ? 'bg-brand-600 text-white' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'"
                                 class="px-2.5 py-1 rounded-full text-xs font-semibold transition-all">
                             <span>#{{ $top->name }}</span>
                         </button>

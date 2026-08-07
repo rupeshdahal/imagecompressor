@@ -8,6 +8,14 @@
     <link rel="icon" type="image/png" sizes="32x32" href="{{ asset('favicon-32.png') }}">
     <link rel="icon" type="image/png" href="{{ asset('logo.png') }}">
 
+    <script>
+        // Prevent dark mode FOUC — set class on <html> before paint
+        (function() {
+            if (localStorage.getItem('darkMode') === 'true') {
+                document.documentElement.classList.add('dark');
+            }
+        })();
+    </script>
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {
@@ -123,9 +131,7 @@
 
 <body class="min-h-full font-sans transition-colors duration-300"
       x-data="{ darkMode: localStorage.getItem('darkMode') === 'true' }"
-      x-init="if (localStorage.getItem('darkMode') === null) { localStorage.setItem('darkMode', 'false'); }; $watch('darkMode', val => localStorage.setItem('darkMode', val))"
-      :class="darkMode ? 'dark' : ''"
-      :style="darkMode ? '' : ''"
+      x-init="if (localStorage.getItem('darkMode') === null) { localStorage.setItem('darkMode', 'false'); }; $watch('darkMode', val => { localStorage.setItem('darkMode', val); document.documentElement.classList.toggle('dark', val); })"
       style="background-color: rgb(var(--background)); color: rgb(var(--foreground));">
 
     {{-- Sidebar + Main Layout --}}
