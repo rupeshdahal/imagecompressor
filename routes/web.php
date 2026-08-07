@@ -28,6 +28,9 @@ Route::get('/contact', fn () => view('pages.contact'))->name('contact');
 
 // Individual tool landing pages (SEO — crawlable dedicated pages)
 Route::get('/compress', fn () => view('tools.compress'))->name('tool.compress');
+Route::get('/compress-jpg', fn () => view('tools.compress-jpg'))->name('tool.compress.jpg');
+Route::get('/compress-webp', fn () => view('tools.compress-webp'))->name('tool.compress.webp');
+Route::get('/compress-gif', fn () => view('tools.compress-gif'))->name('tool.compress.gif');
 Route::get('/convert', fn () => view('tools.convert'))->name('tool.convert');
 Route::get('/resize', fn () => view('tools.resize'))->name('tool.resize');
 Route::get('/batch-compress', fn () => view('tools.batch-compress'))->name('tool.batch');

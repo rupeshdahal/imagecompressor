@@ -103,6 +103,9 @@
         .prose th { background: #f9fafb; font-weight: 600; color: #111827; }
     </style>
 
+    {{-- Alpine.js --}}
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+
     @yield('head')
 
     {{-- AdSense --}}
@@ -112,18 +115,19 @@
     @endif
 
     {{-- Global WebSite + Organization JSON-LD (injected on every page) --}}
+    @verbatim
     <script type="application/ld+json">
     {
-        "@@context": "https://schema.org",
+        "@context": "https://schema.org",
         "@graph": [
             {
                 "@type": "Organization",
-                "@id": "{{ config('app.url', 'https://compresslypro.com') }}/#organization",
+                "@id": "https://compresslypro.com/#organization",
                 "name": "CompresslyPro",
-                "url": "{{ config('app.url', 'https://compresslypro.com') }}",
+                "url": "https://compresslypro.com",
                 "logo": {
                     "@type": "ImageObject",
-                    "url": "{{ asset('logo.png') }}",
+                    "url": "https://compresslypro.com/logo.png",
                     "width": 512,
                     "height": 512
                 },
@@ -132,16 +136,16 @@
             },
             {
                 "@type": "WebSite",
-                "@id": "{{ config('app.url', 'https://compresslypro.com') }}/#website",
-                "url": "{{ config('app.url', 'https://compresslypro.com') }}",
+                "@id": "https://compresslypro.com/#website",
+                "url": "https://compresslypro.com",
                 "name": "CompresslyPro",
                 "description": "Free Online Image Tools",
-                "publisher": { "@id": "{{ config('app.url', 'https://compresslypro.com') }}/#organization" },
+                "publisher": { "@id": "https://compresslypro.com/#organization" },
                 "potentialAction": {
                     "@type": "SearchAction",
                     "target": {
                         "@type": "EntryPoint",
-                        "urlTemplate": "{{ config('app.url', 'https://compresslypro.com') }}/blog?q={search_term_string}"
+                        "urlTemplate": "https://compresslypro.com/blog?q={search_term_string}"
                     },
                     "query-input": "required name=search_term_string"
                 }
@@ -149,36 +153,93 @@
         ]
     }
     </script>
+    @endverbatim
 
     {{-- Per-page additional schema slot --}}
     @yield('schema')
 </head>
 
-<body class="bg-gray-50 text-gray-900 font-sans min-h-screen flex flex-col">
+<body class="bg-gray-50 text-gray-900 font-sans min-h-screen flex flex-col" x-data="{ mobileMenuOpen: false, toolsDropdownOpen: false }">
 
     {{-- Navigation --}}
     <nav class="bg-gradient-to-r from-gray-900 via-indigo-950 to-gray-900 border-b border-indigo-800/40 sticky top-0 z-50 shadow-lg">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex items-center justify-between h-16">
                 <a href="/" class="flex items-center gap-2.5 group flex-shrink-0">
-                    <img src="{{ asset('logo.png') }}" alt="CompresslyPro" class="h-10 sm:h-12 w-auto transition-all flex-shrink-0">
+                    <img src="{{ asset('logo.png') }}" alt="CompresslyPro" class="h-10 sm:h-12 w-auto transition-all flex-shrink-0 group-hover:scale-105">
                     <div class="flex flex-col leading-tight">
                         <span class="text-white font-bold text-base sm:text-lg tracking-tight group-hover:text-indigo-200 transition-colors">CompresslyPro</span>
                         <span class="text-indigo-300/70 text-[10px] sm:text-xs font-medium hidden sm:block tracking-wide">Free Image Tools</span>
                     </div>
                 </a>
+
+                {{-- Desktop Menu --}}
                 <nav aria-label="Main navigation" class="hidden md:flex items-center gap-1">
-                    <a href="{{ route('tool.compress') }}" class="text-indigo-200/70 hover:text-white text-xs font-medium px-3 py-2 rounded-lg hover:bg-white/10 transition-all">Compress</a>
-                    <a href="{{ route('tool.convert') }}" class="text-indigo-200/70 hover:text-white text-xs font-medium px-3 py-2 rounded-lg hover:bg-white/10 transition-all">Convert</a>
-                    <a href="{{ route('tool.resize') }}" class="text-indigo-200/70 hover:text-white text-xs font-medium px-3 py-2 rounded-lg hover:bg-white/10 transition-all">Resize</a>
-                    <a href="{{ route('tool.batch') }}" class="text-indigo-200/70 hover:text-white text-xs font-medium px-3 py-2 rounded-lg hover:bg-white/10 transition-all">Batch</a>
-                    <a href="/blog" class="text-indigo-200/70 hover:text-white text-xs font-medium px-3 py-2 rounded-lg hover:bg-white/10 transition-all">Blog</a>
-                    <a href="/about" class="text-indigo-200/70 hover:text-white text-xs font-medium px-3 py-2 rounded-lg hover:bg-white/10 transition-all">About</a>
+                    <a href="{{ route('tool.compress') }}" class="text-indigo-200/80 hover:text-white text-xs font-semibold px-3 py-2 rounded-lg hover:bg-white/10 transition-all">Compress</a>
+                    <a href="{{ route('tool.convert') }}" class="text-indigo-200/80 hover:text-white text-xs font-semibold px-3 py-2 rounded-lg hover:bg-white/10 transition-all">Convert</a>
+                    <a href="{{ route('tool.resize') }}" class="text-indigo-200/80 hover:text-white text-xs font-semibold px-3 py-2 rounded-lg hover:bg-white/10 transition-all">Resize</a>
+                    <a href="{{ route('tool.batch') }}" class="text-indigo-200/80 hover:text-white text-xs font-semibold px-3 py-2 rounded-lg hover:bg-white/10 transition-all">Batch</a>
+                    
+                    {{-- Tools Dropdown --}}
+                    <div class="relative" @click.away="toolsDropdownOpen = false">
+                        <button @click="toolsDropdownOpen = !toolsDropdownOpen" class="flex items-center gap-1 text-indigo-200/80 hover:text-white text-xs font-semibold px-3 py-2 rounded-lg hover:bg-white/10 transition-all focus:outline-none">
+                            <span>More Tools</span>
+                            <svg class="w-3.5 h-3.5 transition-transform duration-200" :class="{ 'rotate-180': toolsDropdownOpen }" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+                        </button>
+                        <div x-show="toolsDropdownOpen" x-transition:enter="transition ease-out duration-150" x-transition:enter-start="opacity-0 scale-95" x-transition:enter-end="opacity-100 scale-100" x-transition:leave="transition ease-in duration-100" x-transition:leave-start="opacity-100 scale-100" x-transition:leave-end="opacity-0 scale-95" class="absolute left-0 mt-2 w-52 bg-gray-900 border border-indigo-800/60 rounded-xl shadow-2xl py-2 z-50" style="display: none;">
+                            <a href="{{ route('tool.compress.jpg') }}" class="block px-4 py-2 text-xs font-medium text-indigo-200/80 hover:text-white hover:bg-indigo-600/30 transition-colors">JPG Compressor</a>
+                            <a href="{{ route('tool.compress.webp') }}" class="block px-4 py-2 text-xs font-medium text-indigo-200/80 hover:text-white hover:bg-indigo-600/30 transition-colors">WebP Compressor</a>
+                            <a href="{{ route('tool.compress.gif') }}" class="block px-4 py-2 text-xs font-medium text-indigo-200/80 hover:text-white hover:bg-indigo-600/30 transition-colors">GIF Compressor</a>
+                            <div class="my-1 border-t border-indigo-800/30"></div>
+                            <a href="{{ route('tool.watermark') }}" class="block px-4 py-2 text-xs font-medium text-indigo-200/80 hover:text-white hover:bg-indigo-600/30 transition-colors">Watermark Image</a>
+                            <a href="{{ route('tool.img2pdf') }}" class="block px-4 py-2 text-xs font-medium text-indigo-200/80 hover:text-white hover:bg-indigo-600/30 transition-colors">Image to PDF</a>
+                            <a href="{{ route('tool.pdf2img') }}" class="block px-4 py-2 text-xs font-medium text-indigo-200/80 hover:text-white hover:bg-indigo-600/30 transition-colors">PDF to Image</a>
+                        </div>
+                    </div>
+
+                    <a href="/blog" class="text-indigo-200/80 hover:text-white text-xs font-semibold px-3 py-2 rounded-lg hover:bg-white/10 transition-all">Blog</a>
+                    <a href="/about" class="text-indigo-200/80 hover:text-white text-xs font-semibold px-3 py-2 rounded-lg hover:bg-white/10 transition-all">About</a>
                 </nav>
-                <a href="/#compress" class="hidden sm:flex items-center gap-1.5 bg-brand-600 hover:bg-brand-500 text-white text-xs font-bold px-4 py-2 rounded-xl transition-all shadow-lg shadow-brand-900/40">
-                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
-                    Start Free
-                </a>
+
+                <div class="flex items-center gap-3">
+                    <a href="/#compress" class="hidden sm:flex items-center gap-1.5 bg-brand-600 hover:bg-brand-500 text-white text-xs font-bold px-4 py-2 rounded-xl transition-all shadow-lg shadow-brand-900/40 hover:shadow-brand-600/30">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                        Start Free
+                    </a>
+
+                    {{-- Mobile Hamburger Toggle --}}
+                    <button @click="mobileMenuOpen = !mobileMenuOpen" class="md:hidden text-indigo-200 hover:text-white p-2 rounded-lg hover:bg-white/10 transition-colors focus:outline-none" aria-label="Toggle navigation menu">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" x-show="!mobileMenuOpen">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+                        </svg>
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" x-show="mobileMenuOpen" style="display: none;">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            {{-- Mobile Drawer Menu --}}
+            <div x-show="mobileMenuOpen" x-transition:enter="transition ease-out duration-200" x-transition:enter-start="opacity-0 -translate-y-2" x-transition:enter-end="opacity-100 translate-y-0" x-transition:leave="transition ease-in duration-150" x-transition:leave-start="opacity-100 translate-y-0" x-transition:leave-end="opacity-0 -translate-y-2" class="md:hidden py-4 border-t border-indigo-800/40 space-y-1" style="display: none;">
+                <a href="{{ route('tool.compress') }}" class="block px-3 py-2 text-sm font-medium text-indigo-200 hover:text-white hover:bg-white/10 rounded-lg transition-colors">Compress Image</a>
+                <a href="{{ route('tool.compress.jpg') }}" class="block px-3 py-2 text-sm font-medium text-indigo-200 hover:text-white hover:bg-white/10 rounded-lg transition-colors pl-6">↳ JPG Compressor</a>
+                <a href="{{ route('tool.compress.webp') }}" class="block px-3 py-2 text-sm font-medium text-indigo-200 hover:text-white hover:bg-white/10 rounded-lg transition-colors pl-6">↳ WebP Compressor</a>
+                <a href="{{ route('tool.compress.gif') }}" class="block px-3 py-2 text-sm font-medium text-indigo-200 hover:text-white hover:bg-white/10 rounded-lg transition-colors pl-6">↳ GIF Compressor</a>
+                <a href="{{ route('tool.convert') }}" class="block px-3 py-2 text-sm font-medium text-indigo-200 hover:text-white hover:bg-white/10 rounded-lg transition-colors">Convert Format</a>
+                <a href="{{ route('tool.resize') }}" class="block px-3 py-2 text-sm font-medium text-indigo-200 hover:text-white hover:bg-white/10 rounded-lg transition-colors">Resize Image</a>
+                <a href="{{ route('tool.batch') }}" class="block px-3 py-2 text-sm font-medium text-indigo-200 hover:text-white hover:bg-white/10 rounded-lg transition-colors">Batch Compressor</a>
+                <a href="{{ route('tool.watermark') }}" class="block px-3 py-2 text-sm font-medium text-indigo-200 hover:text-white hover:bg-white/10 rounded-lg transition-colors">Watermark Image</a>
+                <a href="{{ route('tool.img2pdf') }}" class="block px-3 py-2 text-sm font-medium text-indigo-200 hover:text-white hover:bg-white/10 rounded-lg transition-colors">Image to PDF</a>
+                <a href="{{ route('tool.pdf2img') }}" class="block px-3 py-2 text-sm font-medium text-indigo-200 hover:text-white hover:bg-white/10 rounded-lg transition-colors">PDF to Image</a>
+                <div class="pt-2 border-t border-indigo-800/30"></div>
+                <a href="/blog" class="block px-3 py-2 text-sm font-medium text-indigo-200 hover:text-white hover:bg-white/10 rounded-lg transition-colors">Blog & Guides</a>
+                <a href="/about" class="block px-3 py-2 text-sm font-medium text-indigo-200 hover:text-white hover:bg-white/10 rounded-lg transition-colors">About Us</a>
+                <div class="pt-3">
+                    <a href="/#compress" class="flex items-center justify-center gap-2 bg-brand-600 hover:bg-brand-500 text-white text-sm font-bold py-2.5 px-4 rounded-xl transition-all shadow-md">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                        Start Free Now
+                    </a>
+                </div>
             </div>
         </div>
     </nav>
