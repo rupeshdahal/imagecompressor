@@ -12,12 +12,20 @@ class Post extends Model
 
     protected $fillable = [
         'title',
+        'subtitle',
         'slug',
         'category',
         'topics',
         'author_name',
         'author_role',
+        'author_avatar',
+        'author_bio',
+        'author_twitter',
+        'author_linkedin',
         'featured_image',
+        'featured_image_alt',
+        'featured_image_caption',
+        'video_url',
         'reading_time',
         'excerpt',
         'content',
@@ -26,16 +34,27 @@ class Post extends Model
         'meta_keywords',
         'canonical_url',
         'og_image',
+        'robots_meta',
+        'schema_type',
+        'twitter_card_type',
         'is_published',
         'status',
         'published_at',
+        'is_featured',
+        'is_pinned',
+        'allow_comments',
+        'table_of_contents',
     ];
 
     protected $casts = [
-        'topics'       => 'array',
-        'is_published' => 'boolean',
-        'published_at' => 'datetime',
-        'reading_time' => 'integer',
+        'topics'            => 'array',
+        'is_published'      => 'boolean',
+        'is_featured'       => 'boolean',
+        'is_pinned'         => 'boolean',
+        'allow_comments'    => 'boolean',
+        'table_of_contents' => 'boolean',
+        'published_at'      => 'datetime',
+        'reading_time'      => 'integer',
     ];
 
     public static function boot()
@@ -78,6 +97,16 @@ class Post extends Model
     public function scopePublished($query)
     {
         return $query->where('is_published', true)->where('status', 'published');
+    }
+
+    public function scopeFeatured($query)
+    {
+        return $query->where('is_featured', true);
+    }
+
+    public function scopePinned($query)
+    {
+        return $query->where('is_pinned', true);
     }
 
     public function getTopicsArrayAttribute(): array

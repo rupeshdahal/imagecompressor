@@ -33,6 +33,7 @@ class AdminBlogController extends Controller
         ->when($status, function ($query, $status) {
             $query->where('status', $status);
         })
+        ->orderBy('is_pinned', 'desc')
         ->orderBy('created_at', 'desc')
         ->paginate(15);
 
@@ -113,21 +114,36 @@ class AdminBlogController extends Controller
         $postId = $request->input('post_id');
 
         $validated = $request->validate([
-            'title'            => 'required|string|max:255',
-            'slug'             => 'nullable|string|max:255',
-            'category'         => 'nullable|string|max:255',
-            'topics'           => 'nullable|array',
-            'author_name'      => 'nullable|string|max:255',
-            'author_role'      => 'nullable|string|max:255',
-            'featured_image'   => 'nullable|string',
-            'excerpt'          => 'nullable|string',
-            'content'          => 'nullable|string',
-            'meta_title'       => 'nullable|string|max:255',
-            'meta_description' => 'nullable|string|max:255',
-            'meta_keywords'    => 'nullable|string|max:255',
-            'canonical_url'    => 'nullable|string|max:255',
-            'og_image'         => 'nullable|string|max:255',
-            'status'           => 'nullable|string|in:draft,published,scheduled',
+            'title'                  => 'required|string|max:255',
+            'subtitle'               => 'nullable|string|max:255',
+            'slug'                   => 'nullable|string|max:255',
+            'category'               => 'nullable|string|max:255',
+            'topics'                 => 'nullable|array',
+            'author_name'            => 'nullable|string|max:255',
+            'author_role'            => 'nullable|string|max:255',
+            'author_avatar'          => 'nullable|string',
+            'author_bio'             => 'nullable|string',
+            'author_twitter'         => 'nullable|string|max:255',
+            'author_linkedin'        => 'nullable|string|max:255',
+            'featured_image'         => 'nullable|string',
+            'featured_image_alt'     => 'nullable|string|max:255',
+            'featured_image_caption' => 'nullable|string|max:255',
+            'video_url'              => 'nullable|string|max:255',
+            'excerpt'                => 'nullable|string',
+            'content'                => 'nullable|string',
+            'meta_title'             => 'nullable|string|max:255',
+            'meta_description'       => 'nullable|string|max:255',
+            'meta_keywords'          => 'nullable|string|max:255',
+            'canonical_url'          => 'nullable|string|max:255',
+            'og_image'               => 'nullable|string|max:255',
+            'robots_meta'            => 'nullable|string|max:255',
+            'schema_type'            => 'nullable|string|max:255',
+            'twitter_card_type'      => 'nullable|string|max:255',
+            'status'                 => 'nullable|string|in:draft,published,scheduled',
+            'is_featured'            => 'nullable|boolean',
+            'is_pinned'              => 'nullable|boolean',
+            'allow_comments'         => 'nullable|boolean',
+            'table_of_contents'      => 'nullable|boolean',
         ]);
 
         $validated['status'] = $validated['status'] ?? 'draft';
@@ -189,26 +205,46 @@ class AdminBlogController extends Controller
     private function validatePost(Request $request, ?int $postId = null): array
     {
         $rules = [
-            'title'            => 'required|string|max:255',
-            'slug'             => 'nullable|string|max:255|unique:posts,slug' . ($postId ? ",{$postId}" : ''),
-            'category'         => 'required|string|max:255',
-            'topics'           => 'nullable|array',
-            'author_name'      => 'required|string|max:255',
-            'author_role'      => 'required|string|max:255',
-            'featured_image'   => 'nullable|string',
-            'excerpt'          => 'nullable|string',
-            'content'          => 'required|string',
-            'meta_title'       => 'nullable|string|max:255',
-            'meta_description' => 'nullable|string|max:255',
-            'meta_keywords'    => 'nullable|string|max:255',
-            'canonical_url'    => 'nullable|string|max:255',
-            'og_image'         => 'nullable|string|max:255',
-            'status'           => 'required|string|in:draft,published,scheduled',
+            'title'                  => 'required|string|max:255',
+            'subtitle'               => 'nullable|string|max:255',
+            'slug'                   => 'nullable|string|max:255|unique:posts,slug' . ($postId ? ",{$postId}" : ''),
+            'category'               => 'required|string|max:255',
+            'topics'                 => 'nullable|array',
+            'author_name'            => 'required|string|max:255',
+            'author_role'            => 'required|string|max:255',
+            'author_avatar'          => 'nullable|string',
+            'author_bio'             => 'nullable|string',
+            'author_twitter'         => 'nullable|string|max:255',
+            'author_linkedin'        => 'nullable|string|max:255',
+            'featured_image'         => 'nullable|string',
+            'featured_image_alt'     => 'nullable|string|max:255',
+            'featured_image_caption' => 'nullable|string|max:255',
+            'video_url'              => 'nullable|string|max:255',
+            'excerpt'                => 'nullable|string',
+            'content'                => 'required|string',
+            'meta_title'             => 'nullable|string|max:255',
+            'meta_description'       => 'nullable|string|max:255',
+            'meta_keywords'          => 'nullable|string|max:255',
+            'canonical_url'          => 'nullable|string|max:255',
+            'og_image'               => 'nullable|string|max:255',
+            'robots_meta'            => 'nullable|string|max:255',
+            'schema_type'            => 'nullable|string|max:255',
+            'twitter_card_type'      => 'nullable|string|max:255',
+            'status'                 => 'required|string|in:draft,published,scheduled',
+            'is_featured'            => 'nullable|boolean',
+            'is_pinned'              => 'nullable|boolean',
+            'allow_comments'         => 'nullable|boolean',
+            'table_of_contents'      => 'nullable|boolean',
         ];
 
         $validated = $request->validate($rules);
 
         $validated['is_published'] = ($validated['status'] === 'published');
+        $validated['is_featured'] = (bool) ($validated['is_featured'] ?? false);
+        $validated['is_pinned'] = (bool) ($validated['is_pinned'] ?? false);
+        $validated['allow_comments'] = (bool) ($validated['allow_comments'] ?? true);
+        $validated['table_of_contents'] = (bool) ($validated['table_of_contents'] ?? true);
+
         if (empty($validated['slug'])) {
             $validated['slug'] = Str::slug($validated['title']);
         }
