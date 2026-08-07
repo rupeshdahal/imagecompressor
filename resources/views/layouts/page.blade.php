@@ -161,15 +161,14 @@
 
 <body class="bg-gray-50 text-gray-900 font-sans min-h-screen flex flex-col" x-data="{ mobileMenuOpen: false, toolsDropdownOpen: false }">
 
-    {{-- BeginnerSoft Promo Top Bar --}}
-    <div class="bg-gradient-to-r from-violet-600 via-indigo-600 to-purple-700 text-white py-2 px-4 text-center text-xs sm:text-sm font-medium shadow-inner relative z-50 flex items-center justify-center gap-2 flex-wrap">
-        <span class="inline-flex items-center gap-1 bg-white/20 backdrop-blur-md text-white font-extrabold px-2.5 py-0.5 rounded-full text-[11px] uppercase tracking-wider">
-            🔥 Exclusive Offer
+    {{-- BeginnerSoft Minimal Top Bar --}}
+    <div class="bg-gradient-to-r from-violet-600 via-indigo-600 to-purple-700 text-white py-1.5 px-3 text-center text-xs font-medium relative z-50 flex items-center justify-center gap-1.5 sm:gap-2 leading-none">
+        <span class="inline-flex items-center gap-1 bg-white/20 text-white font-extrabold px-2 py-0.5 rounded-full text-[10px] sm:text-[11px] uppercase tracking-wider flex-shrink-0">
+            🔥 Discounted Software
         </span>
-        <span>Need custom software or web app development at a discounted price?</span>
-        <a href="https://beginnersoft.com" target="_blank" rel="noopener noreferrer" class="underline font-bold text-amber-300 hover:text-white transition-colors inline-flex items-center gap-1">
-            Build with BeginnerSoft.com
-            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25"/></svg>
+        <span class="hidden md:inline">Need custom software or web app development?</span>
+        <a href="https://beginnersoft.com" target="_blank" rel="noopener noreferrer" class="underline font-bold text-amber-300 hover:text-white transition-colors inline-flex items-center gap-0.5 flex-shrink-0">
+            BeginnerSoft.com &rarr;
         </a>
     </div>
 
