@@ -359,6 +359,13 @@
                         <a href="/privacy-policy" class="block text-indigo-300/70 hover:text-white text-sm transition-colors">Privacy Policy</a>
                         <a href="/terms" class="block text-indigo-300/70 hover:text-white text-sm transition-colors">Terms of Service</a>
                         <a href="/sitemap" class="block text-indigo-300/70 hover:text-white text-sm transition-colors">Sitemap</a>
+                        @auth
+                            @if(auth()->user()->isAdmin())
+                                <a href="/admin" class="block text-amber-300 font-bold hover:text-white text-sm transition-colors">⚡ Admin Dashboard</a>
+                            @endif
+                        @else
+                            <a href="/authorize" class="block text-indigo-300/40 hover:text-indigo-200 text-xs transition-colors mt-2">Admin Portal</a>
+                        @endauth
                         <a href="/sitemap.xml" class="block text-indigo-300/70 hover:text-white text-sm transition-colors">XML Sitemap</a>
                     </nav>
                     <div class="mt-4 space-y-1.5 text-xs text-indigo-300/50">
