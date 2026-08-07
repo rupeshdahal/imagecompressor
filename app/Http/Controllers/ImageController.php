@@ -171,8 +171,11 @@ class ImageController extends Controller
                 $encoder = $this->getEncoder($outputExt, $quality);
                 $encoded = $image->encode($encoder);
                 file_put_contents($outputPath, (string) $encoded);
-
                 $compressedSize = filesize($outputPath);
+                if ($compressedSize > $originalSize) {
+                    @copy($assembledPath, $outputPath);
+                    $compressedSize = filesize($outputPath);
+                }
                 $reduction      = $originalSize > 0
                     ? round((1 - $compressedSize / $originalSize) * 100, 1) : 0;
                 $dimensions     = getimagesize($outputPath);
@@ -421,6 +424,10 @@ class ImageController extends Controller
             file_put_contents($outputPath, (string) $encoded);
             
             $compressedSize = filesize($outputPath);
+            if ($compressedSize > $originalSize) {
+                @copy($file->getRealPath(), $outputPath);
+                $compressedSize = filesize($outputPath);
+            }
 
             $reduction = $originalSize > 0
                 ? round((1 - $compressedSize / $originalSize) * 100, 1)

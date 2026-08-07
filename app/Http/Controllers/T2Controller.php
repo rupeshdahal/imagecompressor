@@ -286,6 +286,10 @@ class T2Controller extends Controller
                 file_put_contents($outputPath, (string) $encoded);
 
                 $compressedSize = filesize($outputPath);
+                if ($compressedSize > $originalSize) {
+                    @copy($file->getRealPath(), $outputPath);
+                    $compressedSize = filesize($outputPath);
+                }
                 $reduction      = $originalSize > 0
                     ? round((1 - $compressedSize / $originalSize) * 100, 1) : 0;
                 $dimensions     = getimagesize($outputPath);
@@ -457,6 +461,10 @@ class T2Controller extends Controller
                 $this->cleanupChunks($chunkDir);
 
                 $compressedSize = filesize($outputPath);
+                if ($compressedSize > $originalSize) {
+                    @copy($assembledPath, $outputPath);
+                    $compressedSize = filesize($outputPath);
+                }
                 $reduction      = $originalSize > 0
                     ? round((1 - $compressedSize / $originalSize) * 100, 1) : 0;
                 $dimensions     = getimagesize($outputPath);
@@ -851,10 +859,12 @@ class T2Controller extends Controller
             $encoded = (string) $image->encode($encoder);
             unset($image); // free decoded pixels from memory
             file_put_contents($outputPath, $encoded);
-            unset($encoded);
-            @unlink($tmpPath);
-
             $compressedSize = filesize($outputPath);
+            if ($compressedSize > $originalSize) {
+                @copy($tmpPath, $outputPath);
+                $compressedSize = filesize($outputPath);
+            }
+            @unlink($tmpPath);
             $reduction      = $originalSize > 0
                 ? round((1 - $compressedSize / $originalSize) * 100, 1) : 0;
             $dimensions     = getimagesize($outputPath);
