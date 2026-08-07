@@ -220,6 +220,7 @@ Route::middleware('admin.auth')->group(function () {
     Route::get('/admin/blogs', [AdminBlogController::class, 'index'])->name('admin.blogs.index');
     Route::get('/admin/blogs/create', [AdminBlogController::class, 'create'])->name('admin.blogs.create');
     Route::post('/admin/blogs', [AdminBlogController::class, 'store'])->name('admin.blogs.store');
+    Route::post('/admin/blogs/auto-save', [AdminBlogController::class, 'ajaxAutoSave'])->name('admin.blogs.autoSave');
     Route::get('/admin/blogs/{post}/edit', [AdminBlogController::class, 'edit'])->name('admin.blogs.edit');
     Route::put('/admin/blogs/{post}', [AdminBlogController::class, 'update'])->name('admin.blogs.update');
     Route::delete('/admin/blogs/{post}', [AdminBlogController::class, 'destroy'])->name('admin.blogs.destroy');

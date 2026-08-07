@@ -13,16 +13,29 @@ class Post extends Model
     protected $fillable = [
         'title',
         'slug',
+        'category',
+        'topics',
+        'author_name',
+        'author_role',
+        'featured_image',
+        'reading_time',
         'excerpt',
         'content',
+        'meta_title',
         'meta_description',
+        'meta_keywords',
+        'canonical_url',
+        'og_image',
         'is_published',
+        'status',
         'published_at',
     ];
 
     protected $casts = [
+        'topics'       => 'array',
         'is_published' => 'boolean',
         'published_at' => 'datetime',
+        'reading_time' => 'integer',
     ];
 
     public static function boot()
@@ -33,8 +46,13 @@ class Post extends Model
             if (empty($post->slug)) {
                 $post->slug = Str::slug($post->title);
             }
-            if (empty($post->published_at) && $post->is_published) {
+            if (empty($post->reading_time) && !empty($post->content)) {
+                $wordCount = str_word_count(strip_tags($post->content));
+                $post->reading_time = max(1, (int) ceil($wordCount / 200));
+            }
+            if ($post->status === 'published' && empty($post->published_at)) {
                 $post->published_at = now();
+                $post->is_published = true;
             }
         });
 
@@ -42,14 +60,34 @@ class Post extends Model
             if (empty($post->slug)) {
                 $post->slug = Str::slug($post->title);
             }
-            if ($post->is_published && empty($post->published_at)) {
-                $post->published_at = now();
+            if (!empty($post->content)) {
+                $wordCount = str_word_count(strip_tags($post->content));
+                $post->reading_time = max(1, (int) ceil($wordCount / 200));
+            }
+            if ($post->status === 'published') {
+                $post->is_published = true;
+                if (empty($post->published_at)) {
+                    $post->published_at = now();
+                }
+            } elseif ($post->status === 'draft') {
+                $post->is_published = false;
             }
         });
     }
 
     public function scopePublished($query)
     {
-        return $query->where('is_published', true);
+        return $query->where('is_published', true)->where('status', 'published');
+    }
+
+    public function getTopicsArrayAttribute(): array
+    {
+        if (is_array($this->topics)) {
+            return $this->topics;
+        }
+        if (is_string($this->topics)) {
+            return array_filter(array_map('trim', explode(',', $this->topics)));
+        }
+        return [];
     }
 }
