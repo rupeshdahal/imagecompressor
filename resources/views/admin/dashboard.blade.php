@@ -96,7 +96,7 @@
                 <p class="text-indigo-100 text-sm mb-4">Create, edit, publish and optimize articles directly from your admin control center.</p>
             </div>
             <div class="flex gap-3">
-                <a href="{{ route('admin.blogs.index') }}" class="bg-white text-brand-900 font-bold px-4 py-2 rounded-lg text-xs hover:bg-gray-100 transition-all">All Posts</a>
+                <a href="{{ route('admin.blogs.index') }}" class="bg-white text-brand-900 font-bold px-4 py-2 rounded-lg text-xs hover:bg-slate-100 transition-all">All Posts</a>
                 <a href="{{ route('admin.blogs.create') }}" class="bg-brand-500/40 border border-white/30 text-white font-bold px-4 py-2 rounded-lg text-xs hover:bg-brand-500/60 transition-all">+ New Post</a>
             </div>
         </div>

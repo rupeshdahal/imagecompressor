@@ -35,42 +35,47 @@
 @endpush
 
 @section('content')
-<div x-data="enterpriseStudio({
-    postId: null,
-    title: '',
-    subtitle: '',
-    slug: '',
-    category: '{{ $categories->first()->name ?? 'SEO & Ranking' }}',
-    topics: [],
-    authorName: 'Admin Team',
-    authorRole: 'SEO Specialist',
-    authorAvatar: '',
-    authorBio: '',
-    authorTwitter: '',
-    authorLinkedin: '',
-    featuredImage: '',
-    featuredImageAlt: '',
-    featuredImageCaption: '',
-    videoUrl: '',
-    status: 'published',
-    excerpt: '',
-    content: '',
-    metaTitle: '',
-    metaDescription: '',
-    metaKeywords: '',
-    canonicalUrl: '',
-    ogImage: '',
-    robotsMeta: 'index, follow',
-    schemaType: 'BlogPosting',
-    twitterCardType: 'summary_large_image',
-    isFeatured: false,
-    isPinned: false,
-    allowComments: true,
-    tableOfContents: true,
-    autoSaveUrl: '{{ route('admin.blogs.autoSave') }}',
-    submitUrl: '{{ route('admin.blogs.store') }}',
-    csrfToken: '{{ csrf_token() }}'
-})" x-init="initStudio()" class="max-w-7xl mx-auto space-y-6">
+{{-- Embed initial post data cleanly as JSON --}}
+<script id="post-studio-data" type="application/json">
+    {!! json_encode([
+        'postId'               => null,
+        'title'                => '',
+        'subtitle'             => '',
+        'slug'                 => '',
+        'category'             => $categories->first()->name ?? 'SEO & Ranking',
+        'topics'               => [],
+        'authorName'           => 'Admin Team',
+        'authorRole'           => 'SEO Specialist',
+        'authorAvatar'         => '',
+        'authorBio'            => '',
+        'authorTwitter'        => '',
+        'authorLinkedin'       => '',
+        'featuredImage'        => '',
+        'featuredImageAlt'     => '',
+        'featuredImageCaption' => '',
+        'videoUrl'             => '',
+        'status'               => 'published',
+        'excerpt'              => '',
+        'content'              => '',
+        'metaTitle'            => '',
+        'metaDescription'      => '',
+        'metaKeywords'         => '',
+        'canonicalUrl'         => '',
+        'ogImage'              => '',
+        'robotsMeta'           => 'index, follow',
+        'schemaType'           => 'BlogPosting',
+        'twitterCardType'      => 'summary_large_image',
+        'isFeatured'           => false,
+        'isPinned'             => false,
+        'allowComments'        => true,
+        'tableOfContents'      => true,
+        'autoSaveUrl'          => route('admin.blogs.autoSave'),
+        'submitUrl'            => route('admin.blogs.store'),
+        'csrfToken'            => csrf_token()
+    ], JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_AMP) !!}
+</script>
+
+<div x-data="enterpriseStudio()" x-init="initStudio()" class="max-w-7xl mx-auto space-y-6">
 
     {{-- Toast Notification --}}
     <div x-show="toast.show" x-cloak x-transition
@@ -104,34 +109,26 @@
     </x-ui.card>
 
     {{-- Studio Segmented Navigation Tabs --}}
-    <div class="flex flex-wrap gap-2 border-b pb-3 text-sm font-medium" style="border-color: rgb(var(--border));">
+    <div class="flex flex-wrap gap-2 border-b border-slate-200 dark:border-slate-800 pb-3 text-xs font-bold">
         <button type="button" x-on:click="currentSection = 'editor'"
-                :class="currentSection === 'editor' ? 'bg-brand-600 text-white shadow-md' : 'text-slate-600 dark:text-slate-400 border hover:bg-slate-100 dark:hover:bg-slate-800'"
-                class="px-4 py-2 rounded-lg transition-all flex items-center gap-2"
-                :style="currentSection === 'editor' ? '' : 'border-color: rgb(var(--border));'">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931z"/></svg>
-            Content
+                :class="currentSection === 'editor' ? 'bg-brand-600 text-white shadow-md' : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-400 border border-slate-200 dark:border-slate-800 hover:bg-slate-50'"
+                class="px-4 py-2 rounded-xl transition-all flex items-center gap-2">
+            ✍️ Content &amp; Visual Editor
         </button>
         <button type="button" x-on:click="currentSection = 'media'"
-                :class="currentSection === 'media' ? 'bg-brand-600 text-white shadow-md' : 'text-slate-600 dark:text-slate-400 border hover:bg-slate-100 dark:hover:bg-slate-800'"
-                class="px-4 py-2 rounded-lg transition-all flex items-center gap-2"
-                :style="currentSection === 'media' ? '' : 'border-color: rgb(var(--border));'">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 001.5-1.5V6a1.5 1.5 0 00-1.5-1.5H3.75A1.5 1.5 0 002.25 6v12a1.5 1.5 0 001.5 1.5zm10.5-11.25h.008v.008h-.008V8.25zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z"/></svg>
-            Media
+                :class="currentSection === 'media' ? 'bg-brand-600 text-white shadow-md' : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-400 border border-slate-200 dark:border-slate-800 hover:bg-slate-50'"
+                class="px-4 py-2 rounded-xl transition-all flex items-center gap-2">
+            🖼️ Cover Media &amp; Video
         </button>
         <button type="button" x-on:click="currentSection = 'author'"
-                :class="currentSection === 'author' ? 'bg-brand-600 text-white shadow-md' : 'text-slate-600 dark:text-slate-400 border hover:bg-slate-100 dark:hover:bg-slate-800'"
-                class="px-4 py-2 rounded-lg transition-all flex items-center gap-2"
-                :style="currentSection === 'author' ? '' : 'border-color: rgb(var(--border));'">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z"/></svg>
-            Author
+                :class="currentSection === 'author' ? 'bg-brand-600 text-white shadow-md' : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-400 border border-slate-200 dark:border-slate-800 hover:bg-slate-50'"
+                class="px-4 py-2 rounded-xl transition-all flex items-center gap-2">
+            👤 Author &amp; Credentials
         </button>
         <button type="button" x-on:click="currentSection = 'seo'"
-                :class="currentSection === 'seo' ? 'bg-brand-600 text-white shadow-md' : 'text-slate-600 dark:text-slate-400 border hover:bg-slate-100 dark:hover:bg-slate-800'"
-                class="px-4 py-2 rounded-lg transition-all flex items-center gap-2"
-                :style="currentSection === 'seo' ? '' : 'border-color: rgb(var(--border));'">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z"/></svg>
-            SEO
+                :class="currentSection === 'seo' ? 'bg-brand-600 text-white shadow-md' : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-400 border border-slate-200 dark:border-slate-800 hover:bg-slate-50'"
+                class="px-4 py-2 rounded-xl transition-all flex items-center gap-2">
+            🔍 Advanced SEO &amp; Schema
         </button>
     </div>
 
@@ -147,18 +144,18 @@
                 {{-- Title & Subtitle Card --}}
                 <x-ui.card class="p-6 space-y-4">
                     <div>
-                        <x-ui.label class="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">Article Title *</x-ui.label>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">Article Title *</label>
                         <x-ui.input type="text" x-model="title" x-on:input="generateSlug()" placeholder="e.g. How to Compress WebP Images for Maximum Page Speed" class="text-base font-bold h-12" />
                     </div>
 
                     <div>
-                        <x-ui.label class="block text-xs font-semibold text-slate-500 mb-1">Subtitle / Article Tagline</x-ui.label>
+                        <label class="block text-xs font-semibold text-slate-500 mb-1">Subtitle / Article Tagline</label>
                         <x-ui.input type="text" x-model="subtitle" placeholder="e.g. Step-by-step guide to reducing payload sizes without quality loss" />
                     </div>
 
                     <div>
                         <div class="flex items-center justify-between mb-1">
-                            <x-ui.label class="block text-xs font-semibold text-slate-500">URL Slug</x-ui.label>
+                            <label class="block text-xs font-semibold text-slate-500">URL Slug</label>
                             <span class="text-[11px] font-mono text-slate-400" x-text="`https://compresslypro.com/blog/${slug}`"></span>
                         </div>
                         <x-ui.input type="text" x-model="slug" placeholder="how-to-compress-webp-images" class="font-mono text-xs" />
@@ -176,21 +173,28 @@
                     </div>
 
                     {{-- Quill Editor Container --}}
-                    <div id="quill-editor-container" class="rounded-xl overflow-hidden border border-slate-200 dark:border-slate-800">
-                        <div id="quill-editor"></div>
+                    <div x-show="quillLoaded">
+                        <div id="quill-editor-container" class="rounded-xl overflow-hidden border border-slate-200 dark:border-slate-800">
+                            <div id="quill-editor"></div>
+                        </div>
+                    </div>
+
+                    {{-- Fallback Textarea Container --}}
+                    <div x-show="!quillLoaded">
+                        <x-ui.textarea x-model="content" x-on:input="calculateMetrics()" rows="14" placeholder="Write article content here (HTML/Markdown)..." class="font-mono text-sm leading-relaxed" />
                     </div>
                 </x-ui.card>
 
                 {{-- Excerpt Card --}}
                 <x-ui.card class="p-6 space-y-2">
-                    <x-ui.label class="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Article Summary / Excerpt</x-ui.label>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Article Summary / Excerpt</label>
                     <x-ui.textarea x-model="excerpt" rows="3" placeholder="Summary shown on article listing pages and social feeds..." />
                 </x-ui.card>
 
             </div>
 
             {{-- SECTION 2: Media & Video Embed --}}
-            <div x-show="currentSection === 'media'" class="space-y-6">
+            <div x-show="currentSection === 'media'" x-cloak class="space-y-6">
 
                 <x-ui.card class="p-6 space-y-4">
                     <h3 class="text-sm font-extrabold text-slate-900 dark:text-slate-100 border-b border-slate-200 dark:border-slate-800 pb-3">Featured Cover Image</h3>
@@ -231,7 +235,7 @@
             </div>
 
             {{-- SECTION 3: Author & Credentials --}}
-            <div x-show="currentSection === 'author'" class="space-y-6">
+            <div x-show="currentSection === 'author'" x-cloak class="space-y-6">
 
                 <x-ui.card class="p-6 space-y-4">
                     <h3 class="text-sm font-extrabold text-slate-900 dark:text-slate-100 border-b border-slate-200 dark:border-slate-800 pb-3">Author Profile Details</h3>
@@ -277,7 +281,7 @@
             </div>
 
             {{-- SECTION 4: Advanced SEO & Schema --}}
-            <div x-show="currentSection === 'seo'" class="space-y-6">
+            <div x-show="currentSection === 'seo'" x-cloak class="space-y-6">
 
                 <x-ui.card class="p-6 space-y-4">
                     <h3 class="text-sm font-extrabold text-slate-900 dark:text-slate-100 border-b border-slate-200 dark:border-slate-800 pb-3">Search Engine Metadata &amp; Schema</h3>
@@ -350,30 +354,21 @@
                 </div>
 
                 {{-- Toggles --}}
-                <div class="space-y-3 pt-3 border-t text-xs font-semibold" style="border-color: rgb(var(--border));">
-                    <div class="flex items-center justify-between">
-                        <span class="text-slate-700 dark:text-slate-300 flex items-center gap-1.5">
-                            <svg class="w-3.5 h-3.5 text-amber-500" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-                            Featured Article
-                        </span>
-                        <x-ui.switch ::checked="isFeatured" x-on:change="isFeatured = $event.target.checked" />
-                    </div>
+                <div class="space-y-3 pt-3 border-t border-slate-100 dark:border-slate-800 text-xs font-semibold">
+                    <label class="flex items-center justify-between cursor-pointer">
+                        <span class="text-slate-700 dark:text-slate-300">⭐ Featured Star Article</span>
+                        <input type="checkbox" x-model="isFeatured" class="w-4 h-4 rounded text-brand-600 focus:ring-brand-500">
+                    </label>
 
-                    <div class="flex items-center justify-between">
-                        <span class="text-slate-700 dark:text-slate-300 flex items-center gap-1.5">
-                            <svg class="w-3.5 h-3.5 text-brand-500" fill="currentColor" viewBox="0 0 24 24"><path d="M16 12V4h1V2H7v2h1v8l-2 2v2h5.2v6h1.6v-6H18v-2l-2-2z"/></svg>
-                            Pin to Top
-                        </span>
-                        <x-ui.switch ::checked="isPinned" x-on:change="isPinned = $event.target.checked" />
-                    </div>
+                    <label class="flex items-center justify-between cursor-pointer">
+                        <span class="text-slate-700 dark:text-slate-300">📌 Pin to Top of Blog List</span>
+                        <input type="checkbox" x-model="isPinned" class="w-4 h-4 rounded text-brand-600 focus:ring-brand-500">
+                    </label>
 
-                    <div class="flex items-center justify-between">
-                        <span class="text-slate-700 dark:text-slate-300 flex items-center gap-1.5">
-                            <svg class="w-3.5 h-3.5 text-slate-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5"/></svg>
-                            Auto Table of Contents
-                        </span>
-                        <x-ui.switch ::checked="tableOfContents" x-on:change="tableOfContents = $event.target.checked" />
-                    </div>
+                    <label class="flex items-center justify-between cursor-pointer">
+                        <span class="text-slate-700 dark:text-slate-300">📑 Auto Table of Contents</span>
+                        <input type="checkbox" x-model="tableOfContents" class="w-4 h-4 rounded text-brand-600 focus:ring-brand-500">
+                    </label>
                 </div>
             </x-ui.card>
 
@@ -421,7 +416,7 @@
                 </div>
 
                 <div>
-                    <x-ui.label class="block text-xs font-semibold text-slate-500 mb-1">SEO Meta Description Tag</x-ui.label>
+                    <label class="block text-xs font-semibold text-slate-500 mb-1">SEO Meta Description Tag</label>
                     <x-ui.textarea x-model="metaDescription" rows="2" placeholder="SEO description tag for search engines..." />
                 </div>
             </x-ui.card>
@@ -436,42 +431,49 @@
 @push('scripts')
 <script src="https://cdn.jsdelivr.net/npm/quill@2.0.2/dist/quill.js"></script>
 <script>
-function enterpriseStudio(config) {
+function enterpriseStudio() {
+    const dataEl = document.getElementById('post-studio-data');
+    const rawData = JSON.parse(dataEl ? dataEl.textContent : '{}');
+
     return {
-        postId: config.postId,
-        title: config.title,
-        subtitle: config.subtitle || '',
-        slug: config.slug,
-        category: config.category,
-        topics: config.topics || [],
-        authorName: config.authorName,
-        authorRole: config.authorRole,
-        authorAvatar: config.authorAvatar || '',
-        authorBio: config.authorBio || '',
-        authorTwitter: config.authorTwitter || '',
-        authorLinkedin: config.authorLinkedin || '',
-        featuredImage: config.featuredImage || '',
-        featuredImageAlt: config.featuredImageAlt || '',
-        featuredImageCaption: config.featuredImageCaption || '',
-        videoUrl: config.videoUrl || '',
-        status: config.status,
-        excerpt: config.excerpt,
-        content: config.content,
-        metaTitle: config.metaTitle || '',
-        metaDescription: config.metaDescription || '',
-        metaKeywords: config.metaKeywords || '',
-        canonicalUrl: config.canonicalUrl || '',
-        ogImage: config.ogImage || '',
-        robotsMeta: config.robotsMeta || 'index, follow',
-        schemaType: config.schemaType || 'BlogPosting',
-        twitterCardType: config.twitterCardType || 'summary_large_image',
-        isFeatured: config.isFeatured || false,
-        isPinned: config.isPinned || false,
-        allowComments: config.allowComments !== false,
-        tableOfContents: config.tableOfContents !== false,
+        postId: rawData.postId || null,
+        title: rawData.title || '',
+        subtitle: rawData.subtitle || '',
+        slug: rawData.slug || '',
+        category: rawData.category || 'SEO & Ranking',
+        topics: rawData.topics || [],
+        authorName: rawData.authorName || 'Admin Team',
+        authorRole: rawData.authorRole || 'SEO Specialist',
+        authorAvatar: rawData.authorAvatar || '',
+        authorBio: rawData.authorBio || '',
+        authorTwitter: rawData.authorTwitter || '',
+        authorLinkedin: rawData.authorLinkedin || '',
+        featuredImage: rawData.featuredImage || '',
+        featuredImageAlt: rawData.featuredImageAlt || '',
+        featuredImageCaption: rawData.featuredImageCaption || '',
+        videoUrl: rawData.videoUrl || '',
+        status: rawData.status || 'published',
+        excerpt: rawData.excerpt || '',
+        content: rawData.content || '',
+        metaTitle: rawData.metaTitle || '',
+        metaDescription: rawData.metaDescription || '',
+        metaKeywords: rawData.metaKeywords || '',
+        canonicalUrl: rawData.canonicalUrl || '',
+        ogImage: rawData.ogImage || '',
+        robotsMeta: rawData.robotsMeta || 'index, follow',
+        schemaType: rawData.schemaType || 'BlogPosting',
+        twitterCardType: rawData.twitterCardType || 'summary_large_image',
+        isFeatured: rawData.isFeatured || false,
+        isPinned: rawData.isPinned || false,
+        allowComments: rawData.allowComments !== false,
+        tableOfContents: rawData.tableOfContents !== false,
+        autoSaveUrl: rawData.autoSaveUrl || '',
+        submitUrl: rawData.submitUrl || '',
+        csrfToken: rawData.csrfToken || '',
 
         currentSection: 'editor',
         quill: null,
+        quillLoaded: false,
         saving: false,
         lastSavedText: '',
         wordCount: 0,
@@ -481,34 +483,42 @@ function enterpriseStudio(config) {
         toast: { show: false, message: '', type: 'success' },
 
         initStudio() {
+            this.calculateMetrics();
+
             this.$nextTick(() => {
-                this.quill = new Quill('#quill-editor', {
-                    theme: 'snow',
-                    placeholder: 'Write article content here...',
-                    modules: {
-                        toolbar: [
-                            [{ 'header': [1, 2, 3, false] }],
-                            ['bold', 'italic', 'underline', 'strike'],
-                            [{ 'color': [] }, { 'background': [] }],
-                            [{ 'align': [] }],
-                            [{ 'list': 'ordered'}, { 'list': 'bullet' }],
-                            ['blockquote', 'code-block'],
-                            ['link', 'image', 'video'],
-                            ['clean']
-                        ]
+                try {
+                    if (typeof Quill !== 'undefined' && document.getElementById('quill-editor')) {
+                        this.quill = new Quill('#quill-editor', {
+                            theme: 'snow',
+                            placeholder: 'Write article content here...',
+                            modules: {
+                                toolbar: [
+                                    [{ 'header': [1, 2, 3, false] }],
+                                    ['bold', 'italic', 'underline', 'strike'],
+                                    [{ 'color': [] }, { 'background': [] }],
+                                    [{ 'align': [] }],
+                                    [{ 'list': 'ordered'}, { 'list': 'bullet' }],
+                                    ['blockquote', 'code-block'],
+                                    ['link', 'image', 'video'],
+                                    ['clean']
+                                ]
+                            }
+                        });
+
+                        if (this.content) {
+                            this.quill.root.innerHTML = this.content;
+                        }
+
+                        this.quill.on('text-change', () => {
+                            this.content = this.quill.root.innerHTML;
+                            this.calculateMetrics();
+                        });
+
+                        this.quillLoaded = true;
                     }
-                });
-
-                if (this.content) {
-                    this.quill.root.innerHTML = this.content;
+                } catch (err) {
+                    console.warn('Quill editor initialization deferred or unavailable:', err);
                 }
-
-                this.quill.on('text-change', () => {
-                    this.content = this.quill.root.innerHTML;
-                    this.calculateMetrics();
-                });
-
-                this.calculateMetrics();
             });
         },
 
@@ -578,12 +588,12 @@ function enterpriseStudio(config) {
         async autoSave() {
             this.saving = true;
             try {
-                const res = await fetch(config.autoSaveUrl, {
+                const res = await fetch(this.autoSaveUrl, {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/json',
                         'Accept': 'application/json',
-                        'X-CSRF-TOKEN': config.csrfToken
+                        'X-CSRF-TOKEN': this.csrfToken
                     },
                     body: JSON.stringify(this.getPayload())
                 });
@@ -606,12 +616,12 @@ function enterpriseStudio(config) {
             this.status = 'published';
             this.saving = true;
             try {
-                const res = await fetch(config.submitUrl, {
+                const res = await fetch(this.submitUrl, {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/json',
                         'Accept': 'application/json',
-                        'X-CSRF-TOKEN': config.csrfToken
+                        'X-CSRF-TOKEN': this.csrfToken
                     },
                     body: JSON.stringify(this.getPayload())
                 });

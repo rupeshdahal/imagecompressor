@@ -17,13 +17,12 @@ $colorClasses = [
 ];
 @endphp
 
-<div class="rounded-xl border p-5 shadow-sm transition-all hover:shadow-md"
-     style="border-color: rgb(var(--border)); background-color: rgb(var(--card));">
+<div class="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 shadow-sm transition-all hover:shadow-md">
     <div class="flex items-center justify-between mb-3">
-        <span class="text-xs font-bold uppercase tracking-wider" style="color: rgb(var(--muted-foreground));">{{ $label }}</span>
+        <span class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">{{ $label }}</span>
         @isset($icon)
         <span class="p-2 rounded-lg {{ $colorClasses[$color] ?? $colorClasses['brand'] }}">
-            {{ $icon }}
+            {!! $icon !!}
         </span>
         @endisset
     </div>
