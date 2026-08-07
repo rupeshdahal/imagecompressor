@@ -2,7 +2,9 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Category;
 use App\Models\Post;
+use App\Models\Topic;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
 
@@ -16,6 +18,8 @@ class AdminBlogController extends Controller
         $search = $request->get('search');
         $category = $request->get('category');
         $status = $request->get('status');
+
+        $categories = Category::orderBy('name', 'asc')->get();
 
         $posts = Post::when($search, function ($query, $search) {
             $query->where(function ($q) use ($search) {
@@ -32,7 +36,7 @@ class AdminBlogController extends Controller
         ->orderBy('created_at', 'desc')
         ->paginate(15);
 
-        return view('admin.blogs.index', compact('posts', 'search', 'category', 'status'));
+        return view('admin.blogs.index', compact('posts', 'search', 'category', 'status', 'categories'));
     }
 
     /**
@@ -40,7 +44,10 @@ class AdminBlogController extends Controller
      */
     public function create()
     {
-        return view('admin.blogs.create');
+        $categories = Category::orderBy('name', 'asc')->get();
+        $topics = Topic::orderBy('name', 'asc')->get();
+
+        return view('admin.blogs.create', compact('categories', 'topics'));
     }
 
     /**
@@ -70,7 +77,10 @@ class AdminBlogController extends Controller
      */
     public function edit(Post $post)
     {
-        return view('admin.blogs.edit', compact('post'));
+        $categories = Category::orderBy('name', 'asc')->get();
+        $topics = Topic::orderBy('name', 'asc')->get();
+
+        return view('admin.blogs.edit', compact('post', 'categories', 'topics'));
     }
 
     /**
@@ -109,9 +119,14 @@ class AdminBlogController extends Controller
             'topics'           => 'nullable|array',
             'author_name'      => 'nullable|string|max:255',
             'author_role'      => 'nullable|string|max:255',
+            'featured_image'   => 'nullable|string',
             'excerpt'          => 'nullable|string',
             'content'          => 'nullable|string',
+            'meta_title'       => 'nullable|string|max:255',
             'meta_description' => 'nullable|string|max:255',
+            'meta_keywords'    => 'nullable|string|max:255',
+            'canonical_url'    => 'nullable|string|max:255',
+            'og_image'         => 'nullable|string|max:255',
             'status'           => 'nullable|string|in:draft,published,scheduled',
         ]);
 
@@ -180,9 +195,14 @@ class AdminBlogController extends Controller
             'topics'           => 'nullable|array',
             'author_name'      => 'required|string|max:255',
             'author_role'      => 'required|string|max:255',
+            'featured_image'   => 'nullable|string',
             'excerpt'          => 'nullable|string',
             'content'          => 'required|string',
+            'meta_title'       => 'nullable|string|max:255',
             'meta_description' => 'nullable|string|max:255',
+            'meta_keywords'    => 'nullable|string|max:255',
+            'canonical_url'    => 'nullable|string|max:255',
+            'og_image'         => 'nullable|string|max:255',
             'status'           => 'required|string|in:draft,published,scheduled',
         ];
 

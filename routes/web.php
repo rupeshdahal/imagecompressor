@@ -5,6 +5,8 @@ use App\Http\Controllers\ImageController;
 use App\Http\Controllers\ReportController;
 use App\Http\Controllers\AdminController;
 use App\Http\Controllers\AdminBlogController;
+use App\Http\Controllers\AdminCategoryController;
+use App\Http\Controllers\AdminTopicController;
 use App\Http\Controllers\T2Controller;
 use App\Models\Post;
 
@@ -225,6 +227,18 @@ Route::middleware('admin.auth')->group(function () {
     Route::put('/admin/blogs/{post}', [AdminBlogController::class, 'update'])->name('admin.blogs.update');
     Route::delete('/admin/blogs/{post}', [AdminBlogController::class, 'destroy'])->name('admin.blogs.destroy');
     Route::post('/admin/blogs/{post}/toggle', [AdminBlogController::class, 'togglePublish'])->name('admin.blogs.toggle');
+
+    // Admin Category Management CRUD
+    Route::get('/admin/categories', [AdminCategoryController::class, 'index'])->name('admin.categories.index');
+    Route::post('/admin/categories', [AdminCategoryController::class, 'store'])->name('admin.categories.store');
+    Route::put('/admin/categories/{category}', [AdminCategoryController::class, 'update'])->name('admin.categories.update');
+    Route::delete('/admin/categories/{category}', [AdminCategoryController::class, 'destroy'])->name('admin.categories.destroy');
+
+    // Admin Topic Tag Management CRUD
+    Route::get('/admin/topics', [AdminTopicController::class, 'index'])->name('admin.topics.index');
+    Route::post('/admin/topics', [AdminTopicController::class, 'store'])->name('admin.topics.store');
+    Route::put('/admin/topics/{topic}', [AdminTopicController::class, 'update'])->name('admin.topics.update');
+    Route::delete('/admin/topics/{topic}', [AdminTopicController::class, 'destroy'])->name('admin.topics.destroy');
 });
 
 Route::fallback(fn () => response('Not Found', 404, [

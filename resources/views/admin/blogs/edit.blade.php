@@ -8,14 +8,19 @@
     postId: {{ $post->id }},
     title: @js($post->title),
     slug: @js($post->slug),
-    category: @js($post->category ?? 'SEO'),
+    category: @js($post->category ?? 'SEO & Ranking'),
     topics: @js($post->topics_array ?? []),
     authorName: @js($post->author_name ?? 'Admin Team'),
     authorRole: @js($post->author_role ?? 'SEO Specialist'),
+    featuredImage: @js($post->featured_image ?? ''),
     status: @js($post->status ?? ($post->is_published ? 'published' : 'draft')),
     excerpt: @js($post->excerpt ?? ''),
     content: @js($post->content ?? ''),
+    metaTitle: @js($post->meta_title ?? ''),
     metaDescription: @js($post->meta_description ?? ''),
+    metaKeywords: @js($post->meta_keywords ?? ''),
+    canonicalUrl: @js($post->canonical_url ?? ''),
+    ogImage: @js($post->og_image ?? ''),
     autoSaveUrl: '{{ route('admin.blogs.autoSave') }}',
     submitUrl: '{{ route('admin.blogs.update', $post->id) }}',
     csrfToken: '{{ csrf_token() }}'
@@ -36,7 +41,7 @@
                 &larr; Back to Articles List
             </a>
             <h2 class="text-2xl font-extrabold text-gray-900 dark:text-gray-100">Edit Article #{{ $post->id }}</h2>
-            <p class="text-xs text-gray-500 dark:text-gray-400 mt-0.5">Modify article content, taxonomy tags, author roles, and Google SERP preview.</p>
+            <p class="text-xs text-gray-500 dark:text-gray-400 mt-0.5">Modify article content, featured media, advanced SEO &amp; OpenGraph tags, and SERP preview.</p>
         </div>
         <div class="flex items-center gap-3">
             <span class="text-xs text-gray-400 font-medium" x-text="lastSavedText"></span>
@@ -73,6 +78,25 @@
                     </div>
                     <input type="text" x-model="slug"
                            class="w-full bg-gray-50 dark:bg-gray-800/80 border border-gray-200 dark:border-gray-700 rounded-xl px-4 py-2 text-xs font-mono focus:outline-none focus:ring-2 focus:ring-brand-500">
+                </div>
+            </div>
+
+            {{-- Featured Media Section Card --}}
+            <div class="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-2xl p-6 shadow-sm space-y-4">
+                <h3 class="text-xs font-bold uppercase tracking-wider text-gray-500 dark:text-gray-400 flex items-center justify-between">
+                    <span>Featured Media Cover Image</span>
+                    <span class="text-[10px] text-gray-400">URL / Asset Path</span>
+                </h3>
+
+                <div>
+                    <input type="text" x-model="featuredImage" placeholder="https://images.unsplash.com/photo-... or /images/banner.webp"
+                           class="w-full bg-gray-50 dark:bg-gray-800/80 border border-gray-200 dark:border-gray-700 rounded-xl px-4 py-2.5 text-xs font-mono focus:outline-none focus:ring-2 focus:ring-brand-500 mb-3">
+
+                    <template x-if="featuredImage">
+                        <div class="relative rounded-xl overflow-hidden border border-gray-200 dark:border-gray-800 max-h-48 bg-gray-100 dark:bg-gray-950 flex items-center justify-center">
+                            <img :src="featuredImage" alt="Featured Cover" class="w-full h-48 object-cover">
+                        </div>
+                    </template>
                 </div>
             </div>
 
@@ -124,6 +148,41 @@
                 </div>
             </div>
 
+            {{-- Advanced SEO & OpenGraph Section Card --}}
+            <div class="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-2xl p-6 shadow-sm space-y-4">
+                <h3 class="text-xs font-bold uppercase tracking-wider text-gray-500 dark:text-gray-400 border-b border-gray-200 dark:border-gray-800 pb-3">
+                    Advanced SEO &amp; OpenGraph Metadata
+                </h3>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-500 mb-1">SEO Title Override (meta_title)</label>
+                        <input type="text" x-model="metaTitle" placeholder="Custom SERP title..."
+                               class="w-full bg-gray-50 dark:bg-gray-800/80 border border-gray-200 dark:border-gray-700 rounded-xl px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-brand-500">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-500 mb-1">SEO Keywords (comma separated)</label>
+                        <input type="text" x-model="metaKeywords" placeholder="image compressor, webp, photo size..."
+                               class="w-full bg-gray-50 dark:bg-gray-800/80 border border-gray-200 dark:border-gray-700 rounded-xl px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-brand-500">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-500 mb-1">Canonical URL Override</label>
+                        <input type="text" x-model="canonicalUrl" placeholder="https://compresslypro.com/blog/..."
+                               class="w-full bg-gray-50 dark:bg-gray-800/80 border border-gray-200 dark:border-gray-700 rounded-xl px-3 py-2 text-xs font-mono focus:outline-none focus:ring-2 focus:ring-brand-500">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-500 mb-1">Social OG Image URL (og_image)</label>
+                        <input type="text" x-model="ogImage" placeholder="https://.../og-cover.png"
+                               class="w-full bg-gray-50 dark:bg-gray-800/80 border border-gray-200 dark:border-gray-700 rounded-xl px-3 py-2 text-xs font-mono focus:outline-none focus:ring-2 focus:ring-brand-500">
+                    </div>
+                </div>
+            </div>
+
             {{-- Excerpt Card --}}
             <div class="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-2xl p-6 shadow-sm space-y-2">
                 <label class="block text-xs font-bold uppercase tracking-wider text-gray-500 dark:text-gray-400">Article Excerpt</label>
@@ -155,30 +214,30 @@
 
             {{-- Taxonomy Card: Category & Topics --}}
             <div class="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-2xl p-6 shadow-sm space-y-4">
-                <h3 class="text-sm font-extrabold text-gray-900 dark:text-gray-100 border-b border-gray-200 dark:border-gray-800 pb-3">Taxonomy &amp; Topics</h3>
+                <div class="flex items-center justify-between border-b border-gray-200 dark:border-gray-800 pb-3">
+                    <h3 class="text-sm font-extrabold text-gray-900 dark:text-gray-100">Taxonomy &amp; Topics</h3>
+                    <a href="{{ route('admin.categories.index') }}" target="_blank" class="text-[10px] text-brand-600 dark:text-brand-400 hover:underline">Manage CRUD &rarr;</a>
+                </div>
 
                 <div>
-                    <label class="block text-xs font-semibold text-gray-500 mb-2">Category</label>
+                    <label class="block text-xs font-semibold text-gray-500 mb-2">Category (from DB)</label>
                     <select x-model="category" class="w-full bg-gray-50 dark:bg-gray-800/80 border border-gray-200 dark:border-gray-700 rounded-xl px-4 py-2.5 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-brand-500">
-                        <option value="SEO">SEO &amp; Ranking</option>
-                        <option value="Image Optimization">Image Optimization</option>
-                        <option value="Format Guides">Format Guides (WebP / JPG)</option>
-                        <option value="Design Workflow">Design &amp; E-commerce</option>
-                        <option value="Web Performance">Web Performance &amp; LCP</option>
-                        <option value="General">General News</option>
+                        @foreach($categories as $cat)
+                        <option value="{{ $cat->name }}">{{ $cat->name }}</option>
+                        @endforeach
                     </select>
                 </div>
 
                 <div>
-                    <label class="block text-xs font-semibold text-gray-500 mb-2">Select Topic Tags</label>
+                    <label class="block text-xs font-semibold text-gray-500 mb-2">Select Topic Tags (from DB)</label>
                     <div class="flex flex-wrap gap-1.5">
-                        <template x-for="tag in availableTags" :key="tag">
-                            <button type="button" x-on:click="toggleTag(tag)"
-                                    :class="topics.includes(tag) ? 'bg-brand-600 text-white' : 'bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300 hover:bg-gray-200'"
-                                    class="px-2.5 py-1 rounded-full text-xs font-semibold transition-all">
-                                <span x-text="`#${tag}`"></span>
-                            </button>
-                        </template>
+                        @foreach($topics as $top)
+                        <button type="button" x-on:click="toggleTag('{{ $top->name }}')"
+                                :class="topics.includes('{{ $top->name }}') ? 'bg-brand-600 text-white' : 'bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300 hover:bg-gray-200'"
+                                class="px-2.5 py-1 rounded-full text-xs font-semibold transition-all">
+                            <span>#{{ $top->name }}</span>
+                        </button>
+                        @endforeach
                     </div>
                 </div>
             </div>
@@ -214,7 +273,7 @@
                 {{-- SERP Card --}}
                 <div class="p-4 bg-gray-50 dark:bg-gray-950 rounded-xl border border-gray-200 dark:border-gray-800 space-y-1">
                     <p class="text-[11px] text-gray-600 dark:text-gray-400 font-mono truncate">https://compresslypro.com &rsaquo; blog &rsaquo; <span x-text="slug || 'url-slug'"></span></p>
-                    <h4 class="text-sm font-semibold text-blue-700 dark:text-blue-400 hover:underline leading-snug cursor-pointer" x-text="title || 'Your Article Title Search Preview'"></h4>
+                    <h4 class="text-sm font-semibold text-blue-700 dark:text-blue-400 hover:underline leading-snug cursor-pointer" x-text="metaTitle || title || 'Your Article Title Search Preview'"></h4>
                     <p class="text-xs text-gray-600 dark:text-gray-400 line-clamp-2 leading-relaxed" x-text="metaDescription || excerpt || 'Enter meta description tag to preview how Google displays article snippet...'"></p>
                 </div>
 
@@ -241,10 +300,15 @@ function blogStudio(config) {
         topics: config.topics || [],
         authorName: config.authorName,
         authorRole: config.authorRole,
+        featuredImage: config.featuredImage || '',
         status: config.status,
         excerpt: config.excerpt,
         content: config.content,
-        metaDescription: config.metaDescription,
+        metaTitle: config.metaTitle || '',
+        metaDescription: config.metaDescription || '',
+        metaKeywords: config.metaKeywords || '',
+        canonicalUrl: config.canonicalUrl || '',
+        ogImage: config.ogImage || '',
 
         activeTab: 'write',
         saving: false,
@@ -252,8 +316,6 @@ function blogStudio(config) {
         wordCount: 0,
         characterCount: 0,
         readingTime: 1,
-
-        availableTags: ['WebP', 'JPG', 'PNG', 'PDF', 'SEO', 'Core Web Vitals', 'WordPress', 'Email', 'Batch', 'Watermark'],
 
         toast: { show: false, message: '', type: 'success' },
 
@@ -321,9 +383,14 @@ function blogStudio(config) {
                         topics: this.topics,
                         author_name: this.authorName,
                         author_role: this.authorRole,
+                        featured_image: this.featuredImage,
                         excerpt: this.excerpt,
                         content: this.content,
+                        meta_title: this.metaTitle,
                         meta_description: this.metaDescription,
+                        meta_keywords: this.metaKeywords,
+                        canonical_url: this.canonicalUrl,
+                        og_image: this.ogImage,
                         status: this.status
                     })
                 });
@@ -359,9 +426,14 @@ function blogStudio(config) {
                         topics: this.topics,
                         author_name: this.authorName,
                         author_role: this.authorRole,
+                        featured_image: this.featuredImage,
                         excerpt: this.excerpt,
                         content: this.content,
+                        meta_title: this.metaTitle,
                         meta_description: this.metaDescription,
+                        meta_keywords: this.metaKeywords,
+                        canonical_url: this.canonicalUrl,
+                        og_image: this.ogImage,
                         status: this.status
                     })
                 });
