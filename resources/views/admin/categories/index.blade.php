@@ -1,122 +1,135 @@
 @extends('layouts.admin')
 
-@section('title', 'Categories Management – CompresslyPro Admin')
-@section('header-title', 'Category Management')
+@section('title', 'Categories – CompresslyPro Admin')
+@section('header-title', 'Categories')
 
 @section('content')
-<div x-data="{
-    showModal: false,
-    editMode: false,
-    form: { id: null, name: '', slug: '', color: '#6366f1', description: '' },
-    openCreate() {
-        this.editMode = false;
-        this.form = { id: null, name: '', slug: '', color: '#6366f1', description: '' };
-        this.showModal = true;
-    },
-    openEdit(cat) {
-        this.editMode = true;
-        this.form = { id: cat.id, name: cat.name, slug: cat.slug, color: cat.color || '#6366f1', description: cat.description || '' };
-        this.showModal = true;
-    }
-}" class="max-w-6xl mx-auto space-y-6">
+<div x-data="{ showModal: false, editMode: false, editId: null, name: '', slug: '', description: '', badgeColor: 'brand' }" class="animate-slide-up space-y-6">
 
-    {{-- Top Header Row --}}
-    <div class="flex items-center justify-between bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-2xl p-6 shadow-sm">
+    @if(session('success'))
+    <x-ui.alert variant="success" icon='<svg class="w-5 h-5 text-emerald-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>'>
+        {{ session('success') }}
+    </x-ui.alert>
+    @endif
+
+    {{-- Header --}}
+    <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
         <div>
-            <h2 class="text-2xl font-extrabold text-gray-900 dark:text-gray-100">Blog Categories</h2>
-            <p class="text-xs text-gray-500 dark:text-gray-400 mt-0.5">Organize blog articles into categories with custom color badges.</p>
+            <h2 class="text-xl font-bold text-slate-900 dark:text-slate-100">Category Management</h2>
+            <p class="text-sm text-slate-500 dark:text-slate-400">Organize blog post categories with color-coded badges.</p>
         </div>
-        <button type="button" x-on:click="openCreate()" class="bg-brand-600 hover:bg-brand-500 text-white font-bold px-5 py-2.5 rounded-xl shadow-lg shadow-brand-500/25 transition-all text-xs flex items-center gap-2">
-            + Add New Category
+        <button type="button" x-on:click="showModal = true; editMode = false; name = ''; slug = ''; description = ''; badgeColor = 'brand'"
+                class="inline-flex items-center gap-2 bg-brand-600 hover:bg-brand-500 text-white font-medium px-4 py-2.5 rounded-lg shadow-lg shadow-brand-500/25 transition-all text-sm active:scale-[0.98]">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"/></svg>
+            Add Category
         </button>
     </div>
 
-    @if(session('success'))
-    <div class="bg-emerald-50 dark:bg-emerald-900/30 border border-emerald-200 dark:border-emerald-800 text-emerald-800 dark:text-emerald-300 p-4 rounded-xl text-sm font-semibold">
-        {{ session('success') }}
-    </div>
-    @endif
-
     {{-- Categories Table --}}
-    <div class="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-2xl overflow-hidden shadow-sm">
-        <table class="w-full text-left border-collapse">
-            <thead>
-                <tr class="bg-gray-50 dark:bg-gray-800/50 text-gray-500 dark:text-gray-400 text-xs uppercase tracking-wider border-b border-gray-200 dark:border-gray-800">
-                    <th class="py-4 px-6">Badge &amp; Category Name</th>
-                    <th class="py-4 px-6">Slug</th>
-                    <th class="py-4 px-6">Description</th>
-                    <th class="py-4 px-6 text-right">Actions</th>
-                </tr>
-            </thead>
-            <tbody class="divide-y divide-gray-200 dark:divide-gray-800 text-sm">
-                @forelse($categories as $cat)
-                <tr class="hover:bg-gray-50 dark:hover:bg-gray-800/30 transition-colors">
-                    <td class="py-4 px-6 font-bold text-gray-900 dark:text-gray-100 flex items-center gap-3">
-                        <span class="w-3.5 h-3.5 rounded-full inline-block" style="background-color: {{ $cat->color }}"></span>
-                        <span>{{ $cat->name }}</span>
-                    </td>
-                    <td class="py-4 px-6 font-mono text-xs text-gray-500 dark:text-gray-400">
-                        {{ $cat->slug }}
-                    </td>
-                    <td class="py-4 px-6 text-xs text-gray-500 dark:text-gray-400 max-w-sm truncate">
-                        {{ $cat->description ?? '—' }}
-                    </td>
-                    <td class="py-4 px-6 text-right space-x-2">
-                        <button type="button" x-on:click="openEdit({{ $cat }})" class="text-xs font-bold text-brand-600 dark:text-brand-400 hover:underline">
-                            Edit
-                        </button>
-                        <form action="{{ route('admin.categories.destroy', $cat->id) }}" method="POST" class="inline-block" onsubmit="return confirm('Delete category {{ $cat->name }}?')">
-                            @csrf
-                            @method('DELETE')
-                            <button type="submit" class="text-xs font-semibold text-red-600 dark:text-red-400 hover:underline">
-                                Delete
-                            </button>
-                        </form>
-                    </td>
-                </tr>
-                @empty
-                <tr>
-                    <td colspan="4" class="py-8 px-6 text-center text-gray-500">No categories created yet.</td>
-                </tr>
-                @endforelse
-            </tbody>
-        </table>
-    </div>
+    <x-ui.card class="overflow-hidden">
+        <div class="overflow-x-auto">
+            <table class="w-full text-left text-sm">
+                <thead>
+                    <tr class="border-b" style="border-color: rgb(var(--border)); background-color: rgb(var(--muted) / 0.5);">
+                        <th class="py-3.5 px-4 text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Name</th>
+                        <th class="py-3.5 px-4 text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Badge</th>
+                        <th class="py-3.5 px-4 text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 hidden md:table-cell">Slug</th>
+                        <th class="py-3.5 px-4 text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 hidden lg:table-cell">Description</th>
+                        <th class="py-3.5 px-4 text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 text-right">Actions</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y" style="border-color: rgb(var(--border));">
+                    @forelse($categories as $category)
+                    <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/30 transition-colors">
+                        <td class="py-3.5 px-4">
+                            <p class="font-semibold text-slate-900 dark:text-slate-100">{{ $category->name }}</p>
+                        </td>
+                        <td class="py-3.5 px-4">
+                            <span class="inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-semibold"
+                                  style="background-color: {{ $category->badge_color ?? '#4f46e5' }}20; color: {{ $category->badge_color ?? '#4f46e5' }};">
+                                <span class="w-1.5 h-1.5 rounded-full" style="background-color: {{ $category->badge_color ?? '#4f46e5' }};"></span>
+                                {{ $category->name }}
+                            </span>
+                        </td>
+                        <td class="py-3.5 px-4 hidden md:table-cell">
+                            <code class="text-xs text-slate-500 dark:text-slate-400 font-mono">{{ $category->slug }}</code>
+                        </td>
+                        <td class="py-3.5 px-4 hidden lg:table-cell">
+                            <p class="text-sm text-slate-600 dark:text-slate-400 line-clamp-1">{{ $category->description ?? '—' }}</p>
+                        </td>
+                        <td class="py-3.5 px-4 text-right">
+                            <div class="inline-flex items-center gap-1">
+                                <button type="button" x-on:click="editMode = true; showModal = true; editId = {{ $category->id }}; name = '{{ $category->name }}'; slug = '{{ $category->slug }}'; description = '{{ $category->description ?? '' }}'; badgeColor = '{{ $category->badge_color ?? '#4f46e5' }}'"
+                                        class="p-1.5 rounded-md text-brand-600 dark:text-brand-400 hover:bg-brand-50 dark:hover:bg-brand-900/20 transition-colors" title="Edit">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931z"/></svg>
+                                </button>
+                                <form action="{{ route('admin.categories.destroy', $category->id) }}" method="POST" class="inline-block" onsubmit="return confirm('Delete this category?')">
+                                    @csrf
+                                    @method('DELETE')
+                                    <button type="submit" class="p-1.5 rounded-md text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-900/20 transition-colors" title="Delete">
+                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14.74 9l-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 01-2.244 2.077H8.084a2.25 2.25 0 01-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 00-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 013.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 00-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 00-7.5 0"/></svg>
+                                    </button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                    @empty
+                    <tr>
+                        <td colspan="5" class="py-12 px-6 text-center">
+                            <div class="inline-flex flex-col items-center gap-3">
+                                <div class="p-3 rounded-full bg-slate-100 dark:bg-slate-800">
+                                    <svg class="w-8 h-8 text-slate-400" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 12.75l8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12.75M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25"/></svg>
+                                </div>
+                                <p class="text-slate-500 dark:text-slate-400 text-sm">No categories yet.</p>
+                            </div>
+                        </td>
+                    </tr>
+                    @endforelse
+                </tbody>
+            </table>
+        </div>
+    </x-ui.card>
 
-    {{-- Create / Edit Modal --}}
-    <div x-show="showModal" x-cloak class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
-        <div class="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-4">
-            <h3 class="text-lg font-extrabold text-gray-900 dark:text-gray-100" x-text="editMode ? 'Edit Category' : 'Create Category'"></h3>
-
-            <form :action="editMode ? `/admin/categories/${form.id}` : '{{ route('admin.categories.store') }}'" method="POST" class="space-y-4">
+    {{-- Modal Dialog --}}
+    <div x-show="showModal" x-cloak
+         class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm"
+         x-transition.opacity
+         @keydown.escape.window="showModal = false">
+        <div class="w-full max-w-md rounded-xl shadow-2xl border animate-scale-in"
+             style="background-color: rgb(var(--card)); border-color: rgb(var(--border));"
+             @click.outside="showModal = false">
+            <div class="p-6 border-b" style="border-color: rgb(var(--border));">
+                <h3 class="text-lg font-bold text-slate-900 dark:text-slate-100" x-text="editMode ? 'Edit Category' : 'New Category'"></h3>
+                <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Configure category details and badge color.</p>
+            </div>
+            <form action="{{ route('admin.categories.store') }}" method="POST" class="p-6 space-y-4">
                 @csrf
-                <template x-if="editMode">
-                    <input type="hidden" name="_method" value="PUT">
-                </template>
-
+                <input type="hidden" name="id" x-bind:value="editId">
+                <input type="hidden" name="_method" x-bind:value="editMode ? 'PUT' : 'POST'">
                 <div>
-                    <label class="block text-xs font-bold uppercase tracking-wider text-gray-500 mb-1">Category Name</label>
-                    <input type="text" name="name" x-model="form.name" required placeholder="e.g. Image SEO"
-                           class="w-full bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500">
+                    <x-ui.label class="block mb-2">Name</x-ui.label>
+                    <x-ui.input type="text" name="name" x-model="name" placeholder="SEO & Ranking" required />
                 </div>
-
                 <div>
-                    <label class="block text-xs font-bold uppercase tracking-wider text-gray-500 mb-1">Badge Color Hex</label>
-                    <div class="flex items-center gap-3">
-                        <input type="color" name="color" x-model="form.color" class="w-10 h-10 rounded-lg cursor-pointer border-0">
-                        <input type="text" x-model="form.color" class="flex-1 bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl px-3 py-2 text-xs font-mono">
+                    <x-ui.label class="block mb-2">Slug</x-ui.label>
+                    <x-ui.input type="text" name="slug" x-model="slug" placeholder="seo-ranking" class="font-mono text-xs" required />
+                </div>
+                <div>
+                    <x-ui.label class="block mb-2">Badge Color</x-ui.label>
+                    <div class="flex items-center gap-2">
+                        <input type="color" name="badge_color" x-model="badgeColor" class="w-10 h-10 rounded-lg border cursor-pointer" style="border-color: rgb(var(--border));">
+                        <x-ui.input type="text" x-model="badgeColor" class="font-mono text-xs flex-1" />
                     </div>
                 </div>
-
                 <div>
-                    <label class="block text-xs font-bold uppercase tracking-wider text-gray-500 mb-1">Description</label>
-                    <textarea name="description" x-model="form.description" rows="3" placeholder="Category summary..."
-                              class="w-full bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500"></textarea>
+                    <x-ui.label class="block mb-2">Description</x-ui.label>
+                    <x-ui.textarea name="description" x-model="description" rows="2" placeholder="Optional description..."></x-ui.textarea>
                 </div>
-
-                <div class="flex items-center justify-end gap-3 pt-3 border-t border-gray-100 dark:border-gray-800">
-                    <button type="button" x-on:click="showModal = false" class="px-4 py-2 rounded-xl text-xs font-semibold hover:bg-gray-100 dark:hover:bg-gray-800">Cancel</button>
-                    <button type="submit" class="bg-brand-600 text-white font-bold px-5 py-2 rounded-xl text-xs shadow-lg shadow-brand-500/25 hover:bg-brand-500">Save Category</button>
+                <div class="flex items-center justify-end gap-3 pt-2">
+                    <button type="button" x-on:click="showModal = false" class="px-4 py-2 rounded-lg text-sm font-medium border transition-all hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300" style="border-color: rgb(var(--border));">Cancel</button>
+                    <button type="submit" class="px-4 py-2 rounded-lg text-sm font-medium bg-brand-600 hover:bg-brand-500 text-white transition-all active:scale-[0.98]">
+                        <span x-text="editMode ? 'Update' : 'Create'"></span>
+                    </button>
                 </div>
             </form>
         </div>

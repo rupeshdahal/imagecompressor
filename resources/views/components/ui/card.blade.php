@@ -1,3 +1,4 @@
-<div {{ $attributes->merge(['class' => 'rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-950 dark:text-slate-50 shadow-sm transition-all']) }}>
+<div {{ $attributes->merge(['class' => 'rounded-xl border text-card-foreground shadow-sm transition-all']) }}
+     style="border-color: rgb(var(--border)); background-color: rgb(var(--card)); color: rgb(var(--card-foreground));">
     {{ $slot }}
 </div>
