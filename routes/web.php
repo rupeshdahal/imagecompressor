@@ -64,6 +64,44 @@ Route::redirect('/tools/pdf-to-image', '/pdf-to-image', 301);
 Route::get('/blog', fn () => view('blog.index'))->name('blog');
 Route::get('/sitemap', fn () => view('pages.sitemap', ['blogSlugs' => $blogSlugs]))->name('sitemap.html');
 
+Route::get('/sitemap.xml', function () use ($blogSlugs) {
+    $baseUrl = config('app.url', 'https://compresslypro.com');
+    $staticUrls = [
+        '/',
+        '/compress',
+        '/compress-jpg',
+        '/compress-webp',
+        '/compress-gif',
+        '/convert',
+        '/resize',
+        '/batch-compress',
+        '/watermark',
+        '/image-to-pdf',
+        '/pdf-to-image',
+        '/about',
+        '/contact',
+        '/privacy-policy',
+        '/terms',
+        '/sitemap',
+        '/blog',
+    ];
+
+    $xml = '<?xml version="1.0" encoding="UTF-8"?>' . "\n";
+    $xml .= '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' . "\n";
+
+    foreach ($staticUrls as $url) {
+        $xml .= '  <url><loc>' . htmlspecialchars($baseUrl . $url) . '</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>' . "\n";
+    }
+
+    foreach ($blogSlugs as $slug) {
+        $xml .= '  <url><loc>' . htmlspecialchars($baseUrl . '/blog/' . $slug) . '</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>' . "\n";
+    }
+
+    $xml .= '</urlset>';
+
+    return response($xml, 200, ['Content-Type' => 'text/xml; charset=UTF-8']);
+})->name('sitemap.xml');
+
 Route::get('/blog/{slug}', function (string $slug) use ($blogSlugs) {
     if (! in_array($slug, $blogSlugs, true)) {
         abort(404);

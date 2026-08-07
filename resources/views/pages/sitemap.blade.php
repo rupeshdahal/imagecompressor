@@ -26,7 +26,10 @@
         <article class="bg-white border border-gray-200 rounded-2xl p-6 shadow-sm">
             <h2 class="text-xl font-bold text-gray-900 mb-4">Image Tools</h2>
             <ul class="space-y-2 text-brand-700">
-                <li><a class="hover:underline" href="{{ route('tool.compress') }}">Image Compressor</a></li>
+                <li><a class="hover:underline" href="{{ route('tool.compress') }}">All-in-One Image Compressor</a></li>
+                <li><a class="hover:underline" href="{{ route('tool.compress.jpg') }}">JPG Compressor</a></li>
+                <li><a class="hover:underline" href="{{ route('tool.compress.webp') }}">WebP Compressor</a></li>
+                <li><a class="hover:underline" href="{{ route('tool.compress.gif') }}">GIF Compressor</a></li>
                 <li><a class="hover:underline" href="{{ route('tool.convert') }}">Image Converter</a></li>
                 <li><a class="hover:underline" href="{{ route('tool.resize') }}">Image Resizer</a></li>
                 <li><a class="hover:underline" href="{{ route('tool.batch') }}">Batch Compressor</a></li>
