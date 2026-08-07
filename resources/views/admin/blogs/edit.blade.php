@@ -111,22 +111,22 @@
     {{-- Studio Segmented Navigation Tabs --}}
     <div class="flex flex-wrap gap-2 border-b border-slate-200 dark:border-slate-800 pb-3 text-xs font-bold">
         <button type="button" x-on:click="currentSection = 'editor'"
-                :class="currentSection === 'editor' ? 'bg-brand-600 text-white shadow-md' : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-400 border border-slate-200 dark:border-slate-800 hover:bg-slate-50'"
+                :class="currentSection === 'editor' ? 'bg-brand-600 text-white shadow-md' : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-400 border border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800'"
                 class="px-4 py-2 rounded-xl transition-all flex items-center gap-2">
             ✍️ Content &amp; Visual Editor
         </button>
         <button type="button" x-on:click="currentSection = 'media'"
-                :class="currentSection === 'media' ? 'bg-brand-600 text-white shadow-md' : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-400 border border-slate-200 dark:border-slate-800 hover:bg-slate-50'"
+                :class="currentSection === 'media' ? 'bg-brand-600 text-white shadow-md' : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-400 border border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800'"
                 class="px-4 py-2 rounded-xl transition-all flex items-center gap-2">
             🖼️ Cover Media &amp; Video
         </button>
         <button type="button" x-on:click="currentSection = 'author'"
-                :class="currentSection === 'author' ? 'bg-brand-600 text-white shadow-md' : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-400 border border-slate-200 dark:border-slate-800 hover:bg-slate-50'"
+                :class="currentSection === 'author' ? 'bg-brand-600 text-white shadow-md' : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-400 border border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800'"
                 class="px-4 py-2 rounded-xl transition-all flex items-center gap-2">
             👤 Author &amp; Credentials
         </button>
         <button type="button" x-on:click="currentSection = 'seo'"
-                :class="currentSection === 'seo' ? 'bg-brand-600 text-white shadow-md' : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-400 border border-slate-200 dark:border-slate-800 hover:bg-slate-50'"
+                :class="currentSection === 'seo' ? 'bg-brand-600 text-white shadow-md' : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-400 border border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800'"
                 class="px-4 py-2 rounded-xl transition-all flex items-center gap-2">
             🔍 Advanced SEO &amp; Schema
         </button>

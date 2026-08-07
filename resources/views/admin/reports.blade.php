@@ -25,7 +25,7 @@
 
                         <div class="flex flex-wrap items-center gap-2">
                             <select x-model="actionFilter" x-on:change="applyFilters()"
-                                    class="px-3 py-2 rounded-lg text-sm bg-transparent border text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-ring transition-all"
+                                    class="px-3 py-2 rounded-lg text-sm bg-transparent dark:bg-slate-900 border text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-ring transition-all"
                                     style="border-color: rgb(var(--border));">
                                 <option value="all">All Actions</option>
                                 <template x-for="action in (data.filters?.available_actions || [])" :key="`action-${action}`">
@@ -34,7 +34,7 @@
                             </select>
 
                             <select x-model="formatFilter" x-on:change="applyFilters()"
-                                    class="px-3 py-2 rounded-lg text-sm bg-transparent border text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-ring transition-all"
+                                    class="px-3 py-2 rounded-lg text-sm bg-transparent dark:bg-slate-900 border text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-ring transition-all"
                                     style="border-color: rgb(var(--border));">
                                 <option value="all">All Formats</option>
                                 <template x-for="format in (data.filters?.available_formats || [])" :key="`format-${format}`">
@@ -290,7 +290,7 @@
                             <div class="flex items-center gap-2">
                                 <label class="text-xs text-slate-500 dark:text-slate-400">Rows</label>
                                 <select x-model.number="perPage" x-on:change="changePerPage(perPage)"
-                                        class="px-2 py-1.5 rounded-md text-xs bg-transparent border text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-ring"
+                                        class="px-2 py-1.5 rounded-md text-xs bg-transparent dark:bg-slate-900 border text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-ring"
                                         style="border-color: rgb(var(--border));">
                                     <template x-for="size in perPageOptions" :key="`size-${size}`">
                                         <option :value="size" x-text="size"></option>

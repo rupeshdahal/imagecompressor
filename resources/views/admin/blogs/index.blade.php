@@ -31,11 +31,11 @@
             <div class="relative flex-1">
                 <svg class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
                 <input type="text" name="search" value="{{ $search ?? '' }}" placeholder="Search articles by title or slug..."
-                       class="w-full pl-10 pr-3 py-2.5 bg-transparent border rounded-lg text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-1 transition-all"
+                       class="w-full pl-10 pr-3 py-2.5 bg-transparent dark:bg-slate-900 border rounded-lg text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-1 dark:focus:ring-offset-slate-900 transition-all"
                        style="border-color: rgb(var(--border));">
             </div>
 
-            <select name="category" class="px-3 py-2.5 bg-transparent border rounded-lg text-sm text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-1 transition-all"
+            <select name="category" class="px-3 py-2.5 bg-transparent dark:bg-slate-900 border rounded-lg text-sm text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-1 dark:focus:ring-offset-slate-900 transition-all"
                     style="border-color: rgb(var(--border));">
                 <option value="">All Categories</option>
                 <option value="SEO" {{ ($category ?? '') === 'SEO' ? 'selected' : '' }}>SEO &amp; Ranking</option>
@@ -45,7 +45,7 @@
                 <option value="Web Performance" {{ ($category ?? '') === 'Web Performance' ? 'selected' : '' }}>Web Performance</option>
             </select>
 
-            <select name="status" class="px-3 py-2.5 bg-transparent border rounded-lg text-sm text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-1 transition-all"
+            <select name="status" class="px-3 py-2.5 bg-transparent dark:bg-slate-900 border rounded-lg text-sm text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-1 dark:focus:ring-offset-slate-900 transition-all"
                     style="border-color: rgb(var(--border));">
                 <option value="">All Statuses</option>
                 <option value="published" {{ ($status ?? '') === 'published' ? 'selected' : '' }}>Published</option>

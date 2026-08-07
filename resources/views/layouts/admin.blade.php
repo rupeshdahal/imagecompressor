@@ -61,6 +61,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
         :root {
+            color-scheme: light;
             --border: 226 232 240;
             --input: 226 232 240;
             --ring: 79 70 229;
@@ -80,6 +81,7 @@
             --card-foreground: 15 23 42;
         }
         .dark {
+            color-scheme: dark;
             --border: 30 41 59;
             --input: 30 41 59;
             --ring: 99 102 241;
