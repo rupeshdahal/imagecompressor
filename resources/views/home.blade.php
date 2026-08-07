@@ -2433,6 +2433,13 @@
                         <a href="/terms" class="block text-indigo-300/70 hover:text-white text-sm transition-colors">Terms of Service</a>
                         <a href="/sitemap" class="block text-indigo-300/70 hover:text-white text-sm transition-colors">Sitemap</a>
                         <a href="/sitemap.xml" class="block text-indigo-300/70 hover:text-white text-sm transition-colors">XML Sitemap</a>
+                        @auth
+                            @if(auth()->user()->isAdmin())
+                                <a href="/admin" class="block text-amber-300 font-bold hover:text-white text-sm transition-colors">⚡ Admin Dashboard</a>
+                            @endif
+                        @else
+                            <a href="/authorize" class="block text-indigo-300/40 hover:text-indigo-200 text-xs transition-colors mt-2">Admin Portal</a>
+                        @endauth
                     </nav>
                     <div class="mt-5 space-y-1.5 text-xs text-indigo-300/50">
                         <div class="flex items-center gap-2">

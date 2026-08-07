@@ -4,7 +4,9 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\ImageController;
 use App\Http\Controllers\ReportController;
 use App\Http\Controllers\AdminController;
+use App\Http\Controllers\AdminBlogController;
 use App\Http\Controllers\T2Controller;
+use App\Models\Post;
 
 /*
 |--------------------------------------------------------------------------
@@ -103,10 +105,21 @@ Route::get('/sitemap.xml', function () use ($blogSlugs) {
 })->name('sitemap.xml');
 
 Route::get('/blog/{slug}', function (string $slug) use ($blogSlugs) {
-    if (! in_array($slug, $blogSlugs, true)) {
-        abort(404);
+    // 1. Check database first for dynamic post
+    $dbPost = Post::where('slug', $slug)->first();
+    if ($dbPost) {
+        if (!$dbPost->is_published && (!auth()->check() || !auth()->user()->isAdmin())) {
+            abort(404);
+        }
+        return view('blog.show-dynamic', ['post' => $dbPost]);
     }
-    return view('blog.' . $slug);
+
+    // 2. Fallback to static blade views if post exists in static view files
+    if (in_array($slug, $blogSlugs, true) && view()->exists('blog.' . $slug)) {
+        return view('blog.' . $slug);
+    }
+
+    abort(404);
 })->name('blog.show')->where('slug', '[a-z0-9\-]+');
 
 // ── All image-processing routes get the MemoryGuard middleware ──────────────
@@ -202,6 +215,15 @@ Route::middleware('admin.auth')->group(function () {
     Route::get('/admin/reports', [ReportController::class, 'index'])->name('reports');
     Route::get('/admin/api/reports', [ReportController::class, 'data'])->name('reports.data');
     Route::get('/admin/export', [ReportController::class, 'export'])->name('reports.export');
+
+    // Admin Blog Management
+    Route::get('/admin/blogs', [AdminBlogController::class, 'index'])->name('admin.blogs.index');
+    Route::get('/admin/blogs/create', [AdminBlogController::class, 'create'])->name('admin.blogs.create');
+    Route::post('/admin/blogs', [AdminBlogController::class, 'store'])->name('admin.blogs.store');
+    Route::get('/admin/blogs/{post}/edit', [AdminBlogController::class, 'edit'])->name('admin.blogs.edit');
+    Route::put('/admin/blogs/{post}', [AdminBlogController::class, 'update'])->name('admin.blogs.update');
+    Route::delete('/admin/blogs/{post}', [AdminBlogController::class, 'destroy'])->name('admin.blogs.destroy');
+    Route::post('/admin/blogs/{post}/toggle', [AdminBlogController::class, 'togglePublish'])->name('admin.blogs.toggle');
 });
 
 Route::fallback(fn () => response('Not Found', 404, [
