@@ -8,140 +8,262 @@ use Illuminate\Support\Str;
 
 class BlogSeeder extends Seeder
 {
-    /**
-     * Run the database seeds.
-     */
+    private array $routeMap = [
+        "{{ route('tool.compress') }}" => '/compress',
+        "{{ route('tool.convert') }}" => '/convert',
+        "{{ route('tool.resize') }}" => '/resize',
+        "{{ route('tool.watermark') }}" => '/watermark',
+        "{{ route('tool.batch') }}" => '/batch-compress',
+        "{{ route('tool.img2pdf') }}" => '/image-to-pdf',
+        "{{ route('tool.pdf2img') }}" => '/pdf-to-image',
+    ];
+
+    private function extractContent(string $blade): string
+    {
+        $viewPath = resource_path("views/blog/{$blade}.blade.php");
+        $raw = file_get_contents($viewPath);
+
+        // Extract the prose content block
+        if (preg_match('/<div class="prose max-w-none">\s*(.*?)\s*<\/div>\s*<\/div>/s', $raw, $m)) {
+            $html = $m[1];
+        } else {
+            $html = '<p>Content unavailable.</p>';
+        }
+
+        // Replace Blade route calls with actual URLs
+        foreach ($this->routeMap as $bladeRoute => $url) {
+            $html = str_replace($bladeRoute, $url, $html);
+        }
+
+        return trim($html);
+    }
+
+    private function extractSection(string $blade, string $section): ?string
+    {
+        $viewPath = resource_path("views/blog/{$blade}.blade.php");
+        $raw = file_get_contents($viewPath);
+
+        // Match @section('name', 'value') single-line format
+        if (preg_match("/@section\(['\"]{$section}['\"],\s*['\"](.+?)['\"]\)/", $raw, $m)) {
+            return $m[1];
+        }
+
+        return null;
+    }
+
     public function run(): void
     {
         $posts = [
             [
-                'title' => 'How to Compress Images for Web: Ultimate Guide 2026',
+                'title' => 'The Complete Guide to Image Compression for the Web in 2026',
                 'slug' => 'how-to-compress-images-for-web',
-                'excerpt' => 'Learn actionable strategies to reduce image file size by up to 90% without compromising visual quality, boosting website speed and Core Web Vitals.',
-                'meta_description' => 'Learn actionable strategies to reduce image file size by up to 90% without compromising visual quality, boosting website speed and Core Web Vitals.',
-                'content' => '<h2>Why Web Image Optimization is Critical</h2>
-<p>Large images are the single biggest cause of slow webpage loading times. Optimizing your website graphics directly improves page speed, reduces bounce rates, and boosts your search rankings.</p>
-<h2>Key Compression Techniques</h2>
-<ul>
-<li><strong>Use Modern Formats:</strong> Convert legacy PNG and JPG files to WebP.</li>
-<li><strong>Lossy vs Lossless:</strong> Choose lossy compression for photos and lossless for graphic logos.</li>
-<li><strong>Dimensions Guard:</strong> Resize oversized 4K camera photos to display dimensions before uploading.</li>
-</ul>',
+                'subtitle' => 'Everything you need to know about compressing images for websites — formats, quality settings, Core Web Vitals, and practical step-by-step techniques.',
+                'category' => 'Image Optimization',
+                'topics' => ['Compression', 'Web Performance', 'Core Web Vitals', 'WebP'],
+                'author_name' => 'CompresslyPro Team',
+                'author_role' => 'Editorial Team',
+                'meta_title' => 'How to Compress Images for the Web — Complete 2026 Guide | CompresslyPro',
+                'meta_description' => 'Learn how to compress images for websites in 2026. Covers format selection, quality settings, Core Web Vitals, lazy loading, and step-by-step compression techniques for faster page loads.',
+                'meta_keywords' => 'how to compress images for web, image compression guide, reduce image file size website, image optimization web performance, compress photos for website',
+                'robots_meta' => 'index, follow',
+                'schema_type' => 'BlogPosting',
+                'twitter_card_type' => 'summary_large_image',
+                'is_featured' => true,
+                'is_pinned' => true,
+                'status' => 'published',
                 'is_published' => true,
-                'published_at' => now(),
+                'published_at' => '2026-03-10',
             ],
             [
-                'title' => 'WebP vs JPG vs PNG: Which Image Format Should You Use?',
+                'title' => 'WebP vs JPG vs PNG: Which Image Format Should You Use in 2026?',
                 'slug' => 'webp-vs-jpg-vs-png',
-                'excerpt' => 'Detailed comparison of WebP, JPG, and PNG image formats. Learn when to use each format for optimal web performance.',
-                'meta_description' => 'Detailed comparison of WebP, JPG, and PNG image formats. Learn when to use each format for optimal web performance.',
-                'content' => '<h2>Format Comparison Overview</h2>
-<p>Selecting the right image format is essential for balancing visual fidelity and file size.</p>
-<h2>WebP</h2>
-<p>WebP provides superior lossy and lossless compression for web images. Developed by Google, it achieves 25–35% smaller file sizes than JPG.</p>
-<h2>JPG (JPEG)</h2>
-<p>Ideal for photographical content with millions of colors where slight lossy compression is imperceptible.</p>
-<h2>PNG</h2>
-<p>Lossless format designed for graphics with transparent backgrounds, crisp line art, and typography.</p>',
+                'subtitle' => 'Choosing the right image format can make the difference between a fast, visually sharp website and a sluggish one.',
+                'category' => 'Format Guides',
+                'topics' => ['WebP', 'JPG', 'PNG'],
+                'author_name' => 'CompresslyPro Team',
+                'author_role' => 'Editorial Team',
+                'meta_title' => 'WebP vs JPG vs PNG — Format Comparison Guide 2026 | CompresslyPro',
+                'meta_description' => 'Comprehensive comparison of WebP, JPG, and PNG image formats. Learn file size differences, quality trade-offs, browser support, transparency, and when to use each format.',
+                'meta_keywords' => 'webp vs jpg vs png, webp vs jpeg, image format comparison, best image format for web, png vs jpg, when to use webp',
+                'robots_meta' => 'index, follow',
+                'schema_type' => 'BlogPosting',
+                'twitter_card_type' => 'summary_large_image',
+                'is_featured' => false,
+                'is_pinned' => false,
+                'status' => 'published',
                 'is_published' => true,
-                'published_at' => now(),
+                'published_at' => '2026-02-20',
             ],
             [
-                'title' => 'Image SEO Best Practices: Ranking Images on Google',
+                'title' => 'Image SEO Best Practices: How to Rank Higher with Optimised Images',
                 'slug' => 'image-seo-best-practices',
-                'excerpt' => 'Master image search engine optimization with descriptive alt text, structured schemas, responsive srcsets, and fast load speeds.',
-                'meta_description' => 'Master image search engine optimization with descriptive alt text, structured schemas, responsive srcsets, and fast load speeds.',
-                'content' => '<h2>Key Image SEO Factors</h2>
-<p>Search engines index images based on file names, alt text, surrounding text context, and load performance.</p>
-<h2>Optimization Checklist</h2>
-<ul>
-<li>Use descriptive keyword file names (e.g. <code>compress-jpg-online.webp</code>).</li>
-<li>Write meaningful alt attributes for accessibility and web crawlers.</li>
-<li>Include Schema.org JSON-LD structured data.</li>
-</ul>',
+                'subtitle' => 'Google Images is the second largest search engine in the world. Properly optimised images can drive significant organic traffic to your website.',
+                'category' => 'SEO & Ranking',
+                'topics' => ['SEO', 'Core Web Vitals'],
+                'author_name' => 'CompresslyPro Team',
+                'author_role' => 'Editorial Team',
+                'meta_title' => 'Image SEO Best Practices — Rank Higher with Optimised Images | CompresslyPro',
+                'meta_description' => 'Learn image SEO best practices for 2026: alt text, file naming, structured data, lazy loading, compression, and sitemaps. Boost your search rankings with properly optimised images.',
+                'meta_keywords' => 'image SEO, image alt text, image file names SEO, optimize images for search, image sitemap, image structured data',
+                'robots_meta' => 'index, follow',
+                'schema_type' => 'BlogPosting',
+                'twitter_card_type' => 'summary_large_image',
+                'is_featured' => false,
+                'is_pinned' => false,
+                'status' => 'published',
                 'is_published' => true,
-                'published_at' => now(),
+                'published_at' => '2026-02-25',
             ],
             [
-                'title' => 'How to Reduce Image Size for Email Newsletters',
+                'title' => 'How to Reduce Image Size for Email Attachments and Newsletters',
                 'slug' => 'reduce-image-size-for-email',
-                'excerpt' => 'Prevent email clipping and slow loading in Gmail and Outlook by optimizing newsletter header images and graphics.',
-                'meta_description' => 'Prevent email clipping and slow loading in Gmail and Outlook by optimizing newsletter header images and graphics.',
-                'content' => '<h2>Email Size Limits</h2>
-<p>Email clients like Gmail clip messages larger than 102KB. Heavy images cause high spam rates and slow rendering on mobile devices.</p>
-<h2>Best Practices for Email Images</h2>
-<ul>
-<li>Keep image width under 600px–800px.</li>
-<li>Compress image weight under 100KB per graphic.</li>
-<li>Use JPG or compressed PNG for broad client compatibility.</li>
-</ul>',
+                'subtitle' => 'Sending large images by email is one of the most common everyday challenges. Attachment size limits, slow loading newsletters, and bounced emails are all caused by oversized images.',
+                'category' => 'Image Optimization',
+                'topics' => ['Email', 'Compression'],
+                'author_name' => 'CompresslyPro Team',
+                'author_role' => 'Editorial Team',
+                'meta_title' => 'How to Reduce Image Size for Email — Practical Guide | CompresslyPro',
+                'meta_description' => 'Learn how to reduce image file sizes for email attachments and newsletters. Covers size limits, compression techniques, format selection, and best practices for Outlook, Gmail, and Apple Mail.',
+                'meta_keywords' => 'reduce image size for email, compress photos for email, email image size limit, compress images gmail outlook, email attachment too large',
+                'robots_meta' => 'index, follow',
+                'schema_type' => 'BlogPosting',
+                'twitter_card_type' => 'summary_large_image',
+                'is_featured' => false,
+                'is_pinned' => false,
+                'status' => 'published',
                 'is_published' => true,
-                'published_at' => now(),
+                'published_at' => '2026-03-01',
             ],
             [
-                'title' => 'Core Web Vitals & Image Optimization Guide',
+                'title' => 'Core Web Vitals: How Images Impact Your Google Rankings',
                 'slug' => 'core-web-vitals-image-optimization',
-                'excerpt' => 'Improve LCP (Largest Contentful Paint) and CLS (Cumulative Layout Shift) scores by optimizing image delivery.',
-                'meta_description' => 'Improve LCP (Largest Contentful Paint) and CLS (Cumulative Layout Shift) scores by optimizing image delivery.',
-                'content' => '<h2>Understanding Largest Contentful Paint (LCP)</h2>
-<p>Hero banner images often trigger poor LCP scores. Optimizing image delivery ensures instant rendering and high Google Lighthouse performance.</p>',
+                'subtitle' => 'Core Web Vitals (CWV) are Google\'s standardised metrics for measuring user experience. Images are the most common cause of poor CWV scores.',
+                'category' => 'Web Performance',
+                'topics' => ['Core Web Vitals', 'SEO', 'WebP'],
+                'author_name' => 'CompresslyPro Team',
+                'author_role' => 'Editorial Team',
+                'meta_title' => 'Core Web Vitals & Image Optimisation — SEO Performance Guide | CompresslyPro',
+                'meta_description' => 'Learn how images impact Core Web Vitals (LCP, CLS, INP) and what to do about it. Practical guide to image optimisation for better Google rankings in 2026.',
+                'meta_keywords' => 'core web vitals images, LCP image optimization, improve LCP, cumulative layout shift images, image optimization Google ranking',
+                'robots_meta' => 'index, follow',
+                'schema_type' => 'BlogPosting',
+                'twitter_card_type' => 'summary_large_image',
+                'is_featured' => false,
+                'is_pinned' => false,
+                'status' => 'published',
                 'is_published' => true,
-                'published_at' => now(),
+                'published_at' => '2026-03-05',
             ],
             [
-                'title' => 'Batch Image Compression Workflow for Designers',
+                'title' => 'How to Set Up a Batch Image Compression Workflow',
                 'slug' => 'batch-image-compression-workflow',
-                'excerpt' => 'How to compress up to 20 images simultaneously to save hours of manual design work.',
-                'meta_description' => 'How to compress up to 20 images simultaneously to save hours of manual design work.',
-                'content' => '<h2>Automate Your Image Workflow</h2>
-<p>Batch compression allows designers and e-commerce store owners to process multiple photos in one click and download them in a single ZIP file.</p>',
+                'subtitle' => 'Compressing images one at a time is tedious and inconsistent. Whether you\'re a web designer, photographer, or developer, you need a batch workflow.',
+                'category' => 'Design Workflow',
+                'topics' => ['Batch', 'Compression'],
+                'author_name' => 'CompresslyPro Team',
+                'author_role' => 'Editorial Team',
+                'meta_title' => 'How to Set Up a Batch Image Compression Workflow | CompresslyPro',
+                'meta_description' => 'Learn how to efficiently compress multiple images at once with a batch workflow. Covers batch tools, quality settings, naming conventions, and automation tips for designers and developers.',
+                'meta_keywords' => 'batch image compression workflow, compress multiple images at once, bulk image optimizer, batch photo processing, image compression workflow designers',
+                'robots_meta' => 'index, follow',
+                'schema_type' => 'BlogPosting',
+                'twitter_card_type' => 'summary_large_image',
+                'is_featured' => false,
+                'is_pinned' => false,
+                'status' => 'published',
                 'is_published' => true,
-                'published_at' => now(),
+                'published_at' => '2026-02-18',
             ],
             [
-                'title' => 'Best Image Formats for Social Media Graphics',
+                'title' => 'Best Image Formats for Social Media in 2025 — Complete Size Guide',
                 'slug' => 'best-image-formats-for-social-media',
-                'excerpt' => 'Recommended image dimensions and formats for Instagram, Facebook, LinkedIn, Twitter, and Pinterest.',
-                'meta_description' => 'Recommended image dimensions and formats for Instagram, Facebook, LinkedIn, Twitter, and Pinterest.',
-                'content' => '<h2>Social Media Graphic Specs</h2>
-<p>Avoid blurry uploads by preparing your images in exact aspect ratios and optimal file weights.</p>',
+                'subtitle' => 'Every social media platform has different image size requirements. Using the wrong dimensions means your images get cropped, stretched, or compressed by the platform.',
+                'category' => 'Design Workflow',
+                'topics' => ['WebP', 'JPG', 'PNG'],
+                'author_name' => 'CompresslyPro Team',
+                'author_role' => 'Editorial Team',
+                'meta_title' => 'Best Image Formats for Social Media in 2026 — Complete Size Guide | CompresslyPro',
+                'meta_description' => 'Learn the best image formats and exact dimensions for Facebook, Instagram, Twitter/X, LinkedIn, and Pinterest in 2026. Optimise your social media images for maximum engagement.',
+                'meta_keywords' => 'social media image sizes, best image format social media, instagram image size, facebook image dimensions, twitter image size 2026',
+                'robots_meta' => 'index, follow',
+                'schema_type' => 'BlogPosting',
+                'twitter_card_type' => 'summary_large_image',
+                'is_featured' => false,
+                'is_pinned' => false,
+                'status' => 'published',
                 'is_published' => true,
-                'published_at' => now(),
+                'published_at' => '2025-03-15',
             ],
             [
-                'title' => 'How to Add Watermark to Photos Online Free',
+                'title' => 'How to Add a Watermark to Photos — Protect Your Images Online',
                 'slug' => 'how-to-add-watermark-to-photos',
-                'excerpt' => 'Protect your digital photography and brand identity by adding custom text or image watermarks.',
-                'meta_description' => 'Protect your digital photography and brand identity by adding custom text or image watermarks.',
-                'content' => '<h2>Protect Your Content</h2>
-<p>Adding subtle copyright watermarks deters unauthorized copying while maintaining professional visual appeal.</p>',
+                'subtitle' => 'Image theft is rampant on the internet. Adding a watermark is one of the most effective ways to protect your work and build brand recognition.',
+                'category' => 'Design Workflow',
+                'topics' => ['Watermark'],
+                'author_name' => 'CompresslyPro Team',
+                'author_role' => 'Editorial Team',
+                'meta_title' => 'How to Add a Watermark to Photos — Protect Your Images Online | CompresslyPro',
+                'meta_description' => 'Learn how to add text watermarks to your photos to protect them from theft. Step-by-step guide with best practices for watermark placement, opacity, and font settings.',
+                'meta_keywords' => 'how to add watermark to photo, watermark photos online free, protect photos watermark, watermark placement guide, photo watermark text',
+                'robots_meta' => 'index, follow',
+                'schema_type' => 'BlogPosting',
+                'twitter_card_type' => 'summary_large_image',
+                'is_featured' => false,
+                'is_pinned' => false,
+                'status' => 'published',
                 'is_published' => true,
-                'published_at' => now(),
+                'published_at' => '2025-03-18',
             ],
             [
-                'title' => 'Optimize Images for WordPress: Speed Up Your Site',
+                'title' => 'How to Optimise Images for WordPress — Speed Up Your Website',
                 'slug' => 'optimize-images-for-wordpress',
-                'excerpt' => 'Step-by-step guide to shrinking image sizes before uploading to WordPress Media Library.',
-                'meta_description' => 'Step-by-step guide to shrinking image sizes before uploading to WordPress Media Library.',
-                'content' => '<h2>Speed Up WordPress</h2>
-<p>Compressing images before uploading prevents WordPress media bloat and keeps your MySQL database lean and responsive.</p>',
+                'subtitle' => 'Images are typically the heaviest assets on a WordPress site, accounting for 40–60% of total page weight. Properly optimised images can cut your page load time in half.',
+                'category' => 'Web Performance',
+                'topics' => ['WordPress', 'Core Web Vitals', 'WebP'],
+                'author_name' => 'CompresslyPro Team',
+                'author_role' => 'Editorial Team',
+                'meta_title' => 'How to Optimise Images for WordPress — Speed Up Your Website | CompresslyPro',
+                'meta_description' => 'Complete guide to optimising images for WordPress. Reduce page load times, improve Core Web Vitals, and boost SEO with properly compressed and sized images.',
+                'meta_keywords' => 'optimize images wordpress, wordpress image compression, wordpress image optimization, webp wordpress, wordpress page speed images',
+                'robots_meta' => 'index, follow',
+                'schema_type' => 'BlogPosting',
+                'twitter_card_type' => 'summary_large_image',
+                'is_featured' => false,
+                'is_pinned' => false,
+                'status' => 'published',
                 'is_published' => true,
-                'published_at' => now(),
+                'published_at' => '2025-03-20',
             ],
             [
-                'title' => 'Convert Images to PDF: Free Step-by-Step Guide',
+                'title' => 'How to Convert Images to PDF — Complete Step-by-Step Guide',
                 'slug' => 'convert-images-to-pdf-guide',
-                'excerpt' => 'How to combine multiple JPG and PNG images into a single clean PDF document online.',
-                'meta_description' => 'How to combine multiple JPG and PNG images into a single clean PDF document online.',
-                'content' => '<h2>Combine Photos into PDF</h2>
-<p>Easily convert scanned receipts, documents, and portfolio images into standardized PDF documents.</p>',
+                'subtitle' => 'Need to convert photos or screenshots into a PDF document? Whether you\'re compiling scanned pages, creating a photo album, or preparing documents for email, converting images to PDF is straightforward.',
+                'category' => 'Format Guides',
+                'topics' => ['PDF'],
+                'author_name' => 'CompresslyPro Team',
+                'author_role' => 'Editorial Team',
+                'meta_title' => 'How to Convert Images to PDF — Complete Step-by-Step Guide | CompresslyPro',
+                'meta_description' => 'Learn how to convert single or multiple images (JPG, PNG, WebP) to PDF documents. Choose page sizes, orientation, and merge multiple images into one professional PDF.',
+                'meta_keywords' => 'convert images to pdf, jpg to pdf guide, png to pdf, merge images pdf, image to pdf online free, photos to pdf document',
+                'robots_meta' => 'index, follow',
+                'schema_type' => 'BlogPosting',
+                'twitter_card_type' => 'summary_large_image',
+                'is_featured' => false,
+                'is_pinned' => false,
+                'status' => 'published',
                 'is_published' => true,
-                'published_at' => now(),
+                'published_at' => '2025-03-22',
             ],
         ];
 
         foreach ($posts as $data) {
-            Post::firstOrCreate(['slug' => $data['slug']], $data);
+            $data['content'] = $this->extractContent($data['slug']);
+            $data['excerpt'] = $data['subtitle'];
+
+            Post::updateOrCreate(
+                ['slug' => $data['slug']],
+                $data
+            );
         }
     }
 }
