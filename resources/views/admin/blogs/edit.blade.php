@@ -11,6 +11,22 @@
     }
     .dark .tox-tinymce {
         border-color: #334155 !important;
+        background-color: #0f172a !important;
+    }
+    .dark .tox .tox-toolbar,
+    .dark .tox .tox-toolbar__overflow,
+    .dark .tox .tox-toolbar__primary {
+        background-color: #0f172a !important;
+        border-color: #334155 !important;
+    }
+    .dark .tox .tox-menubar {
+        background-color: #0f172a !important;
+        border-color: #334155 !important;
+    }
+    .dark .tox .tox-statusbar {
+        background-color: #0f172a !important;
+        border-color: #334155 !important;
+        color: #94a3b8 !important;
     }
 </style>
 @endpush
@@ -74,7 +90,7 @@
                     &larr; Back to Articles List
                 </a>
                 <h2 class="text-2xl font-extrabold text-slate-900 dark:text-slate-100">Edit Article #{{ $post->id }}</h2>
-                <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">TinyMCE 6 Editor with Native Table Management, HTML Code View &amp; Table Builder.</p>
+                <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">TinyMCE 6 Editor with Adaptive Dark Theme &amp; Table Builder.</p>
             </div>
             <div class="flex items-center gap-3">
                 <span class="text-xs text-slate-400 font-medium" x-text="lastSavedText"></span>
@@ -470,7 +486,7 @@
 
                 <div>
                     <label class="block text-xs font-semibold text-slate-500 mb-1">SEO Meta Description Tag</label>
-                    <x-ui.textarea x-model="metaDescription" rows="2" />
+                    <x-ui.textarea x-model="metaDescription" rows="2" placeholder="SEO description tag for search engines..." />
                 </div>
             </x-ui.card>
 
@@ -544,9 +560,13 @@ function enterpriseStudio() {
             this.initTableHeaders();
 
             this.$nextTick(() => {
+                const isDark = document.documentElement.classList.contains('dark') || localStorage.getItem('darkMode') === 'true';
+
                 if (typeof tinymce !== 'undefined') {
                     tinymce.init({
                         selector: '#tinymce-editor',
+                        skin: isDark ? 'oxide-dark' : 'oxide',
+                        content_css: isDark ? 'dark' : 'default',
                         plugins: 'table code link image media lists advlist autolink preview wordcount visualblocks fullscreen insertdatetime help searchreplace',
                         toolbar: 'undo redo | blocks | bold italic underline strikethrough | forecolor backcolor | alignleft aligncenter alignright alignjustify | bullist numlist outdent indent | table image media link | code fullscreen',
                         table_toolbar: 'tableprops tabledelete | tableinsertrowbefore tableinsertrowafter tabledeleterow | tableinsertcolbefore tableinsertcolafter tabledeletecol | tablecellprops tablecellvalign',
@@ -557,13 +577,21 @@ function enterpriseStudio() {
                         valid_elements: '*[*]',
                         extended_valid_elements: '*[*]',
                         valid_children: '+body[style]',
-                        content_style: `
-                            body { font-family: Inter, system-ui, sans-serif; font-size: 15px; line-height: 1.7; color: #1e293b; padding: 1rem; }
+                        content_style: isDark ? `
+                            body { font-family: Inter, system-ui, sans-serif; font-size: 15px; line-height: 1.7; color: #f8fafc; background-color: #0f172a; padding: 1rem; }
+                            table { width: 100%; border-collapse: collapse; margin: 1.5rem 0; font-size: 0.9rem; }
+                            th, td { border: 1px solid #334155; padding: 0.75rem 1rem; text-align: left; }
+                            th { background-color: #1e293b; font-weight: 700; color: #f8fafc; }
+                            tr:nth-child(even) td { background-color: #1e293b; }
+                            code { background: #1e293b; color: #38bdf8; padding: 0.2rem 0.4rem; border-radius: 0.25rem; font-family: monospace; }
+                            blockquote { border-left: 4px solid #818cf8; padding-left: 1rem; color: #cbd5e1; font-style: italic; margin: 1.5rem 0; }
+                        ` : `
+                            body { font-family: Inter, system-ui, sans-serif; font-size: 15px; line-height: 1.7; color: #1e293b; background-color: #ffffff; padding: 1rem; }
                             table { width: 100%; border-collapse: collapse; margin: 1.5rem 0; font-size: 0.9rem; }
                             th, td { border: 1px solid #cbd5e1; padding: 0.75rem 1rem; text-align: left; }
                             th { background-color: #f1f5f9; font-weight: 700; color: #0f172a; }
                             tr:nth-child(even) td { background-color: #f8fafc; }
-                            code { background: #f1f5f9; padding: 0.2rem 0.4rem; border-radius: 0.25rem; font-family: monospace; }
+                            code { background: #f1f5f9; color: #0284c7; padding: 0.2rem 0.4rem; border-radius: 0.25rem; font-family: monospace; }
                             blockquote { border-left: 4px solid #6366f1; padding-left: 1rem; color: #475569; font-style: italic; margin: 1.5rem 0; }
                         `,
                         setup: (editor) => {
