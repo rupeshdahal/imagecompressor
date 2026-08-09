@@ -84,7 +84,7 @@ class AdminMediaController extends Controller
             $slugName = Str::slug(pathinfo($originalName, PATHINFO_FILENAME));
             $filename = $slugName . '-' . uniqid() . '.' . $extension;
 
-            $path = $file->storeAs('public/media', $filename);
+            $path = $file->storeAs('media', $filename, 'public');
             $url = asset('storage/media/' . $filename);
 
             $dimensions = null;
@@ -150,7 +150,9 @@ class AdminMediaController extends Controller
 
     public function destroy(Request $request, MediaAsset $media)
     {
-        if (Storage::exists($media->file_path)) {
+        if (Storage::disk('public')->exists($media->file_path)) {
+            Storage::disk('public')->delete($media->file_path);
+        } elseif (Storage::exists($media->file_path)) {
             Storage::delete($media->file_path);
         }
 
