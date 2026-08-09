@@ -7,6 +7,7 @@ use App\Http\Controllers\AdminController;
 use App\Http\Controllers\AdminBlogController;
 use App\Http\Controllers\AdminCategoryController;
 use App\Http\Controllers\AdminTopicController;
+use App\Http\Controllers\AdminMediaController;
 use App\Http\Controllers\T2Controller;
 use App\Models\Post;
 
@@ -239,6 +240,13 @@ Route::middleware('admin.auth')->group(function () {
     Route::post('/admin/topics', [AdminTopicController::class, 'store'])->name('admin.topics.store');
     Route::put('/admin/topics/{topic}', [AdminTopicController::class, 'update'])->name('admin.topics.update');
     Route::delete('/admin/topics/{topic}', [AdminTopicController::class, 'destroy'])->name('admin.topics.destroy');
+
+    // Admin Media Manager Panel & API
+    Route::get('/admin/media', [AdminMediaController::class, 'index'])->name('admin.media.index');
+    Route::get('/admin/api/media', [AdminMediaController::class, 'apiIndex'])->name('admin.media.api');
+    Route::post('/admin/media', [AdminMediaController::class, 'store'])->name('admin.media.store');
+    Route::put('/admin/media/{media}', [AdminMediaController::class, 'update'])->name('admin.media.update');
+    Route::delete('/admin/media/{media}', [AdminMediaController::class, 'destroy'])->name('admin.media.destroy');
 });
 
 Route::fallback(fn () => response('Not Found', 404, [

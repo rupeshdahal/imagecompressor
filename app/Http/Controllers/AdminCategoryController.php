@@ -26,6 +26,7 @@ class AdminCategoryController extends Controller
             'slug'        => 'nullable|string|max:255|unique:categories,slug',
             'description' => 'nullable|string',
             'color'       => 'nullable|string|max:30',
+            'image_url'   => 'nullable|string|max:1000',
         ]);
 
         Category::create($validated);
@@ -44,6 +45,7 @@ class AdminCategoryController extends Controller
             'slug'        => 'required|string|max:255|unique:categories,slug,' . $category->id,
             'description' => 'nullable|string',
             'color'       => 'nullable|string|max:30',
+            'image_url'   => 'nullable|string|max:1000',
         ]);
 
         $category->update($validated);

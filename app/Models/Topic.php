@@ -14,6 +14,7 @@ class Topic extends Model
         'name',
         'slug',
         'description',
+        'icon_url',
     ];
 
     public static function boot()

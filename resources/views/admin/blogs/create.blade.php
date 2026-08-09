@@ -90,7 +90,7 @@
                     &larr; Back to Articles List
                 </a>
                 <h2 class="text-2xl font-extrabold text-slate-900 dark:text-slate-100">Enterprise Blog Studio</h2>
-                <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">TinyMCE 6 Editor with Adaptive Dark Theme &amp; Table Builder.</p>
+                <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">TinyMCE 6 Editor with Media Picker Integration &amp; Table Builder.</p>
             </div>
             <div class="flex items-center gap-3">
                 <span class="text-xs text-slate-400 font-medium" x-text="lastSavedText"></span>
@@ -168,22 +168,29 @@
                         </div>
 
                         {{-- Mode Selector Buttons --}}
-                        <div class="flex items-center gap-1 p-1 bg-slate-100 dark:bg-slate-800 rounded-xl text-xs font-semibold">
-                            <button type="button" x-on:click="switchEditorMode('visual')"
-                                    :class="editorMode === 'visual' ? 'bg-white dark:bg-slate-900 text-brand-600 dark:text-brand-400 shadow-sm' : 'text-slate-500'"
-                                    class="px-3 py-1.5 rounded-lg transition-all flex items-center gap-1.5">
-                                ✨ Visual WYSIWYG
+                        <div class="flex items-center gap-2">
+                            <button type="button" x-on:click="$dispatch('open-media-picker', { callback: insertMediaIntoEditor })"
+                                    class="px-3 py-1.5 rounded-xl bg-brand-600 text-white text-xs font-bold shadow-md hover:bg-brand-500 transition-all flex items-center gap-1">
+                                🖼️ Insert Media Asset
                             </button>
-                            <button type="button" x-on:click="switchEditorMode('table')"
-                                    :class="editorMode === 'table' ? 'bg-white dark:bg-slate-900 text-purple-600 dark:text-purple-400 shadow-sm' : 'text-slate-500'"
-                                    class="px-3 py-1.5 rounded-lg transition-all flex items-center gap-1.5">
-                                📊 Table Builder
-                            </button>
-                            <button type="button" x-on:click="switchEditorMode('html')"
-                                    :class="editorMode === 'html' ? 'bg-white dark:bg-slate-900 text-amber-600 dark:text-amber-400 shadow-sm' : 'text-slate-500'"
-                                    class="px-3 py-1.5 rounded-lg transition-all flex items-center gap-1.5">
-                                💻 Raw HTML Code
-                            </button>
+
+                            <div class="flex items-center gap-1 p-1 bg-slate-100 dark:bg-slate-800 rounded-xl text-xs font-semibold">
+                                <button type="button" x-on:click="switchEditorMode('visual')"
+                                        :class="editorMode === 'visual' ? 'bg-white dark:bg-slate-900 text-brand-600 dark:text-brand-400 shadow-sm' : 'text-slate-500'"
+                                        class="px-3 py-1.5 rounded-lg transition-all flex items-center gap-1.5">
+                                    ✨ Visual WYSIWYG
+                                </button>
+                                <button type="button" x-on:click="switchEditorMode('table')"
+                                        :class="editorMode === 'table' ? 'bg-white dark:bg-slate-900 text-purple-600 dark:text-purple-400 shadow-sm' : 'text-slate-500'"
+                                        class="px-3 py-1.5 rounded-lg transition-all flex items-center gap-1.5">
+                                    📊 Table Builder
+                                </button>
+                                <button type="button" x-on:click="switchEditorMode('html')"
+                                        :class="editorMode === 'html' ? 'bg-white dark:bg-slate-900 text-amber-600 dark:text-amber-400 shadow-sm' : 'text-slate-500'"
+                                        class="px-3 py-1.5 rounded-lg transition-all flex items-center gap-1.5">
+                                    💻 Raw HTML Code
+                                </button>
+                            </div>
                         </div>
                     </div>
 
@@ -270,7 +277,13 @@
 
                     <div>
                         <label class="block text-xs font-semibold text-slate-500 mb-1">Cover Image URL</label>
-                        <x-ui.input type="text" x-model="featuredImage" placeholder="https://images.unsplash.com/photo-... or /images/banner.webp" class="font-mono text-xs" />
+                        <div class="flex items-center gap-2">
+                            <x-ui.input type="text" x-model="featuredImage" placeholder="https://images.unsplash.com/photo-... or /images/banner.webp" class="font-mono text-xs flex-1" />
+                            <button type="button" x-on:click="$dispatch('open-media-picker', { callback: (asset) => { featuredImage = asset.url; featuredImageAlt = asset.alt_text || featuredImageAlt; } })"
+                                    class="px-3 py-2 rounded-xl bg-brand-600 text-white text-xs font-bold shadow-sm hover:bg-brand-500 transition-colors">
+                                📷 Pick Media
+                            </button>
+                        </div>
                     </div>
 
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -327,7 +340,13 @@
 
                     <div>
                         <label class="block text-xs font-semibold text-slate-500 mb-1">Author Avatar Image URL</label>
-                        <x-ui.input type="text" x-model="authorAvatar" placeholder="https://.../avatar.jpg" class="font-mono text-xs" />
+                        <div class="flex items-center gap-2">
+                            <x-ui.input type="text" x-model="authorAvatar" placeholder="https://.../avatar.jpg" class="font-mono text-xs flex-1" />
+                            <button type="button" x-on:click="$dispatch('open-media-picker', { callback: (asset) => { authorAvatar = asset.url; } })"
+                                    class="px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
+                                📷 Pick Avatar
+                            </button>
+                        </div>
                     </div>
 
                     <div>
@@ -395,7 +414,13 @@
 
                     <div>
                         <label class="block text-xs font-semibold text-slate-500 mb-1">Social OpenGraph Image URL (og_image)</label>
-                        <x-ui.input type="text" x-model="ogImage" placeholder="https://.../og-cover.png" class="font-mono text-xs" />
+                        <div class="flex items-center gap-2">
+                            <x-ui.input type="text" x-model="ogImage" placeholder="https://.../og-cover.png" class="font-mono text-xs flex-1" />
+                            <button type="button" x-on:click="$dispatch('open-media-picker', { callback: (asset) => { ogImage = asset.url; } })"
+                                    class="px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
+                                📷 Pick OG
+                            </button>
+                        </div>
                     </div>
                 </x-ui.card>
 
@@ -493,6 +518,9 @@
         </div>
 
     </div>
+
+    {{-- Reusable Media Picker Component --}}
+    <x-media-picker />
 
 </div>
 
@@ -608,6 +636,17 @@ function enterpriseStudio() {
             });
         },
 
+        insertMediaIntoEditor(asset) {
+            const captionHtml = asset.caption ? `<figcaption class="text-xs text-center text-slate-500 mt-2 font-italic">${asset.caption}</figcaption>` : '';
+            const figureHtml = `<figure class="my-6 text-center"><img src="${asset.url}" alt="${asset.alt_text || ''}" class="max-w-full h-auto rounded-2xl mx-auto shadow-md">${captionHtml}</figure><p></p>`;
+
+            this.content = (this.content || '') + figureHtml;
+            if (typeof tinymce !== 'undefined' && tinymce.get('tinymce-editor')) {
+                tinymce.get('tinymce-editor').insertContent(figureHtml);
+            }
+            this.showToast('Media inserted into article!');
+        },
+
         switchEditorMode(mode) {
             if (this.editorMode === 'visual' && typeof tinymce !== 'undefined' && tinymce.get('tinymce-editor')) {
                 this.content = tinymce.get('tinymce-editor').getContent();
@@ -667,7 +706,7 @@ function enterpriseStudio() {
                 }
                 html += `</tr>`;
             }
-            html += `</tbody></table></div><p></p>`;
+            html += `</tbody>mtable></div><p></p>`;
 
             this.content = (this.content || '') + html;
 

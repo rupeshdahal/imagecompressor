@@ -15,6 +15,7 @@ class Category extends Model
         'slug',
         'description',
         'color',
+        'image_url',
     ];
 
     public static function boot()

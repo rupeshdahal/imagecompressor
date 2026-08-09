@@ -4,7 +4,20 @@
 @section('header-title', 'Categories')
 
 @section('content')
-<div x-data="{ showModal: false, editMode: false, editId: null, name: '', slug: '', description: '', badgeColor: 'brand' }" class="animate-slide-up space-y-6">
+<div x-data="{
+        showModal: false,
+        editMode: false,
+        editId: null,
+        name: '',
+        slug: '',
+        description: '',
+        badgeColor: '#4f46e5',
+        imageUrl: '',
+        get formUrl() {
+            return this.editMode ? ('/admin/categories/' + this.editId) : '{{ route('admin.categories.store') }}';
+        }
+     }"
+     class="animate-slide-up space-y-6">
 
     @if(session('success'))
     <x-ui.alert variant="success" icon='<svg class="w-5 h-5 text-emerald-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>'>
@@ -16,9 +29,9 @@
     <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
         <div>
             <h2 class="text-xl font-bold text-slate-900 dark:text-slate-100">Category Management</h2>
-            <p class="text-sm text-slate-500 dark:text-slate-400">Organize blog post categories with color-coded badges.</p>
+            <p class="text-sm text-slate-500 dark:text-slate-400">Organize blog post categories with color-coded badges and custom banners.</p>
         </div>
-        <button type="button" x-on:click="showModal = true; editMode = false; name = ''; slug = ''; description = ''; badgeColor = 'brand'"
+        <button type="button" x-on:click="showModal = true; editMode = false; name = ''; slug = ''; description = ''; badgeColor = '#4f46e5'; imageUrl = ''"
                 class="inline-flex items-center gap-2 bg-brand-600 hover:bg-brand-500 text-white font-medium px-4 py-2.5 rounded-lg shadow-lg shadow-brand-500/25 transition-all text-sm active:scale-[0.98]">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"/></svg>
             Add Category
@@ -31,6 +44,7 @@
             <table class="w-full text-left text-sm">
                 <thead>
                     <tr class="border-b" style="border-color: rgb(var(--border)); background-color: rgb(var(--muted) / 0.5);">
+                        <th class="py-3.5 px-4 text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Thumbnail</th>
                         <th class="py-3.5 px-4 text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Name</th>
                         <th class="py-3.5 px-4 text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Badge</th>
                         <th class="py-3.5 px-4 text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 hidden md:table-cell">Slug</th>
@@ -42,12 +56,21 @@
                     @forelse($categories as $category)
                     <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/30 transition-colors">
                         <td class="py-3.5 px-4">
+                            @if($category->image_url)
+                            <img src="{{ $category->image_url }}" alt="{{ $category->name }}" class="w-10 h-10 rounded-xl object-cover border border-slate-200 dark:border-slate-800">
+                            @else
+                            <div class="w-10 h-10 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-xs font-bold text-slate-400">
+                                📁
+                            </div>
+                            @endif
+                        </td>
+                        <td class="py-3.5 px-4">
                             <p class="font-semibold text-slate-900 dark:text-slate-100">{{ $category->name }}</p>
                         </td>
                         <td class="py-3.5 px-4">
                             <span class="inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-semibold"
-                                  style="background-color: {{ $category->badge_color ?? '#4f46e5' }}20; color: {{ $category->badge_color ?? '#4f46e5' }};">
-                                <span class="w-1.5 h-1.5 rounded-full" style="background-color: {{ $category->badge_color ?? '#4f46e5' }};"></span>
+                                  style="background-color: {{ $category->color ?? '#4f46e5' }}20; color: {{ $category->color ?? '#4f46e5' }};">
+                                <span class="w-1.5 h-1.5 rounded-full" style="background-color: {{ $category->color ?? '#4f46e5' }};"></span>
                                 {{ $category->name }}
                             </span>
                         </td>
@@ -59,7 +82,7 @@
                         </td>
                         <td class="py-3.5 px-4 text-right">
                             <div class="inline-flex items-center gap-1">
-                                <button type="button" x-on:click="editMode = true; showModal = true; editId = {{ $category->id }}; name = '{{ $category->name }}'; slug = '{{ $category->slug }}'; description = '{{ $category->description ?? '' }}'; badgeColor = '{{ $category->badge_color ?? '#4f46e5' }}'"
+                                <button type="button" x-on:click="editMode = true; showModal = true; editId = {{ $category->id }}; name = '{{ $category->name }}'; slug = '{{ $category->slug }}'; description = '{{ $category->description ?? '' }}'; badgeColor = '{{ $category->color ?? '#4f46e5' }}'; imageUrl = '{{ $category->image_url ?? '' }}'"
                                         class="p-1.5 rounded-md text-brand-600 dark:text-brand-400 hover:bg-brand-50 dark:hover:bg-brand-900/20 transition-colors" title="Edit">
                                     <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931z"/></svg>
                                 </button>
@@ -75,7 +98,7 @@
                     </tr>
                     @empty
                     <tr>
-                        <td colspan="5" class="py-12 px-6 text-center">
+                        <td colspan="6" class="py-12 px-6 text-center">
                             <div class="inline-flex flex-col items-center gap-3">
                                 <div class="p-3 rounded-full bg-slate-100 dark:bg-slate-800">
                                     <svg class="w-8 h-8 text-slate-400" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 12.75l8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12.75M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25"/></svg>
@@ -100,12 +123,14 @@
              @click.outside="showModal = false">
             <div class="p-6 border-b" style="border-color: rgb(var(--border));">
                 <h3 class="text-lg font-bold text-slate-900 dark:text-slate-100" x-text="editMode ? 'Edit Category' : 'New Category'"></h3>
-                <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Configure category details and badge color.</p>
+                <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Configure category details, badge color, and banner image.</p>
             </div>
-            <form action="{{ route('admin.categories.store') }}" method="POST" class="p-6 space-y-4">
+            <form :action="formUrl" method="POST" class="p-6 space-y-4">
                 @csrf
-                <input type="hidden" name="id" x-bind:value="editId">
-                <input type="hidden" name="_method" x-bind:value="editMode ? 'PUT' : 'POST'">
+                <template x-if="editMode">
+                    <input type="hidden" name="_method" value="PUT">
+                </template>
+
                 <div>
                     <x-ui.label class="block mb-2">Name</x-ui.label>
                     <x-ui.input type="text" name="name" x-model="name" placeholder="SEO & Ranking" required />
@@ -115,9 +140,19 @@
                     <x-ui.input type="text" name="slug" x-model="slug" placeholder="seo-ranking" class="font-mono text-xs" required />
                 </div>
                 <div>
+                    <x-ui.label class="block mb-2">Banner Image URL</x-ui.label>
+                    <div class="flex items-center gap-2">
+                        <x-ui.input type="text" name="image_url" x-model="imageUrl" placeholder="https://... or select media" class="font-mono text-xs flex-1" />
+                        <button type="button" x-on:click="$dispatch('open-media-picker', { callback: (asset) => { imageUrl = asset.url; } })"
+                                class="px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
+                            🖼️ Media
+                        </button>
+                    </div>
+                </div>
+                <div>
                     <x-ui.label class="block mb-2">Badge Color</x-ui.label>
                     <div class="flex items-center gap-2">
-                        <input type="color" name="badge_color" x-model="badgeColor" class="w-10 h-10 rounded-lg border cursor-pointer" style="border-color: rgb(var(--border));">
+                        <input type="color" name="color" x-model="badgeColor" class="w-10 h-10 rounded-lg border cursor-pointer" style="border-color: rgb(var(--border));">
                         <x-ui.input type="text" x-model="badgeColor" class="font-mono text-xs flex-1" />
                     </div>
                 </div>
@@ -134,6 +169,9 @@
             </form>
         </div>
     </div>
+
+    {{-- Reusable Media Picker Component --}}
+    <x-media-picker />
 
 </div>
 @endsection

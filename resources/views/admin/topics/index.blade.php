@@ -4,7 +4,19 @@
 @section('header-title', 'Topic Tags')
 
 @section('content')
-<div x-data="{ showModal: false, editMode: false, editId: null, name: '', slug: '', description: '' }" class="animate-slide-up space-y-6">
+<div x-data="{
+        showModal: false,
+        editMode: false,
+        editId: null,
+        name: '',
+        slug: '',
+        description: '',
+        iconUrl: '',
+        get formUrl() {
+            return this.editMode ? ('/admin/topics/' + this.editId) : '{{ route('admin.topics.store') }}';
+        }
+     }"
+     class="animate-slide-up space-y-6">
 
     @if(session('success'))
     <x-ui.alert variant="success" icon='<svg class="w-5 h-5 text-emerald-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>'>
@@ -16,9 +28,9 @@
     <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
         <div>
             <h2 class="text-xl font-bold text-slate-900 dark:text-slate-100">Topic Tag Management</h2>
-            <p class="text-sm text-slate-500 dark:text-slate-400">Tag blog posts with searchable topic keywords.</p>
+            <p class="text-sm text-slate-500 dark:text-slate-400">Tag blog posts with searchable topic keywords and custom icons.</p>
         </div>
-        <button type="button" x-on:click="showModal = true; editMode = false; name = ''; slug = ''; description = ''"
+        <button type="button" x-on:click="showModal = true; editMode = false; name = ''; slug = ''; description = ''; iconUrl = ''"
                 class="inline-flex items-center gap-2 bg-brand-600 hover:bg-brand-500 text-white font-medium px-4 py-2.5 rounded-lg shadow-lg shadow-brand-500/25 transition-all text-sm active:scale-[0.98]">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"/></svg>
             Add Topic Tag
@@ -31,6 +43,7 @@
             <table class="w-full text-left text-sm">
                 <thead>
                     <tr class="border-b" style="border-color: rgb(var(--border)); background-color: rgb(var(--muted) / 0.5);">
+                        <th class="py-3.5 px-4 text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Icon</th>
                         <th class="py-3.5 px-4 text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Name</th>
                         <th class="py-3.5 px-4 text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 hidden md:table-cell">Slug</th>
                         <th class="py-3.5 px-4 text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 hidden lg:table-cell">Description</th>
@@ -40,6 +53,15 @@
                 <tbody class="divide-y" style="border-color: rgb(var(--border));">
                     @forelse($topics as $topic)
                     <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/30 transition-colors">
+                        <td class="py-3.5 px-4">
+                            @if($topic->icon_url)
+                            <img src="{{ $topic->icon_url }}" alt="{{ $topic->name }}" class="w-8 h-8 rounded-lg object-cover border border-slate-200 dark:border-slate-800">
+                            @else
+                            <div class="w-8 h-8 rounded-lg bg-brand-500/10 text-brand-600 dark:text-brand-400 flex items-center justify-center text-xs font-bold">
+                                #
+                            </div>
+                            @endif
+                        </td>
                         <td class="py-3.5 px-4">
                             <x-ui.badge variant="brand">#{{ $topic->name }}</x-ui.badge>
                         </td>
@@ -51,7 +73,7 @@
                         </td>
                         <td class="py-3.5 px-4 text-right">
                             <div class="inline-flex items-center gap-1">
-                                <button type="button" x-on:click="editMode = true; showModal = true; editId = {{ $topic->id }}; name = '{{ $topic->name }}'; slug = '{{ $topic->slug }}'; description = '{{ $topic->description ?? '' }}'"
+                                <button type="button" x-on:click="editMode = true; showModal = true; editId = {{ $topic->id }}; name = '{{ $topic->name }}'; slug = '{{ $topic->slug }}'; description = '{{ $topic->description ?? '' }}'; iconUrl = '{{ $topic->icon_url ?? '' }}'"
                                         class="p-1.5 rounded-md text-brand-600 dark:text-brand-400 hover:bg-brand-50 dark:hover:bg-brand-900/20 transition-colors" title="Edit">
                                     <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931z"/></svg>
                                 </button>
@@ -67,7 +89,7 @@
                     </tr>
                     @empty
                     <tr>
-                        <td colspan="4" class="py-12 px-6 text-center">
+                        <td colspan="5" class="py-12 px-6 text-center">
                             <div class="inline-flex flex-col items-center gap-3">
                                 <div class="p-3 rounded-full bg-slate-100 dark:bg-slate-800">
                                     <svg class="w-8 h-8 text-slate-400" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"/></svg>
@@ -92,12 +114,14 @@
              @click.outside="showModal = false">
             <div class="p-6 border-b" style="border-color: rgb(var(--border));">
                 <h3 class="text-lg font-bold text-slate-900 dark:text-slate-100" x-text="editMode ? 'Edit Topic Tag' : 'New Topic Tag'"></h3>
-                <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Configure topic tag details.</p>
+                <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Configure topic tag details and custom badge icon.</p>
             </div>
-            <form action="{{ route('admin.topics.store') }}" method="POST" class="p-6 space-y-4">
+            <form :action="formUrl" method="POST" class="p-6 space-y-4">
                 @csrf
-                <input type="hidden" name="id" x-bind:value="editId">
-                <input type="hidden" name="_method" x-bind:value="editMode ? 'PUT' : 'POST'">
+                <template x-if="editMode">
+                    <input type="hidden" name="_method" value="PUT">
+                </template>
+
                 <div>
                     <x-ui.label class="block mb-2">Name</x-ui.label>
                     <x-ui.input type="text" name="name" x-model="name" placeholder="webp-compression" required />
@@ -105,6 +129,16 @@
                 <div>
                     <x-ui.label class="block mb-2">Slug</x-ui.label>
                     <x-ui.input type="text" name="slug" x-model="slug" placeholder="webp-compression" class="font-mono text-xs" required />
+                </div>
+                <div>
+                    <x-ui.label class="block mb-2">Icon Image URL</x-ui.label>
+                    <div class="flex items-center gap-2">
+                        <x-ui.input type="text" name="icon_url" x-model="iconUrl" placeholder="https://... or select icon" class="font-mono text-xs flex-1" />
+                        <button type="button" x-on:click="$dispatch('open-media-picker', { callback: (asset) => { iconUrl = asset.url; } })"
+                                class="px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
+                            🖼️ Media
+                        </button>
+                    </div>
                 </div>
                 <div>
                     <x-ui.label class="block mb-2">Description</x-ui.label>
@@ -119,6 +153,9 @@
             </form>
         </div>
     </div>
+
+    {{-- Reusable Media Picker Component --}}
+    <x-media-picker />
 
 </div>
 @endsection

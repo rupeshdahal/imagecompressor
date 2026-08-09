@@ -25,6 +25,7 @@ class AdminTopicController extends Controller
             'name'        => 'required|string|max:255',
             'slug'        => 'nullable|string|max:255|unique:topics,slug',
             'description' => 'nullable|string',
+            'icon_url'    => 'nullable|string|max:1000',
         ]);
 
         Topic::create($validated);
@@ -42,6 +43,7 @@ class AdminTopicController extends Controller
             'name'        => 'required|string|max:255',
             'slug'        => 'required|string|max:255|unique:topics,slug,' . $topic->id,
             'description' => 'nullable|string',
+            'icon_url'    => 'nullable|string|max:1000',
         ]);
 
         $topic->update($validated);

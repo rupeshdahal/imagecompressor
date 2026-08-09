@@ -71,6 +71,9 @@ class AdminCategoryTopicCrudTest extends TestCase
             'slug'        => 'lossless',
             'description' => 'Lossless compression tag',
         ]);
+        if ($storeResponse->status() !== 302) {
+            dd('Status is not 302:', $storeResponse->status(), $storeResponse->getContent());
+        }
         $storeResponse->assertRedirect(route('admin.topics.index'));
         $this->assertDatabaseHas('topics', ['name' => 'Lossless']);
 
