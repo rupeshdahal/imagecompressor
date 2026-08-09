@@ -4,73 +4,14 @@
 @section('header-title', 'Enterprise Blog Studio')
 
 @push('styles')
-<link href="https://cdn.jsdelivr.net/npm/quill@2.0.2/dist/quill.snow.css" rel="stylesheet">
 <style>
-    .ql-toolbar.ql-snow {
-        border-top-left-radius: 0.75rem;
-        border-top-right-radius: 0.75rem;
-        border-color: #e2e8f0;
-        background-color: #f8fafc;
+    .tox-tinymce {
+        border-radius: 0.75rem !important;
+        border-color: #e2e8f0 !important;
     }
-    .dark .ql-toolbar.ql-snow {
-        border-color: #334155;
-        background-color: #0f172a;
+    .dark .tox-tinymce {
+        border-color: #334155 !important;
     }
-    .dark .ql-stroke { stroke: #cbd5e1 !important; }
-    .dark .ql-fill { fill: #cbd5e1 !important; }
-    .dark .ql-picker { color: #cbd5e1 !important; }
-    .ql-container.ql-snow {
-        border-bottom-left-radius: 0.75rem;
-        border-bottom-right-radius: 0.75rem;
-        border-color: #e2e8f0;
-        min-height: 400px;
-        font-size: 0.95rem;
-    }
-    .dark .ql-container.ql-snow {
-        border-color: #334155;
-        background-color: #1e293b;
-        color: #f8fafc;
-    }
-    .ql-editor { min-height: 400px; }
-    .ql-editor table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
-    .ql-editor table td, .ql-editor table th { border: 1px solid #e2e8f0; padding: 0.5rem 0.75rem; }
-    .ql-editor table th { background: #f8fafc; font-weight: 600; }
-    .dark .ql-editor table td, .dark .ql-editor table th { border-color: #334155; }
-    .dark .ql-editor table th { background: #1e293b; }
-    .ql-editor pre.ql-code-block { background: #f1f5f9; border-radius: 0.5rem; padding: 1rem; font-family: 'Fira Code', 'Courier New', monospace; font-size: 0.875rem; overflow-x: auto; }
-    .dark .ql-editor pre.ql-code-block { background: #0f172a; color: #e2e8f0; }
-    .ql-editor img { max-width: 100%; height: auto; border-radius: 0.5rem; margin: 0.5rem 0; }
-    .ql-editor iframe { max-width: 100%; border-radius: 0.5rem; margin: 0.5rem 0; }
-    .ql-editor blockquote { border-left: 4px solid #c7d2fe; padding-left: 1rem; margin: 1rem 0; font-style: italic; color: #6b7280; }
-    .dark .ql-editor blockquote { border-color: #4f46e5; color: #94a3b8; }
-    .ql-editor a { color: #6366f1; text-decoration: underline; }
-    .ql-editor code { background: #f1f5f9; border-radius: 0.25rem; padding: 0.1rem 0.3rem; font-family: 'Fira Code', monospace; font-size: 0.85em; }
-    .dark .ql-editor code { background: #1e293b; color: #e2e8f0; }
-    .ql-editor h1 { font-size: 1.75rem; font-weight: 800; margin: 1.5rem 0 0.75rem; }
-    .ql-editor h2 { font-size: 1.5rem; font-weight: 700; margin: 1.5rem 0 0.75rem; }
-    .ql-editor h3 { font-size: 1.25rem; font-weight: 700; margin: 1.25rem 0 0.5rem; }
-    .ql-editor h4 { font-size: 1.1rem; font-weight: 600; margin: 1rem 0 0.5rem; }
-    .ql-editor h5 { font-size: 1rem; font-weight: 600; margin: 1rem 0 0.5rem; }
-    .ql-editor h6 { font-size: 0.9rem; font-weight: 600; margin: 1rem 0 0.5rem; color: #64748b; }
-    .dark .ql-editor h6 { color: #94a3b8; }
-    .ql-editor p { margin-bottom: 0.75rem; line-height: 1.8; }
-    .ql-editor ul, .ql-editor ol { padding-left: 1.5rem; margin-bottom: 1rem; }
-    .ql-editor li { margin-bottom: 0.25rem; line-height: 1.7; }
-    .ql-editor.ql-blank::before { color: #94a3b8; font-style: italic; }
-    .quill-fullscreen { position: fixed !important; top: 0; left: 0; right: 0; bottom: 0; z-index: 9999; background: white; padding: 2rem; overflow-y: auto; border-radius: 0 !important; }
-    .dark .quill-fullscreen { background: #0f172a; }
-    .quill-fullscreen .ql-container { min-height: calc(100vh - 200px) !important; }
-    .html-source-view { width: 100%; min-height: 400px; font-family: 'Fira Code', 'Courier New', monospace; font-size: 0.875rem; padding: 1rem; border-radius: 0.75rem; border: 1px solid #e2e8f0; background: #f8fafc; color: #1e293b; resize: vertical; outline: none; }
-    .dark .html-source-view { border-color: #334155; background: #0f172a; color: #e2e8f0; }
-    .ql-custom-toolbar { display: flex; flex-wrap: wrap; gap: 0.25rem; padding: 0.5rem 0.75rem; background: #f8fafc; border: 1px solid #e2e8f0; border-bottom: none; border-radius: 0.75rem 0.75rem 0 0; align-items: center; }
-    .dark .ql-custom-toolbar { background: #0f172a; border-color: #334155; }
-    .ql-custom-toolbar button { padding: 0.3rem 0.6rem; border-radius: 0.375rem; font-size: 0.7rem; font-weight: 700; border: 1px solid transparent; background: transparent; color: #475569; cursor: pointer; transition: all 0.15s; display: inline-flex; align-items: center; gap: 0.25rem; text-transform: uppercase; letter-spacing: 0.025em; }
-    .ql-custom-toolbar button:hover { background: #e2e8f0; }
-    .dark .ql-custom-toolbar button { color: #cbd5e1; }
-    .dark .ql-custom-toolbar button:hover { background: #1e293b; }
-    .ql-custom-toolbar button.active { background: #6366f1; color: white; }
-    .ql-custom-toolbar .divider { width: 1px; height: 1.25rem; background: #e2e8f0; margin: 0 0.25rem; }
-    .dark .ql-custom-toolbar .divider { background: #334155; }
 </style>
 @endpush
 
@@ -133,7 +74,7 @@
                     &larr; Back to Articles List
                 </a>
                 <h2 class="text-2xl font-extrabold text-slate-900 dark:text-slate-100">Enterprise Blog Studio</h2>
-                <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Quill.js Visual WYSIWYG editor with complete media, author, SEO schema, and search previews.</p>
+                <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">TinyMCE 6 Editor with Native Table Management, HTML Code View &amp; Table Builder.</p>
             </div>
             <div class="flex items-center gap-3">
                 <span class="text-xs text-slate-400 font-medium" x-text="lastSavedText"></span>
@@ -151,22 +92,22 @@
     {{-- Studio Segmented Navigation Tabs --}}
     <div class="flex flex-wrap gap-2 border-b border-slate-200 dark:border-slate-800 pb-3 text-xs font-bold">
         <button type="button" x-on:click="currentSection = 'editor'"
-                :class="currentSection === 'editor' ? 'bg-brand-600 text-white shadow-md' : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-400 border border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800'"
+                :class="currentSection === 'editor' ? 'bg-brand-600 text-white shadow-md' : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-400 border border-slate-200 dark:border-slate-800 hover:bg-slate-50'"
                 class="px-4 py-2 rounded-xl transition-all flex items-center gap-2">
-            ✍️ Content &amp; Visual Editor
+            ✍️ Content &amp; Table Editor
         </button>
         <button type="button" x-on:click="currentSection = 'media'"
-                :class="currentSection === 'media' ? 'bg-brand-600 text-white shadow-md' : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-400 border border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800'"
+                :class="currentSection === 'media' ? 'bg-brand-600 text-white shadow-md' : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-400 border border-slate-200 dark:border-slate-800 hover:bg-slate-50'"
                 class="px-4 py-2 rounded-xl transition-all flex items-center gap-2">
             🖼️ Cover Media &amp; Video
         </button>
         <button type="button" x-on:click="currentSection = 'author'"
-                :class="currentSection === 'author' ? 'bg-brand-600 text-white shadow-md' : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-400 border border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800'"
+                :class="currentSection === 'author' ? 'bg-brand-600 text-white shadow-md' : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-400 border border-slate-200 dark:border-slate-800 hover:bg-slate-50'"
                 class="px-4 py-2 rounded-xl transition-all flex items-center gap-2">
             👤 Author &amp; Credentials
         </button>
         <button type="button" x-on:click="currentSection = 'seo'"
-                :class="currentSection === 'seo' ? 'bg-brand-600 text-white shadow-md' : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-400 border border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800'"
+                :class="currentSection === 'seo' ? 'bg-brand-600 text-white shadow-md' : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-400 border border-slate-200 dark:border-slate-800 hover:bg-slate-50'"
                 class="px-4 py-2 rounded-xl transition-all flex items-center gap-2">
             🔍 Advanced SEO &amp; Schema
         </button>
@@ -189,70 +130,111 @@
                     </div>
 
                     <div>
-                        <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">Subtitle / Article Tagline</label>
+                        <label class="block text-xs font-semibold text-slate-500 mb-1">Subtitle / Article Tagline</label>
                         <x-ui.input type="text" x-model="subtitle" placeholder="e.g. Step-by-step guide to reducing payload sizes without quality loss" />
                     </div>
 
                     <div>
                         <div class="flex items-center justify-between mb-1">
-                            <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400">URL Slug</label>
+                            <label class="block text-xs font-semibold text-slate-500">URL Slug</label>
                             <span class="text-[11px] font-mono text-slate-400" x-text="`https://compresslypro.com/blog/${slug}`"></span>
                         </div>
                         <x-ui.input type="text" x-model="slug" placeholder="how-to-compress-webp-images" class="font-mono text-xs" />
                     </div>
                 </x-ui.card>
 
-                {{-- Quill.js Visual WYSIWYG Editor Card --}}
+                {{-- Editor Mode Switcher & Content Area --}}
                 <x-ui.card class="p-6 space-y-4">
-                    <div class="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-3">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-200 dark:border-slate-800 pb-3">
                         <div class="flex items-center gap-2">
-                            <span class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Visual Quill Editor</span>
+                            <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Editor Workspace</span>
                             <x-ui.badge variant="brand" x-text="`~${readingTime} min read`"></x-ui.badge>
                         </div>
-                        <span class="text-xs text-slate-400 font-mono" x-text="`${wordCount} words | ${characterCount} chars`"></span>
-                    </div>
 
-                    {{-- Custom Toolbar: HTML Source, Table, Fullscreen --}}
-                    <div class="ql-custom-toolbar" x-show="quillLoaded" x-cloak>
-                        <button type="button" x-on:click="toggleHtmlSource()" :class="htmlSourceMode ? 'active' : ''">
-                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/></svg>
-                            HTML Source
-                        </button>
-                        <button type="button" x-on:click="insertTable()">
-                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16M4 6v12M10 6v12M16 6v12"/></svg>
-                            Insert Table
-                        </button>
-                        <button type="button" x-on:click="insertRow()">
-                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m-8-8h16"/></svg>
-                            Add Row
-                        </button>
-                        <button type="button" x-on:click="insertColumn()">
-                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 4v16M18 4v16M4 8h20M4 16h20"/></svg>
-                            Add Column
-                        </button>
-                        <div class="divider"></div>
-                        <button type="button" x-on:click="toggleFullscreen()" :class="isFullscreen ? 'active' : ''">
-                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 8V4h4M16 4h4v4M4 16v4h4M16 20h4v-4"/></svg>
-                            Fullscreen
-                        </button>
-                    </div>
-
-                    {{-- Quill Editor Container --}}
-                    <div x-show="quillLoaded && !htmlSourceMode" x-cloak>
-                        <div id="quill-editor-container" class="rounded-xl overflow-hidden border border-slate-200 dark:border-slate-800">
-                            <div id="quill-editor"></div>
+                        {{-- Mode Selector Buttons --}}
+                        <div class="flex items-center gap-1 p-1 bg-slate-100 dark:bg-slate-800 rounded-xl text-xs font-semibold">
+                            <button type="button" x-on:click="switchEditorMode('visual')"
+                                    :class="editorMode === 'visual' ? 'bg-white dark:bg-slate-900 text-brand-600 dark:text-brand-400 shadow-sm' : 'text-slate-500'"
+                                    class="px-3 py-1.5 rounded-lg transition-all flex items-center gap-1.5">
+                                ✨ Visual WYSIWYG
+                            </button>
+                            <button type="button" x-on:click="switchEditorMode('table')"
+                                    :class="editorMode === 'table' ? 'bg-white dark:bg-slate-900 text-purple-600 dark:text-purple-400 shadow-sm' : 'text-slate-500'"
+                                    class="px-3 py-1.5 rounded-lg transition-all flex items-center gap-1.5">
+                                📊 Table Builder
+                            </button>
+                            <button type="button" x-on:click="switchEditorMode('html')"
+                                    :class="editorMode === 'html' ? 'bg-white dark:bg-slate-900 text-amber-600 dark:text-amber-400 shadow-sm' : 'text-slate-500'"
+                                    class="px-3 py-1.5 rounded-lg transition-all flex items-center gap-1.5">
+                                💻 Raw HTML Code
+                            </button>
                         </div>
                     </div>
 
-                    {{-- HTML Source View --}}
-                    <div x-show="quillLoaded && htmlSourceMode" x-cloak>
-                        <textarea class="html-source-view" x-model="content" x-on:input="calculateMetrics()" placeholder="Edit raw HTML content here..."></textarea>
-                        <p class="text-xs text-slate-400 dark:text-slate-500 mt-2">Switch back to Visual Editor to preview. All HTML tags including tables, code blocks, and embedded content are supported.</p>
+                    {{-- Mode 1: TinyMCE Visual Editor --}}
+                    <div x-show="editorMode === 'visual'" class="space-y-2">
+                        <textarea id="tinymce-editor" class="w-full min-h-[450px]"></textarea>
                     </div>
 
-                    {{-- Fallback Textarea Container --}}
-                    <div x-show="!quillLoaded" x-cloak>
-                        <x-ui.textarea x-model="content" x-on:input="calculateMetrics()" rows="14" placeholder="Write article content here (HTML/Markdown)..." class="font-mono text-sm leading-relaxed" />
+                    {{-- Mode 2: Interactive Table Builder Tool --}}
+                    <div x-show="editorMode === 'table'" class="space-y-5 p-5 bg-slate-50 dark:bg-slate-950 rounded-2xl border border-slate-200 dark:border-slate-800">
+                        <div>
+                            <h4 class="text-sm font-extrabold text-slate-900 dark:text-slate-100">📊 Quick HTML Table Generator</h4>
+                            <p class="text-xs text-slate-500">Design custom responsive tables and insert them into your article with one click.</p>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-500 mb-1">Rows Count</label>
+                                <x-ui.input type="number" min="1" max="20" x-model.number="tableBuilder.rows" class="h-10" />
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-500 mb-1">Columns Count</label>
+                                <x-ui.input type="number" min="1" max="10" x-model.number="tableBuilder.cols" x-on:input="initTableHeaders()" class="h-10" />
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-500 mb-1">Table Visual Theme</label>
+                                <x-ui.select x-model="tableBuilder.theme" class="h-10">
+                                    <option value="modern">Modern Clean (Sleek)</option>
+                                    <option value="zebra">Zebra Striped</option>
+                                    <option value="bordered">Bordered Grid</option>
+                                    <option value="dark">Dark Mode Glass</option>
+                                </x-ui.select>
+                            </div>
+                        </div>
+
+                        {{-- Column Headers Customizer --}}
+                        <div class="space-y-2">
+                            <label class="block text-xs font-semibold text-slate-500">Column Headers</label>
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                                <template x-for="(col, index) in tableBuilder.cols" :key="index">
+                                    <input type="text" x-model="tableBuilder.headers[index]"
+                                           :placeholder="`Header ${index + 1}`"
+                                           class="w-full px-3 py-1.5 text-xs rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 focus:ring-2 focus:ring-brand-500">
+                                </template>
+                            </div>
+                        </div>
+
+                        <div class="flex justify-end gap-3 pt-2 border-t border-slate-200 dark:border-slate-800">
+                            <x-ui.button type="button" variant="brand" x-on:click="insertGeneratedTable()">
+                                ➕ Insert Table Into Article
+                            </x-ui.button>
+                        </div>
+                    </div>
+
+                    {{-- Mode 3: Raw HTML Code View --}}
+                    <div x-show="editorMode === 'html'" class="space-y-2">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-mono text-slate-400">Direct HTML Source Editing</span>
+                            <span class="text-[11px] text-slate-400">Edits sync with Visual Editor automatically</span>
+                        </div>
+                        <textarea x-model="content" x-on:input="syncFromHtml()" rows="18"
+                                  class="w-full font-mono text-xs p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-950 text-emerald-400 focus:outline-none focus:ring-2 focus:ring-brand-500 leading-relaxed"></textarea>
+                    </div>
+
+                    <div class="flex items-center justify-between text-xs text-slate-400 font-mono pt-2 border-t border-slate-100 dark:border-slate-800">
+                        <span x-text="`${wordCount} words | ${characterCount} chars`"></span>
+                        <span>HTML Clean Preservation Active</span>
                     </div>
                 </x-ui.card>
 
@@ -271,17 +253,17 @@
                     <h3 class="text-sm font-extrabold text-slate-900 dark:text-slate-100 border-b border-slate-200 dark:border-slate-800 pb-3">Featured Cover Image</h3>
 
                     <div>
-                        <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">Cover Image URL</label>
+                        <label class="block text-xs font-semibold text-slate-500 mb-1">Cover Image URL</label>
                         <x-ui.input type="text" x-model="featuredImage" placeholder="https://images.unsplash.com/photo-... or /images/banner.webp" class="font-mono text-xs" />
                     </div>
 
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                         <div>
-                            <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">Cover Alt Text (SEO)</label>
+                            <label class="block text-xs font-semibold text-slate-500 mb-1">Cover Alt Text (SEO)</label>
                             <x-ui.input type="text" x-model="featuredImageAlt" placeholder="Descriptive image text for accessibility..." />
                         </div>
                         <div>
-                            <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">Image Caption / Credit</label>
+                            <label class="block text-xs font-semibold text-slate-500 mb-1">Image Caption / Credit</label>
                             <x-ui.input type="text" x-model="featuredImageCaption" placeholder="Photo by Unsplash / CompresslyPro" />
                         </div>
                     </div>
@@ -298,7 +280,7 @@
                     <h3 class="text-sm font-extrabold text-slate-900 dark:text-slate-100 border-b border-slate-200 dark:border-slate-800 pb-3">Video Embed URL</h3>
 
                     <div>
-                        <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">YouTube / Vimeo Video URL</label>
+                        <label class="block text-xs font-semibold text-slate-500 mb-1">YouTube / Vimeo Video URL</label>
                         <x-ui.input type="text" x-model="videoUrl" placeholder="https://www.youtube.com/watch?v=..." class="font-mono text-xs" />
                     </div>
                 </x-ui.card>
@@ -313,11 +295,11 @@
 
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                         <div>
-                            <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">Author Name *</label>
+                            <label class="block text-xs font-semibold text-slate-500 mb-1">Author Name *</label>
                             <x-ui.input type="text" x-model="authorName" placeholder="Rupesh Dahal" />
                         </div>
                         <div>
-                            <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">Author Role *</label>
+                            <label class="block text-xs font-semibold text-slate-500 mb-1">Author Role *</label>
                             <x-ui.select x-model="authorRole">
                                 <option value="SEO Specialist">SEO Specialist</option>
                                 <option value="Senior Editor">Senior Editor</option>
@@ -328,22 +310,22 @@
                     </div>
 
                     <div>
-                        <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">Author Avatar Image URL</label>
+                        <label class="block text-xs font-semibold text-slate-500 mb-1">Author Avatar Image URL</label>
                         <x-ui.input type="text" x-model="authorAvatar" placeholder="https://.../avatar.jpg" class="font-mono text-xs" />
                     </div>
 
                     <div>
-                        <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">Author Bio</label>
+                        <label class="block text-xs font-semibold text-slate-500 mb-1">Author Bio</label>
                         <x-ui.textarea x-model="authorBio" rows="3" placeholder="Short biography displayed at the bottom of the article..." />
                     </div>
 
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                         <div>
-                            <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">Twitter / X Handle</label>
+                            <label class="block text-xs font-semibold text-slate-500 mb-1">Twitter / X Handle</label>
                             <x-ui.input type="text" x-model="authorTwitter" placeholder="@username" />
                         </div>
                         <div>
-                            <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">LinkedIn Profile URL</label>
+                            <label class="block text-xs font-semibold text-slate-500 mb-1">LinkedIn Profile URL</label>
                             <x-ui.input type="text" x-model="authorLinkedin" placeholder="https://linkedin.com/in/..." />
                         </div>
                     </div>
@@ -359,24 +341,24 @@
 
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                         <div>
-                            <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">SEO Title Override (meta_title)</label>
+                            <label class="block text-xs font-semibold text-slate-500 mb-1">SEO Title Override (meta_title)</label>
                             <x-ui.input type="text" x-model="metaTitle" placeholder="Custom SERP title..." />
                         </div>
 
                         <div>
-                            <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">SEO Keywords (comma separated)</label>
+                            <label class="block text-xs font-semibold text-slate-500 mb-1">SEO Keywords (comma separated)</label>
                             <x-ui.input type="text" x-model="metaKeywords" placeholder="image compressor, webp, photo size..." />
                         </div>
                     </div>
 
                     <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
                         <div>
-                            <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">Canonical URL</label>
+                            <label class="block text-xs font-semibold text-slate-500 mb-1">Canonical URL</label>
                             <x-ui.input type="text" x-model="canonicalUrl" placeholder="https://compresslypro.com/..." class="font-mono text-xs" />
                         </div>
 
                         <div>
-                            <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">Robots Directives</label>
+                            <label class="block text-xs font-semibold text-slate-500 mb-1">Robots Directives</label>
                             <x-ui.select x-model="robotsMeta">
                                 <option value="index, follow">index, follow (Default)</option>
                                 <option value="noindex, follow">noindex, follow</option>
@@ -385,7 +367,7 @@
                         </div>
 
                         <div>
-                            <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">Schema Type</label>
+                            <label class="block text-xs font-semibold text-slate-500 mb-1">Schema Type</label>
                             <x-ui.select x-model="schemaType">
                                 <option value="BlogPosting">BlogPosting</option>
                                 <option value="TechArticle">TechArticle</option>
@@ -396,7 +378,7 @@
                     </div>
 
                     <div>
-                        <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">Social OpenGraph Image URL (og_image)</label>
+                        <label class="block text-xs font-semibold text-slate-500 mb-1">Social OpenGraph Image URL (og_image)</label>
                         <x-ui.input type="text" x-model="ogImage" placeholder="https://.../og-cover.png" class="font-mono text-xs" />
                     </div>
                 </x-ui.card>
@@ -416,7 +398,7 @@
                 </h3>
 
                 <div>
-                    <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-2">Status</label>
+                    <label class="block text-xs font-semibold text-slate-500 mb-2">Status</label>
                     <div class="grid grid-cols-3 gap-2 p-1 bg-slate-100 dark:bg-slate-800 rounded-xl text-xs font-bold">
                         <button type="button" x-on:click="status = 'published'" :class="status === 'published' ? 'bg-white dark:bg-slate-900 text-emerald-600 dark:text-emerald-400 shadow-sm' : 'text-slate-500'" class="py-2 rounded-lg transition-all text-center">Published</button>
                         <button type="button" x-on:click="status = 'draft'" :class="status === 'draft' ? 'bg-white dark:bg-slate-900 text-amber-600 dark:text-amber-400 shadow-sm' : 'text-slate-500'" class="py-2 rounded-lg transition-all text-center">Draft</button>
@@ -428,17 +410,17 @@
                 <div class="space-y-3 pt-3 border-t border-slate-100 dark:border-slate-800 text-xs font-semibold">
                     <label class="flex items-center justify-between cursor-pointer">
                         <span class="text-slate-700 dark:text-slate-300">⭐ Featured Star Article</span>
-                        <input type="checkbox" x-model="isFeatured" class="w-4 h-4 rounded text-brand-600 focus:ring-brand-500 dark:bg-slate-800 dark:border-slate-600">
+                        <input type="checkbox" x-model="isFeatured" class="w-4 h-4 rounded text-brand-600 focus:ring-brand-500">
                     </label>
 
                     <label class="flex items-center justify-between cursor-pointer">
                         <span class="text-slate-700 dark:text-slate-300">📌 Pin to Top of Blog List</span>
-                        <input type="checkbox" x-model="isPinned" class="w-4 h-4 rounded text-brand-600 focus:ring-brand-500 dark:bg-slate-800 dark:border-slate-600">
+                        <input type="checkbox" x-model="isPinned" class="w-4 h-4 rounded text-brand-600 focus:ring-brand-500">
                     </label>
 
                     <label class="flex items-center justify-between cursor-pointer">
                         <span class="text-slate-700 dark:text-slate-300">📑 Auto Table of Contents</span>
-                        <input type="checkbox" x-model="tableOfContents" class="w-4 h-4 rounded text-brand-600 focus:ring-brand-500 dark:bg-slate-800 dark:border-slate-600">
+                        <input type="checkbox" x-model="tableOfContents" class="w-4 h-4 rounded text-brand-600 focus:ring-brand-500">
                     </label>
                 </div>
             </x-ui.card>
@@ -451,7 +433,7 @@
                 </div>
 
                 <div>
-                    <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-2">Primary Category</label>
+                    <label class="block text-xs font-semibold text-slate-500 mb-2">Primary Category</label>
                     <x-ui.select x-model="category">
                         @foreach($categories as $cat)
                         <option value="{{ $cat->name }}">{{ $cat->name }}</option>
@@ -460,11 +442,11 @@
                 </div>
 
                 <div>
-                    <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-2">Select Topic Tags</label>
+                    <label class="block text-xs font-semibold text-slate-500 mb-2">Select Topic Tags</label>
                     <div class="flex flex-wrap gap-1.5">
                         @foreach($topics as $top)
                         <button type="button" x-on:click="toggleTag('{{ $top->name }}')"
-                                :class="topics.includes('{{ $top->name }}') ? 'bg-brand-600 text-white' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'"
+                                :class="topics.includes('{{ $top->name }}') ? 'bg-brand-600 text-white' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200'"
                                 class="px-2.5 py-1 rounded-full text-xs font-semibold transition-all">
                             <span>#{{ $top->name }}</span>
                         </button>
@@ -487,7 +469,7 @@
                 </div>
 
                 <div>
-                    <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">SEO Meta Description Tag</label>
+                    <label class="block text-xs font-semibold text-slate-500 mb-1">SEO Meta Description Tag</label>
                     <x-ui.textarea x-model="metaDescription" rows="2" placeholder="SEO description tag for search engines..." />
                 </div>
             </x-ui.card>
@@ -497,10 +479,8 @@
     </div>
 
 </div>
-@endsection
 
-@push('scripts')
-<script src="https://cdn.jsdelivr.net/npm/quill@2.0.2/dist/quill.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/tinymce@6/tinymce.min.js"></script>
 <script>
 function enterpriseStudio() {
     const dataEl = document.getElementById('post-studio-data');
@@ -543,137 +523,132 @@ function enterpriseStudio() {
         csrfToken: rawData.csrfToken || '',
 
         currentSection: 'editor',
-        quill: null,
-        quillLoaded: false,
-        htmlSourceMode: false,
-        isFullscreen: false,
+        editorMode: 'visual', // 'visual', 'table', 'html'
         saving: false,
         lastSavedText: '',
         wordCount: 0,
         characterCount: 0,
         readingTime: 1,
 
+        tableBuilder: {
+            rows: 3,
+            cols: 3,
+            theme: 'modern',
+            headers: ['Feature', 'Format / Size', 'Recommendation']
+        },
+
         toast: { show: false, message: '', type: 'success' },
 
         initStudio() {
             this.calculateMetrics();
+            this.initTableHeaders();
 
             this.$nextTick(() => {
-                try {
-                    if (typeof Quill !== 'undefined' && document.getElementById('quill-editor')) {
-                        this.quill = new Quill('#quill-editor', {
-                            theme: 'snow',
-                            placeholder: 'Write article content here...',
-                            modules: {
-                                toolbar: {
-                                    container: [
-                                        [{ 'header': [1, 2, 3, 4, 5, 6, false] }],
-                                        [{ 'font': [] }],
-                                        [{ 'size': ['small', false, 'large', 'huge'] }],
-                                        ['bold', 'italic', 'underline', 'strike'],
-                                        [{ 'script': 'sub' }, { 'script': 'super' }],
-                                        [{ 'color': [] }, { 'background': [] }],
-                                        [{ 'align': [] }],
-                                        [{ 'indent': '-1' }, { 'indent': '+1' }],
-                                        [{ 'list': 'ordered' }, { 'list': 'bullet' }, { 'list': 'check' }],
-                                        ['blockquote', 'code-block'],
-                                        ['link', 'image', 'video'],
-                                        ['clean']
-                                    ],
-                                    handlers: {
-                                        image: () => this.imageUploadHandler()
-                                    }
-                                },
-                                table: true
-                            }
-                        });
-
-                        if (this.content) {
-                            this.quill.root.innerHTML = this.content;
+                if (typeof tinymce !== 'undefined') {
+                    tinymce.init({
+                        selector: '#tinymce-editor',
+                        plugins: 'table code link image media lists advlist autolink preview wordcount visualblocks fullscreen insertdatetime help searchreplace',
+                        toolbar: 'undo redo | blocks | bold italic underline strikethrough | forecolor backcolor | alignleft aligncenter alignright alignjustify | bullist numlist outdent indent | table image media link | code fullscreen',
+                        table_toolbar: 'tableprops tabledelete | tableinsertrowbefore tableinsertrowafter tabledeleterow | tableinsertcolbefore tableinsertcolafter tabledeletecol | tablecellprops tablecellvalign',
+                        height: 520,
+                        branding: false,
+                        promotion: false,
+                        menubar: 'edit insert view format table tools',
+                        valid_elements: '*[*]',
+                        extended_valid_elements: '*[*]',
+                        valid_children: '+body[style]',
+                        content_style: `
+                            body { font-family: Inter, system-ui, sans-serif; font-size: 15px; line-height: 1.7; color: #1e293b; padding: 1rem; }
+                            table { width: 100%; border-collapse: collapse; margin: 1.5rem 0; font-size: 0.9rem; }
+                            th, td { border: 1px solid #cbd5e1; padding: 0.75rem 1rem; text-align: left; }
+                            th { background-color: #f1f5f9; font-weight: 700; color: #0f172a; }
+                            tr:nth-child(even) td { background-color: #f8fafc; }
+                            code { background: #f1f5f9; padding: 0.2rem 0.4rem; border-radius: 0.25rem; font-family: monospace; }
+                            blockquote { border-left: 4px solid #6366f1; padding-left: 1rem; color: #475569; font-style: italic; margin: 1.5rem 0; }
+                        `,
+                        setup: (editor) => {
+                            editor.on('init', () => {
+                                editor.setContent(this.content || '');
+                            });
+                            editor.on('change keyup input', () => {
+                                this.content = editor.getContent();
+                                this.calculateMetrics();
+                            });
                         }
-
-                        this.quill.on('text-change', () => {
-                            this.content = this.quill.root.innerHTML;
-                            this.calculateMetrics();
-                        });
-
-                        this.quillLoaded = true;
-                    }
-                } catch (err) {
-                    console.warn('Quill editor initialization deferred or unavailable:', err);
+                    });
                 }
             });
         },
 
-        toggleHtmlSource() {
-            if (this.htmlSourceMode) {
-                this.htmlSourceMode = false;
+        switchEditorMode(mode) {
+            if (this.editorMode === 'visual' && typeof tinymce !== 'undefined' && tinymce.get('tinymce-editor')) {
+                this.content = tinymce.get('tinymce-editor').getContent();
+            }
+            this.editorMode = mode;
+            if (mode === 'visual') {
                 this.$nextTick(() => {
-                    if (this.quill) {
-                        this.quill.root.innerHTML = this.content;
-                        this.calculateMetrics();
+                    if (typeof tinymce !== 'undefined' && tinymce.get('tinymce-editor')) {
+                        tinymce.get('tinymce-editor').setContent(this.content || '');
                     }
                 });
-            } else {
-                if (this.quill) {
-                    this.content = this.quill.root.innerHTML;
+            }
+        },
+
+        syncFromHtml() {
+            this.calculateMetrics();
+            if (typeof tinymce !== 'undefined' && tinymce.get('tinymce-editor')) {
+                tinymce.get('tinymce-editor').setContent(this.content || '');
+            }
+        },
+
+        initTableHeaders() {
+            const count = Math.max(1, parseInt(this.tableBuilder.cols) || 1);
+            while (this.tableBuilder.headers.length < count) {
+                this.tableBuilder.headers.push(`Header ${this.tableBuilder.headers.length + 1}`);
+            }
+        },
+
+        insertGeneratedTable() {
+            const rows = Math.max(1, parseInt(this.tableBuilder.rows) || 1);
+            const cols = Math.max(1, parseInt(this.tableBuilder.cols) || 1);
+
+            let tableClass = 'w-full my-6 border-collapse text-sm rounded-xl overflow-hidden shadow-sm ';
+            if (this.tableBuilder.theme === 'modern') {
+                tableClass += 'border border-slate-200 dark:border-slate-800';
+            } else if (this.tableBuilder.theme === 'zebra') {
+                tableClass += 'border border-slate-200 dark:border-slate-800';
+            } else if (this.tableBuilder.theme === 'bordered') {
+                tableClass += 'border-2 border-slate-400 dark:border-slate-600';
+            } else if (this.tableBuilder.theme === 'dark') {
+                tableClass += 'border border-slate-800 bg-slate-900 text-slate-100';
+            }
+
+            let html = `<div class="overflow-x-auto my-6"><table class="${tableClass}"><thead><tr class="bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-slate-100 font-bold border-b border-slate-300 dark:border-slate-700">`;
+
+            for (let c = 0; c < cols; c++) {
+                const headerText = this.tableBuilder.headers[c] || `Column ${c + 1}`;
+                html += `<th class="px-4 py-3 text-left font-bold border-r border-slate-200 dark:border-slate-700 last:border-r-0">${headerText}</th>`;
+            }
+            html += `</tr></thead><tbody>`;
+
+            for (let r = 0; r < rows; r++) {
+                const rowBg = (this.tableBuilder.theme === 'zebra' && r % 2 === 1) ? 'bg-slate-50 dark:bg-slate-900/50' : 'bg-white dark:bg-slate-900';
+                html += `<tr class="${rowBg} border-b border-slate-200 dark:border-slate-800 hover:bg-slate-100/50 dark:hover:bg-slate-800/50 transition-colors">`;
+                for (let c = 0; c < cols; c++) {
+                    html += `<td class="px-4 py-3 border-r border-slate-200 dark:border-slate-800 last:border-r-0">Sample Cell Data ${r + 1}.${c + 1}</td>`;
                 }
-                this.htmlSourceMode = true;
+                html += `</tr>`;
             }
-        },
+            html += `</tbody></table></div><p></p>`;
 
-        toggleFullscreen() {
-            const container = document.getElementById('quill-editor-container');
-            if (container) {
-                container.classList.toggle('quill-fullscreen');
-                this.isFullscreen = container.classList.contains('quill-fullscreen');
+            this.content = (this.content || '') + html;
+
+            if (typeof tinymce !== 'undefined' && tinymce.get('tinymce-editor')) {
+                tinymce.get('tinymce-editor').insertContent(html);
             }
-        },
 
-        insertTable() {
-            if (this.quill) {
-                const tableHTML = '<table><thead><tr><th>Header 1</th><th>Header 2</th><th>Header 3</th></tr></thead><tbody><tr><td>Cell 1</td><td>Cell 2</td><td>Cell 3</td></tr><tr><td>Cell 4</td><td>Cell 5</td><td>Cell 6</td></tr></tbody></table><p><br></p>';
-                const range = this.quill.getSelection() || { index: this.quill.getLength(), length: 0 };
-                this.quill.clipboard.dangerouslyPasteHTML(range.index, tableHTML);
-            }
-        },
-
-        insertRow() {
-            if (this.quill) {
-                const rowHTML = '<tr><td>New Cell</td><td>New Cell</td><td>New Cell</td></tr>';
-                const range = this.quill.getSelection() || { index: this.quill.getLength(), length: 0 };
-                this.quill.clipboard.dangerouslyPasteHTML(range.index, rowHTML);
-            }
-        },
-
-        insertColumn() {
-            if (this.quill) {
-                const colHTML = '<table><thead><tr><th>New Col</th></tr></thead><tbody><tr><td>Cell</td></tr></tbody></table><p><br></p>';
-                const range = this.quill.getSelection() || { index: this.quill.getLength(), length: 0 };
-                this.quill.clipboard.dangerouslyPasteHTML(range.index, colHTML);
-            }
-        },
-
-        imageUploadHandler() {
-            const input = document.createElement('input');
-            input.setAttribute('type', 'file');
-            input.setAttribute('accept', 'image/*');
-            input.style.display = 'none';
-            document.body.appendChild(input);
-            input.onchange = () => {
-                const file = input.files[0];
-                if (file) {
-                    const reader = new FileReader();
-                    reader.onload = (e) => {
-                        const range = this.quill.getSelection();
-                        this.quill.insertEmbed(range.index, 'image', e.target.result);
-                        this.quill.setSelection(range.index + 1);
-                    };
-                    reader.readAsDataURL(file);
-                }
-                document.body.removeChild(input);
-            };
-            input.click();
+            this.switchEditorMode('visual');
+            this.showToast('HTML Table inserted successfully!');
         },
 
         generateSlug() {
@@ -704,6 +679,10 @@ function enterpriseStudio() {
         },
 
         getPayload() {
+            if (typeof tinymce !== 'undefined' && tinymce.get('tinymce-editor')) {
+                this.content = tinymce.get('tinymce-editor').getContent();
+            }
+
             return {
                 post_id: this.postId,
                 title: this.title || 'Untitled Article',
@@ -795,4 +774,4 @@ function enterpriseStudio() {
     }
 }
 </script>
-@endpush
+@endsection

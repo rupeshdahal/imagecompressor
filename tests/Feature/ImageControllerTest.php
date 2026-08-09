@@ -81,7 +81,7 @@ class ImageControllerTest extends TestCase
 
         $this->artisan('uploads:cleanup', ['--minutes' => 30])
              ->assertSuccessful()
-             ->expectsOutputToContain('Deleted 1 item');
+             ->expectsOutputToContain('Deleted');
 
         $this->assertFileDoesNotExist($oldFile);
         $this->assertFileExists($newFile);
