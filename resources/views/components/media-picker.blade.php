@@ -11,10 +11,10 @@
     <div class="flex min-h-screen items-center justify-center p-4">
         {{-- Modal Container --}}
         <div x-show="isOpen" x-transition:enter="ease-out duration-200" x-transition:enter-start="opacity-0 scale-95" x-transition:enter-end="opacity-100 scale-100" x-transition:leave="ease-in duration-150" x-transition:leave-start="opacity-100 scale-100" x-transition:leave-end="opacity-0 scale-95"
-             class="relative w-full max-w-5xl rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden flex flex-col max-h-[85vh]">
+             class="relative w-full max-w-5xl rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden flex flex-col h-[85vh]">
 
             {{-- Header --}}
-            <div class="px-6 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between bg-slate-50/50 dark:bg-slate-900/50">
+            <div class="px-6 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between bg-slate-50/50 dark:bg-slate-900/50 shrink-0">
                 <div class="flex items-center gap-3">
                     <div class="p-2 rounded-xl bg-brand-500/10 text-brand-600 dark:text-brand-400">
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
@@ -42,15 +42,15 @@
             </div>
 
             {{-- Main Content Grid --}}
-            <div class="flex-1 overflow-y-auto p-6 grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <div class="flex-1 overflow-hidden p-6 grid grid-cols-1 lg:grid-cols-3 gap-6">
 
                 {{-- Left 2 Columns: Assets Grid / Upload Dropzone --}}
-                <div class="lg:col-span-2 space-y-4 flex flex-col">
+                <div class="lg:col-span-2 flex flex-col h-full overflow-hidden">
 
                     {{-- TAB 1: Media Library Grid --}}
-                    <div x-show="activeTab === 'library'" class="space-y-4 flex-1 flex flex-col">
+                    <div x-show="activeTab === 'library'" class="flex-1 flex flex-col h-full overflow-hidden space-y-3">
                         {{-- Search & Filter Controls --}}
-                        <div class="flex items-center gap-3">
+                        <div class="flex items-center gap-3 shrink-0">
                             <div class="relative flex-1">
                                 <input type="text" x-model="search" x-on:input.debounce.300ms="fetchAssets()" placeholder="Search media by filename or alt text..."
                                        class="w-full pl-9 pr-4 py-2 text-xs rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 text-slate-900 dark:text-slate-100 focus:ring-2 focus:ring-brand-500">
@@ -74,7 +74,7 @@
                         </div>
 
                         {{-- Active Folder Badge Indicator --}}
-                        <div class="flex items-center justify-between px-1">
+                        <div class="flex items-center justify-between px-1 shrink-0">
                             <span class="text-[11px] font-mono text-slate-400">
                                 Folder: <strong class="text-brand-600 dark:text-brand-400 uppercase tracking-wider" x-text="selectedFolder"></strong>
                             </span>
@@ -87,20 +87,22 @@
                         </div>
 
                         {{-- Asset Thumbnails Grid --}}
-                        <div x-show="!loading" class="grid grid-cols-3 sm:grid-cols-4 gap-3 max-h-[420px] overflow-y-auto pr-1">
+                        <div x-show="!loading" class="flex-1 overflow-y-auto pr-1 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3 auto-rows-max">
                             <template x-for="asset in assets" :key="asset.id">
                                 <div x-on:click="selectAsset(asset)"
                                      :class="selectedAsset && selectedAsset.id === asset.id ? 'ring-4 ring-brand-500 border-brand-500' : 'border-slate-200 dark:border-slate-800 hover:border-brand-400'"
-                                     class="group relative rounded-2xl border overflow-hidden bg-slate-950 aspect-square cursor-pointer transition-all flex items-center justify-center shadow-sm">
-                                    <img :src="asset.url" :alt="asset.alt_text" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
-                                    <div class="absolute inset-0 bg-slate-950/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-2">
-                                        <p class="text-[10px] text-white font-mono truncate" x-text="asset.original_name"></p>
+                                     class="group relative rounded-2xl border overflow-hidden bg-slate-950 cursor-pointer transition-all p-1.5 shadow-sm block w-full">
+                                    <div class="w-full aspect-square rounded-xl overflow-hidden bg-slate-900 relative flex items-center justify-center">
+                                        <img :src="asset.url" :alt="asset.alt_text" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                                        <template x-if="selectedAsset && selectedAsset.id === asset.id">
+                                            <div class="absolute top-2 right-2 p-1 bg-brand-600 text-white rounded-full shadow-lg z-10">
+                                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                                            </div>
+                                        </template>
                                     </div>
-                                    <template x-if="selectedAsset && selectedAsset.id === asset.id">
-                                        <div class="absolute top-2 right-2 p-1 bg-brand-600 text-white rounded-full shadow-lg">
-                                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
-                                        </div>
-                                    </template>
+                                    <div class="p-1 pt-1.5">
+                                        <p class="text-[10px] font-mono text-slate-300 dark:text-slate-400 truncate" x-text="asset.original_name"></p>
+                                    </div>
                                 </div>
                             </template>
                         </div>
@@ -145,7 +147,7 @@
                 </div>
 
                 {{-- Right Column: Selected Asset Details & Insertion --}}
-                <div class="space-y-4 bg-slate-50 dark:bg-slate-950 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 flex flex-col justify-between">
+                <div class="space-y-4 bg-slate-50 dark:bg-slate-950 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 flex flex-col justify-between h-full overflow-y-auto">
                     <div class="space-y-4">
                         <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500 border-b border-slate-200 dark:border-slate-800 pb-2">Asset Details</h4>
 
@@ -179,7 +181,7 @@
                         </template>
                     </div>
 
-                    <div class="pt-4 border-t border-slate-200 dark:border-slate-800 space-y-2">
+                    <div class="pt-4 border-t border-slate-200 dark:border-slate-800 space-y-2 shrink-0">
                         <button type="button" x-on:click="confirmSelection()" ::disabled="!selectedAsset"
                                 class="w-full py-2.5 rounded-xl bg-brand-600 text-white text-xs font-extrabold shadow-md hover:bg-brand-500 transition-all disabled:opacity-50">
                             Confirm &amp; Insert Media

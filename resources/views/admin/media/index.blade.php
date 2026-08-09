@@ -92,7 +92,7 @@
                 @forelse($assets as $asset)
                 <x-ui.card class="group relative p-2 overflow-hidden hover:border-brand-500 transition-all cursor-pointer"
                            x-on:click="selectAsset({{ json_encode($asset) }})">
-                    <div class="aspect-square rounded-xl overflow-hidden bg-slate-950 flex items-center justify-center relative">
+                    <div class="w-full h-36 shrink-0 rounded-xl overflow-hidden bg-slate-950 flex items-center justify-center relative" style="aspect-ratio: 1 / 1;">
                         <img src="{{ $asset->url }}" alt="{{ $asset->alt_text }}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
                         <div class="absolute top-2 left-2 flex gap-1">
                             <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold uppercase bg-slate-950/80 text-white backdrop-blur-md">{{ $asset->extension }}</span>
