@@ -117,31 +117,61 @@
                     </div>
 
                     {{-- TAB 2: Upload Dropzone --}}
-                    <div x-show="activeTab === 'upload'" class="space-y-4 flex-1 flex flex-col justify-center">
-                        <div class="p-8 border-2 border-dashed border-slate-300 dark:border-slate-700 rounded-3xl bg-slate-50/50 dark:bg-slate-950/50 text-center space-y-4">
-                            <div class="w-16 h-16 mx-auto rounded-2xl bg-brand-500/10 text-brand-600 dark:text-brand-400 flex items-center justify-center">
-                                <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"/></svg>
+                    <div x-show="activeTab === 'upload'" class="space-y-4 flex-1 flex flex-col">
+                        <div class="p-6 border-2 border-dashed rounded-3xl text-center space-y-3 transition-all"
+                             :class="dragOver ? 'border-brand-500 bg-brand-500/5' : 'border-slate-300 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-950/50'"
+                             x-on:dragover.prevent="dragOver = true" x-on:dragleave.prevent="dragOver = false" x-on:drop.prevent="handleDrop($event)">
+                            <div class="w-14 h-14 mx-auto rounded-2xl bg-brand-500/10 text-brand-600 dark:text-brand-400 flex items-center justify-center">
+                                <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"/></svg>
                             </div>
                             <div>
                                 <h4 class="text-sm font-extrabold text-slate-900 dark:text-slate-100">Upload High-Res Media</h4>
-                                <p class="text-xs text-slate-500 mt-1">Files will be saved into target folder: <strong class="text-brand-600 dark:text-brand-400" x-text="targetFolder"></strong></p>
+                                <p class="text-xs text-slate-500 mt-1">Drag &amp; drop files here, or click to browse. Supports PNG, WebP, JPG, SVG up to 10MB.</p>
                             </div>
-
-                            <div class="flex items-center justify-center gap-2 max-w-xs mx-auto">
-                                <label class="text-xs text-slate-500 font-medium">Target Folder:</label>
-                                <select x-model="targetFolder" class="text-xs py-1.5 px-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300">
-                                    <template x-for="f in folderList" :key="f.name">
-                                        <option :value="f.name" x-text="f.label"></option>
-                                    </template>
-                                </select>
-                            </div>
-
-                            <input type="file" id="media-upload-input" multiple accept="image/*" x-on:change="uploadFiles($event)" class="hidden">
+                            <input type="file" id="media-upload-input" multiple accept="image/*" x-on:change="handleFileSelect($event)" class="hidden">
                             <button type="button" onclick="document.getElementById('media-upload-input').click()"
                                     class="px-5 py-2.5 rounded-xl bg-brand-600 text-white font-bold text-xs shadow-lg hover:bg-brand-500 transition-all inline-flex items-center gap-2">
                                 📁 Select Files from Device
                             </button>
                         </div>
+
+                        {{-- File Preview Queue --}}
+                        <template x-if="pendingFiles.length > 0">
+                            <div class="space-y-3">
+                                <div class="flex items-center justify-between">
+                                    <h5 class="text-xs font-bold text-slate-700 dark:text-slate-300">Selected Files Preview (<span x-text="pendingFiles.length"></span>)</h5>
+                                    <button type="button" x-on:click="clearPendingFiles()" class="text-xs text-red-500 hover:underline font-bold">Clear All</button>
+                                </div>
+                                <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 max-h-[300px] overflow-y-auto p-1">
+                                    <template x-for="(file, index) in pendingFiles" :key="index">
+                                        <div class="relative group rounded-2xl border border-slate-200 dark:border-slate-800 overflow-hidden bg-slate-950 aspect-square">
+                                            <img :src="file.preview" :alt="file.name" class="w-full h-full object-cover">
+                                            <div class="absolute inset-0 bg-slate-950/0 group-hover:bg-slate-950/40 transition-all flex flex-col items-center justify-center opacity-0 group-hover:opacity-100 gap-1">
+                                                <button type="button" x-on:click="previewPendingFile(index)"
+                                                        class="px-2.5 py-1 rounded-lg bg-white/90 text-slate-900 text-[10px] font-bold shadow flex items-center gap-1">
+                                                    <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+                                                    Preview
+                                                </button>
+                                                <button type="button" x-on:click="removePendingFile(index)"
+                                                        class="px-2.5 py-1 rounded-lg bg-red-500/90 text-white text-[10px] font-bold shadow flex items-center gap-1">
+                                                    <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+                                                    Remove
+                                                </button>
+                                            </div>
+                                            <div class="absolute bottom-0 left-0 right-0 bg-slate-950/80 backdrop-blur-md px-2 py-1">
+                                                <p class="text-[9px] text-white font-mono truncate" x-text="file.name"></p>
+                                                <p class="text-[8px] text-slate-400 font-mono" x-text="file.sizeText"></p>
+                                            </div>
+                                        </div>
+                                    </template>
+                                </div>
+                                <button type="button" x-on:click="uploadPendingFiles()"
+                                        class="w-full py-3 rounded-xl bg-brand-600 text-white text-xs font-extrabold shadow-lg hover:bg-brand-500 transition-all flex items-center justify-center gap-2">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"/></svg>
+                                    Upload <span x-text="pendingFiles.length"></span> File(s) Now
+                                </button>
+                            </div>
+                        </template>
                     </div>
 
                 </div>
@@ -153,8 +183,12 @@
 
                         <template x-if="selectedAsset">
                             <div class="space-y-3">
-                                <div class="relative rounded-xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-slate-900 aspect-video flex items-center justify-center">
+                                <div class="relative rounded-xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-slate-900 aspect-video flex items-center justify-center group">
                                     <img :src="selectedAsset.url" :alt="selectedAsset.alt_text" class="w-full h-full object-contain">
+                                    <button type="button" x-on:click="openLightbox(selectedAsset)"
+                                            class="absolute top-2 right-2 p-2 rounded-xl bg-slate-950/80 text-white opacity-0 group-hover:opacity-100 transition-all hover:bg-brand-600">
+                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 8V4h4m8 0h4v4m-4 12v4h-4m-8 0H4v-4"/></svg>
+                                    </button>
                                 </div>
 
                                 <div class="space-y-1 text-xs">
@@ -162,15 +196,11 @@
                                     <p class="text-[11px] text-slate-400 font-mono" x-text="(selectedAsset.dimensions || 'N/A') + ' | ' + selectedAsset.extension.toUpperCase() + ' | ' + (selectedAsset.folder || 'general')"></p>
                                 </div>
 
-                                <div>
-                                    <label class="block text-[11px] font-semibold text-slate-500 mb-1">Alt Text (SEO)</label>
-                                    <input type="text" x-model="selectedAsset.alt_text" class="w-full px-3 py-1.5 text-xs rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
-                                </div>
-
-                                <div>
-                                    <label class="block text-[11px] font-semibold text-slate-500 mb-1">Caption / Credit</label>
-                                    <input type="text" x-model="selectedAsset.caption" class="w-full px-3 py-1.5 text-xs rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
-                                </div>
+                                <button type="button" x-on:click="openLightbox(selectedAsset)"
+                                        class="w-full py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs font-bold hover:bg-slate-200 dark:hover:bg-slate-700 transition-all flex items-center justify-center gap-2">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+                                    Full Size Preview
+                                </button>
                             </div>
                         </template>
 
@@ -193,6 +223,37 @@
 
         </div>
     </div>
+
+    {{-- Lightbox Preview Modal --}}
+    <div x-show="lightboxAsset" x-cloak
+         class="fixed inset-0 z-[9999] flex items-center justify-center p-4"
+         x-transition:enter="ease-out duration-200" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100"
+         x-transition:leave="ease-in duration-150" x-transition:leave-start="opacity-100" x-transition:leave-end="opacity-0">
+        <div class="absolute inset-0 bg-slate-950/95 backdrop-blur-md" x-on:click="closeLightbox()"></div>
+        <div class="relative max-w-5xl w-full max-h-[90vh] flex flex-col rounded-3xl bg-slate-900 border border-slate-800 shadow-2xl overflow-hidden">
+            <div class="flex items-center justify-between px-6 py-4 border-b border-slate-800 bg-slate-950/50">
+                <div class="flex items-center gap-3 min-w-0">
+                    <div class="p-2 rounded-xl bg-brand-500/10 text-brand-400 shrink-0">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                    </div>
+                    <div class="min-w-0">
+                        <p class="text-sm font-extrabold text-slate-100 truncate" x-text="lightboxAsset?.original_name || lightboxAsset?.name"></p>
+                        <p class="text-xs text-slate-400 font-mono" x-text="(lightboxAsset?.dimensions || 'N/A') + ' | ' + (lightboxAsset?.extension || '').toUpperCase() + ' | ' + (lightboxAsset?.formatted_size || lightboxAsset?.sizeText || '')"></p>
+                    </div>
+                </div>
+                <button type="button" x-on:click="closeLightbox()" class="p-2 rounded-xl text-slate-400 hover:bg-slate-800 transition-colors">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+            </div>
+            <div class="flex-1 overflow-auto flex items-center justify-center p-8 bg-slate-950/30" style="min-height: 250px;">
+                <template x-if="lightboxAsset">
+                    <img :src="lightboxAsset.url || lightboxAsset.preview" :alt="lightboxAsset.alt_text || lightboxAsset.name"
+                         class="max-w-full max-h-[70vh] object-contain rounded-2xl shadow-2xl">
+                </template>
+            </div>
+        </div>
+    </div>
+
 </div>
 
 <script>
@@ -201,13 +262,15 @@ function mediaPickerModal() {
         isOpen: false,
         activeTab: 'library',
         assets: [],
-        folderList: [],
         selectedAsset: null,
         loading: false,
         search: '',
         selectedFolder: 'all',
         targetFolder: 'general',
         targetCallback: null,
+        lightboxAsset: null,
+        dragOver: false,
+        pendingFiles: [],
 
         openModal(detail = {}) {
             this.isOpen = true;
@@ -228,6 +291,98 @@ function mediaPickerModal() {
 
         closeModal() {
             this.isOpen = false;
+        },
+
+        openLightbox(asset) {
+            this.lightboxAsset = asset;
+        },
+
+        closeLightbox() {
+            this.lightboxAsset = null;
+        },
+
+        previewPendingFile(index) {
+            if (this.pendingFiles[index]) {
+                this.lightboxAsset = this.pendingFiles[index];
+            }
+        },
+
+        formatFileSize(bytes) {
+            if (bytes >= 1048576) return (bytes / 1048576).toFixed(2) + ' MB';
+            if (bytes >= 1024) return (bytes / 1024).toFixed(1) + ' KB';
+            return bytes + ' bytes';
+        },
+
+        handleFileSelect(event) {
+            this.addPendingFiles(event.target.files);
+            event.target.value = '';
+        },
+
+        handleDrop(event) {
+            this.dragOver = false;
+            const files = event.dataTransfer.files;
+            if (files.length) this.addPendingFiles(files);
+        },
+
+        addPendingFiles(files) {
+            for (let file of files) {
+                if (!file.type.startsWith('image/')) continue;
+                const reader = new FileReader();
+                const fileObj = {
+                    name: file.name,
+                    size: file.size,
+                    sizeText: this.formatFileSize(file.size),
+                    type: file.type,
+                    file: file,
+                    preview: ''
+                };
+                reader.onload = (e) => {
+                    fileObj.preview = e.target.result;
+                };
+                reader.readAsDataURL(file);
+                this.pendingFiles.push(fileObj);
+            }
+        },
+
+        removePendingFile(index) {
+            this.pendingFiles.splice(index, 1);
+        },
+
+        clearPendingFiles() {
+            this.pendingFiles = [];
+        },
+
+        async uploadPendingFiles() {
+            if (!this.pendingFiles.length) return;
+            const formData = new FormData();
+            for (let i = 0; i < this.pendingFiles.length; i++) {
+                formData.append('files[]', this.pendingFiles[i].file);
+            }
+            formData.append('folder', this.targetFolder);
+            formData.append('category', this.targetFolder);
+            formData.append('_token', '{{ csrf_token() }}');
+
+            this.loading = true;
+            try {
+                const res = await fetch('/admin/media', {
+                    method: 'POST',
+                    headers: { 'Accept': 'application/json' },
+                    body: formData
+                });
+                const json = await res.json();
+                if (json.success && json.assets.length > 0) {
+                    this.selectedAsset = json.assets[0];
+                    this.pendingFiles = [];
+                    this.activeTab = 'library';
+                    this.selectedFolder = this.targetFolder;
+                    await this.fetchFolders();
+                    await this.fetchAssets();
+                }
+            } catch (err) {
+                console.error('Upload failed:', err);
+            } finally {
+                this.loading = false;
+            }
         },
 
         async fetchFolders() {
@@ -291,40 +446,6 @@ function mediaPickerModal() {
 
         selectAsset(asset) {
             this.selectedAsset = asset;
-        },
-
-        async uploadFiles(event) {
-            const files = event.target.files;
-            if (!files.length) return;
-
-            const formData = new FormData();
-            for (let i = 0; i < files.length; i++) {
-                formData.append('files[]', files[i]);
-            }
-            formData.append('folder', this.targetFolder);
-            formData.append('category', this.targetFolder);
-            formData.append('_token', '{{ csrf_token() }}');
-
-            this.loading = true;
-            try {
-                const res = await fetch('/admin/media', {
-                    method: 'POST',
-                    headers: { 'Accept': 'application/json' },
-                    body: formData
-                });
-                const json = await res.json();
-                if (json.success && json.assets.length > 0) {
-                    this.selectedAsset = json.assets[0];
-                    this.activeTab = 'library';
-                    this.selectedFolder = this.targetFolder;
-                    await this.fetchFolders();
-                    await this.fetchAssets();
-                }
-            } catch (err) {
-                console.error('Upload failed:', err);
-            } finally {
-                this.loading = false;
-            }
         },
 
         confirmSelection() {

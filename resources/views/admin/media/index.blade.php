@@ -100,6 +100,14 @@
                         <div class="absolute bottom-2 right-2">
                             <span class="px-2 py-0.5 rounded-full text-[9px] font-mono uppercase bg-brand-600/90 text-white backdrop-blur-md">{{ $asset->folder ?? 'general' }}</span>
                         </div>
+                        {{-- Quick Preview Button Overlay --}}
+                        <button type="button" x-on:click.stop="openPreview({{ json_encode($asset) }})"
+                                class="absolute inset-0 bg-slate-950/0 group-hover:bg-slate-950/30 transition-all flex items-center justify-center opacity-0 group-hover:opacity-100">
+                            <span class="px-3 py-1.5 rounded-xl bg-white/90 text-slate-900 text-xs font-bold shadow-lg backdrop-blur-md flex items-center gap-1.5">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+                                Preview
+                            </span>
+                        </button>
                     </div>
                     <div class="p-2">
                         <p class="text-xs font-bold text-slate-900 dark:text-slate-100 truncate">{{ $asset->original_name }}</p>
@@ -128,8 +136,12 @@
 
                 <template x-if="selectedAsset">
                     <div class="space-y-4">
-                        <div class="aspect-video rounded-xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-slate-950 flex items-center justify-center">
+                        <div class="aspect-video rounded-xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-slate-950 flex items-center justify-center relative group">
                             <img :src="selectedAsset.url" :alt="selectedAsset.alt_text" class="w-full h-full object-contain">
+                            <button type="button" x-on:click="openPreview(selectedAsset)"
+                                    class="absolute top-2 right-2 p-2 rounded-xl bg-slate-950/80 text-white opacity-0 group-hover:opacity-100 transition-all hover:bg-brand-600">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 8V4h4m8 0h4v4m-4 12v4h-4m-8 0H4v-4"/></svg>
+                            </button>
                         </div>
 
                         <div class="space-y-1">
@@ -137,6 +149,12 @@
                             <p class="text-xs text-slate-400 font-mono" x-text="'URL: ' + selectedAsset.url"></p>
                             <p class="text-xs text-brand-600 dark:text-brand-400 font-mono font-bold" x-text="'Folder: ' + (selectedAsset.folder || 'general')"></p>
                         </div>
+
+                        <button type="button" x-on:click="openPreview(selectedAsset)"
+                                class="w-full py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs font-bold hover:bg-slate-200 dark:hover:bg-slate-700 transition-all flex items-center justify-center gap-2">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+                            Full Size Preview
+                        </button>
 
                         <form :action="'/admin/media/' + selectedAsset.id" method="POST" class="space-y-3 pt-2 border-t border-slate-200 dark:border-slate-800">
                             @csrf
@@ -192,16 +210,88 @@
 
     </div>
 
+    {{-- Fullscreen Lightbox Preview Modal --}}
+    <div x-show="previewAsset" x-cloak
+         class="fixed inset-0 z-[9999] flex items-center justify-center p-4"
+         x-transition:enter="ease-out duration-200" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100"
+         x-transition:leave="ease-in duration-150" x-transition:leave-start="opacity-100" x-transition:leave-end="opacity-0">
+
+        {{-- Backdrop --}}
+        <div class="absolute inset-0 bg-slate-950/95 backdrop-blur-md" x-on:click="closePreview()"></div>
+
+        {{-- Preview Container --}}
+        <div class="relative max-w-7xl w-full max-h-[90vh] flex flex-col rounded-3xl bg-slate-900 border border-slate-800 shadow-2xl overflow-hidden">
+
+            {{-- Preview Header --}}
+            <div class="flex items-center justify-between px-6 py-4 border-b border-slate-800 bg-slate-950/50">
+                <div class="flex items-center gap-3 min-w-0">
+                    <div class="p-2 rounded-xl bg-brand-500/10 text-brand-400 shrink-0">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                    </div>
+                    <div class="min-w-0">
+                        <p class="text-sm font-extrabold text-slate-100 truncate" x-text="previewAsset?.original_name"></p>
+                        <p class="text-xs text-slate-400 font-mono" x-text="(previewAsset?.dimensions || 'N/A') + ' | ' + (previewAsset?.extension || '').toUpperCase() + ' | ' + (previewAsset?.formatted_size || previewAsset?.file_size || '')"></p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                    <button type="button" x-on:click="copyUrl(previewAsset?.url)"
+                            class="px-3 py-1.5 rounded-xl bg-slate-800 text-slate-300 text-xs font-bold hover:bg-slate-700 transition-all flex items-center gap-1.5">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"/></svg>
+                        Copy URL
+                    </button>
+                    <button type="button" x-on:click="closePreview()"
+                            class="p-2 rounded-xl text-slate-400 hover:bg-slate-800 transition-colors">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+                    </button>
+                </div>
+            </div>
+
+            {{-- Preview Image Area --}}
+            <div class="flex-1 overflow-auto flex items-center justify-center p-8 bg-slate-950/30" style="min-height: 300px;">
+                <template x-if="previewAsset">
+                    <img :src="previewAsset.url" :alt="previewAsset.alt_text"
+                         class="max-w-full max-h-[70vh] object-contain rounded-2xl shadow-2xl"
+                         style="image-rendering: -webkit-optimize-contrast;">
+                </template>
+            </div>
+
+            {{-- Preview Footer: Metadata --}}
+            <div class="px-6 py-4 border-t border-slate-800 bg-slate-950/50 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+                <div class="flex flex-wrap items-center gap-2">
+                    <span class="px-3 py-1 rounded-full text-xs font-bold uppercase bg-brand-600/20 text-brand-400" x-text="previewAsset?.extension?.toUpperCase()"></span>
+                    <span class="px-3 py-1 rounded-full text-xs font-bold bg-slate-800 text-slate-300" x-text="previewAsset?.folder || 'general'"></span>
+                    <span class="px-3 py-1 rounded-full text-xs font-mono text-slate-400" x-text="previewAsset?.dimensions || 'Dimensions N/A'"></span>
+                </div>
+                <div class="flex items-center gap-2">
+                    <a :href="previewAsset?.url" target="_blank"
+                       class="px-4 py-2 rounded-xl bg-brand-600 text-white text-xs font-bold shadow-md hover:bg-brand-500 transition-all flex items-center gap-1.5">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+                        Open Original
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
 </div>
 
 <script>
 function mediaManagerPage() {
     return {
         selectedAsset: null,
+        previewAsset: null,
         currentFolder: '{{ request('folder') ?? 'general' }}',
 
         selectAsset(asset) {
             this.selectedAsset = asset;
+        },
+
+        openPreview(asset) {
+            this.previewAsset = asset;
+        },
+
+        closePreview() {
+            this.previewAsset = null;
         },
 
         copyUrl(url) {
