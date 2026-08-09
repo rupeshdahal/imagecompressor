@@ -31,6 +31,46 @@
         background-color: #1e293b;
         color: #f8fafc;
     }
+    .ql-editor { min-height: 400px; }
+    .ql-editor table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
+    .ql-editor table td, .ql-editor table th { border: 1px solid #e2e8f0; padding: 0.5rem 0.75rem; }
+    .ql-editor table th { background: #f8fafc; font-weight: 600; }
+    .dark .ql-editor table td, .dark .ql-editor table th { border-color: #334155; }
+    .dark .ql-editor table th { background: #1e293b; }
+    .ql-editor pre.ql-code-block { background: #f1f5f9; border-radius: 0.5rem; padding: 1rem; font-family: 'Fira Code', 'Courier New', monospace; font-size: 0.875rem; overflow-x: auto; }
+    .dark .ql-editor pre.ql-code-block { background: #0f172a; color: #e2e8f0; }
+    .ql-editor img { max-width: 100%; height: auto; border-radius: 0.5rem; margin: 0.5rem 0; }
+    .ql-editor iframe { max-width: 100%; border-radius: 0.5rem; margin: 0.5rem 0; }
+    .ql-editor blockquote { border-left: 4px solid #c7d2fe; padding-left: 1rem; margin: 1rem 0; font-style: italic; color: #6b7280; }
+    .dark .ql-editor blockquote { border-color: #4f46e5; color: #94a3b8; }
+    .ql-editor a { color: #6366f1; text-decoration: underline; }
+    .ql-editor code { background: #f1f5f9; border-radius: 0.25rem; padding: 0.1rem 0.3rem; font-family: 'Fira Code', monospace; font-size: 0.85em; }
+    .dark .ql-editor code { background: #1e293b; color: #e2e8f0; }
+    .ql-editor h1 { font-size: 1.75rem; font-weight: 800; margin: 1.5rem 0 0.75rem; }
+    .ql-editor h2 { font-size: 1.5rem; font-weight: 700; margin: 1.5rem 0 0.75rem; }
+    .ql-editor h3 { font-size: 1.25rem; font-weight: 700; margin: 1.25rem 0 0.5rem; }
+    .ql-editor h4 { font-size: 1.1rem; font-weight: 600; margin: 1rem 0 0.5rem; }
+    .ql-editor h5 { font-size: 1rem; font-weight: 600; margin: 1rem 0 0.5rem; }
+    .ql-editor h6 { font-size: 0.9rem; font-weight: 600; margin: 1rem 0 0.5rem; color: #64748b; }
+    .dark .ql-editor h6 { color: #94a3b8; }
+    .ql-editor p { margin-bottom: 0.75rem; line-height: 1.8; }
+    .ql-editor ul, .ql-editor ol { padding-left: 1.5rem; margin-bottom: 1rem; }
+    .ql-editor li { margin-bottom: 0.25rem; line-height: 1.7; }
+    .ql-editor.ql-blank::before { color: #94a3b8; font-style: italic; }
+    .quill-fullscreen { position: fixed !important; top: 0; left: 0; right: 0; bottom: 0; z-index: 9999; background: white; padding: 2rem; overflow-y: auto; border-radius: 0 !important; }
+    .dark .quill-fullscreen { background: #0f172a; }
+    .quill-fullscreen .ql-container { min-height: calc(100vh - 200px) !important; }
+    .html-source-view { width: 100%; min-height: 400px; font-family: 'Fira Code', 'Courier New', monospace; font-size: 0.875rem; padding: 1rem; border-radius: 0.75rem; border: 1px solid #e2e8f0; background: #f8fafc; color: #1e293b; resize: vertical; outline: none; }
+    .dark .html-source-view { border-color: #334155; background: #0f172a; color: #e2e8f0; }
+    .ql-custom-toolbar { display: flex; flex-wrap: wrap; gap: 0.25rem; padding: 0.5rem 0.75rem; background: #f8fafc; border: 1px solid #e2e8f0; border-bottom: none; border-radius: 0.75rem 0.75rem 0 0; align-items: center; }
+    .dark .ql-custom-toolbar { background: #0f172a; border-color: #334155; }
+    .ql-custom-toolbar button { padding: 0.3rem 0.6rem; border-radius: 0.375rem; font-size: 0.7rem; font-weight: 700; border: 1px solid transparent; background: transparent; color: #475569; cursor: pointer; transition: all 0.15s; display: inline-flex; align-items: center; gap: 0.25rem; text-transform: uppercase; letter-spacing: 0.025em; }
+    .ql-custom-toolbar button:hover { background: #e2e8f0; }
+    .dark .ql-custom-toolbar button { color: #cbd5e1; }
+    .dark .ql-custom-toolbar button:hover { background: #1e293b; }
+    .ql-custom-toolbar button.active { background: #6366f1; color: white; }
+    .ql-custom-toolbar .divider { width: 1px; height: 1.25rem; background: #e2e8f0; margin: 0 0.25rem; }
+    .dark .ql-custom-toolbar .divider { background: #334155; }
 </style>
 @endpush
 
@@ -172,11 +212,42 @@
                         <span class="text-xs text-slate-400 font-mono" x-text="`${wordCount} words | ${characterCount} chars`"></span>
                     </div>
 
+                    {{-- Custom Toolbar: HTML Source, Table, Fullscreen --}}
+                    <div class="ql-custom-toolbar" x-show="quillLoaded" x-cloak>
+                        <button type="button" x-on:click="toggleHtmlSource()" :class="htmlSourceMode ? 'active' : ''">
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/></svg>
+                            HTML Source
+                        </button>
+                        <button type="button" x-on:click="insertTable()">
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16M4 6v12M10 6v12M16 6v12"/></svg>
+                            Insert Table
+                        </button>
+                        <button type="button" x-on:click="insertRow()">
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m-8-8h16"/></svg>
+                            Add Row
+                        </button>
+                        <button type="button" x-on:click="insertColumn()">
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 4v16M18 4v16M4 8h20M4 16h20"/></svg>
+                            Add Column
+                        </button>
+                        <div class="divider"></div>
+                        <button type="button" x-on:click="toggleFullscreen()" :class="isFullscreen ? 'active' : ''">
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 8V4h4M16 4h4v4M4 16v4h4M16 20h4v-4"/></svg>
+                            Fullscreen
+                        </button>
+                    </div>
+
                     {{-- Quill Editor Container --}}
-                    <div x-show="quillLoaded" x-cloak>
+                    <div x-show="quillLoaded && !htmlSourceMode" x-cloak>
                         <div id="quill-editor-container" class="rounded-xl overflow-hidden border border-slate-200 dark:border-slate-800">
                             <div id="quill-editor"></div>
                         </div>
+                    </div>
+
+                    {{-- HTML Source View --}}
+                    <div x-show="quillLoaded && htmlSourceMode" x-cloak>
+                        <textarea class="html-source-view" x-model="content" x-on:input="calculateMetrics()" placeholder="Edit raw HTML content here..."></textarea>
+                        <p class="text-xs text-slate-400 dark:text-slate-500 mt-2">Switch back to Visual Editor to preview. All HTML tags including tables, code blocks, and embedded content are supported.</p>
                     </div>
 
                     {{-- Fallback Textarea Container --}}
@@ -474,6 +545,8 @@ function enterpriseStudio() {
         currentSection: 'editor',
         quill: null,
         quillLoaded: false,
+        htmlSourceMode: false,
+        isFullscreen: false,
         saving: false,
         lastSavedText: '',
         wordCount: 0,
@@ -492,16 +565,26 @@ function enterpriseStudio() {
                             theme: 'snow',
                             placeholder: 'Write article content here...',
                             modules: {
-                                toolbar: [
-                                    [{ 'header': [1, 2, 3, false] }],
-                                    ['bold', 'italic', 'underline', 'strike'],
-                                    [{ 'color': [] }, { 'background': [] }],
-                                    [{ 'align': [] }],
-                                    [{ 'list': 'ordered'}, { 'list': 'bullet' }],
-                                    ['blockquote', 'code-block'],
-                                    ['link', 'image', 'video'],
-                                    ['clean']
-                                ]
+                                toolbar: {
+                                    container: [
+                                        [{ 'header': [1, 2, 3, 4, 5, 6, false] }],
+                                        [{ 'font': [] }],
+                                        [{ 'size': ['small', false, 'large', 'huge'] }],
+                                        ['bold', 'italic', 'underline', 'strike'],
+                                        [{ 'script': 'sub' }, { 'script': 'super' }],
+                                        [{ 'color': [] }, { 'background': [] }],
+                                        [{ 'align': [] }],
+                                        [{ 'indent': '-1' }, { 'indent': '+1' }],
+                                        [{ 'list': 'ordered' }, { 'list': 'bullet' }, { 'list': 'check' }],
+                                        ['blockquote', 'code-block'],
+                                        ['link', 'image', 'video'],
+                                        ['clean']
+                                    ],
+                                    handlers: {
+                                        image: () => this.imageUploadHandler()
+                                    }
+                                },
+                                table: true
                             }
                         });
 
@@ -520,6 +603,77 @@ function enterpriseStudio() {
                     console.warn('Quill editor initialization deferred or unavailable:', err);
                 }
             });
+        },
+
+        toggleHtmlSource() {
+            if (this.htmlSourceMode) {
+                this.htmlSourceMode = false;
+                this.$nextTick(() => {
+                    if (this.quill) {
+                        this.quill.root.innerHTML = this.content;
+                        this.calculateMetrics();
+                    }
+                });
+            } else {
+                if (this.quill) {
+                    this.content = this.quill.root.innerHTML;
+                }
+                this.htmlSourceMode = true;
+            }
+        },
+
+        toggleFullscreen() {
+            const container = document.getElementById('quill-editor-container');
+            if (container) {
+                container.classList.toggle('quill-fullscreen');
+                this.isFullscreen = container.classList.contains('quill-fullscreen');
+            }
+        },
+
+        insertTable() {
+            if (this.quill) {
+                const tableHTML = '<table><thead><tr><th>Header 1</th><th>Header 2</th><th>Header 3</th></tr></thead><tbody><tr><td>Cell 1</td><td>Cell 2</td><td>Cell 3</td></tr><tr><td>Cell 4</td><td>Cell 5</td><td>Cell 6</td></tr></tbody></table><p><br></p>';
+                const range = this.quill.getSelection() || { index: this.quill.getLength(), length: 0 };
+                this.quill.clipboard.dangerouslyPasteHTML(range.index, tableHTML);
+            }
+        },
+
+        insertRow() {
+            if (this.quill) {
+                const rowHTML = '<tr><td>New Cell</td><td>New Cell</td><td>New Cell</td></tr>';
+                const range = this.quill.getSelection() || { index: this.quill.getLength(), length: 0 };
+                this.quill.clipboard.dangerouslyPasteHTML(range.index, rowHTML);
+            }
+        },
+
+        insertColumn() {
+            if (this.quill) {
+                const colHTML = '<table><thead><tr><th>New Col</th></tr></thead><tbody><tr><td>Cell</td></tr></tbody></table><p><br></p>';
+                const range = this.quill.getSelection() || { index: this.quill.getLength(), length: 0 };
+                this.quill.clipboard.dangerouslyPasteHTML(range.index, colHTML);
+            }
+        },
+
+        imageUploadHandler() {
+            const input = document.createElement('input');
+            input.setAttribute('type', 'file');
+            input.setAttribute('accept', 'image/*');
+            input.style.display = 'none';
+            document.body.appendChild(input);
+            input.onchange = () => {
+                const file = input.files[0];
+                if (file) {
+                    const reader = new FileReader();
+                    reader.onload = (e) => {
+                        const range = this.quill.getSelection();
+                        this.quill.insertEmbed(range.index, 'image', e.target.result);
+                        this.quill.setSelection(range.index + 1);
+                    };
+                    reader.readAsDataURL(file);
+                }
+                document.body.removeChild(input);
+            };
+            input.click();
         },
 
         generateSlug() {
