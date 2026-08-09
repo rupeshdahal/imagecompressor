@@ -194,15 +194,6 @@ Route::get('/dl/{filename}', [ImageController::class, 'download'])
 Route::get('/pdf/{filename}', [T2Controller::class, 'downloadPdf'])
     ->name('pdf.download');
 
-Route::get('/storage/media/{filename}', function ($filename) {
-    $path = storage_path('app/public/media/' . $filename);
-    if (!file_exists($path)) {
-        abort(404);
-    }
-    $mime = mime_content_type($path) ?: 'image/jpeg';
-    return response()->file($path, ['Content-Type' => $mime]);
-})->name('media.storage.serve')->where('filename', '[a-zA-Z0-9\-_.]+');
-
 // Graceful GET fallback for POST-only API routes (prevents MethodNotAllowedHttpException)
 Route::get('/api/' . config('api_routes.batch_zip'), fn () => response()->json([
     'success' => false,
