@@ -21,12 +21,18 @@ class MediaAsset extends Model
         'alt_text',
         'caption',
         'category',
+        'folder',
     ];
 
     public function getUrlAttribute($value): string
     {
+        if (!empty($this->file_path)) {
+            $cleanPath = ltrim(str_replace('public/', '', $this->file_path), '/');
+            return asset('storage/' . $cleanPath);
+        }
         if (!empty($this->filename)) {
-            return asset('storage/media/' . $this->filename);
+            $folder = $this->folder ?? 'general';
+            return asset('storage/media/' . ($folder !== 'general' ? $folder . '/' : '') . $this->filename);
         }
         return $value ?? '';
     }

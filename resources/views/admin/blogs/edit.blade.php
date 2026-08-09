@@ -169,7 +169,7 @@
 
                         {{-- Mode Selector Buttons --}}
                         <div class="flex items-center gap-2">
-                            <button type="button" x-on:click="$dispatch('open-media-picker', { callback: insertMediaIntoEditor })"
+                            <button type="button" x-on:click="$dispatch('open-media-picker', { folder: 'blog-media', callback: insertMediaIntoEditor })"
                                     class="px-3 py-1.5 rounded-xl bg-brand-600 text-white text-xs font-bold shadow-md hover:bg-brand-500 transition-all flex items-center gap-1">
                                 🖼️ Insert Media Asset
                             </button>
@@ -279,7 +279,7 @@
                         <label class="block text-xs font-semibold text-slate-500 mb-1">Cover Image URL</label>
                         <div class="flex items-center gap-2">
                             <x-ui.input type="text" x-model="featuredImage" class="font-mono text-xs flex-1" />
-                            <button type="button" x-on:click="$dispatch('open-media-picker', { callback: (asset) => { featuredImage = asset.url; featuredImageAlt = asset.alt_text || featuredImageAlt; } })"
+                            <button type="button" x-on:click="$dispatch('open-media-picker', { folder: 'blog-media', callback: (asset) => { featuredImage = asset.url; featuredImageAlt = asset.alt_text || featuredImageAlt; } })"
                                     class="px-3 py-2 rounded-xl bg-brand-600 text-white text-xs font-bold shadow-sm hover:bg-brand-500 transition-colors">
                                 📷 Pick Media
                             </button>
@@ -342,7 +342,7 @@
                         <label class="block text-xs font-semibold text-slate-500 mb-1">Author Avatar Image URL</label>
                         <div class="flex items-center gap-2">
                             <x-ui.input type="text" x-model="authorAvatar" class="font-mono text-xs flex-1" />
-                            <button type="button" x-on:click="$dispatch('open-media-picker', { callback: (asset) => { authorAvatar = asset.url; } })"
+                            <button type="button" x-on:click="$dispatch('open-media-picker', { folder: 'blog-media', callback: (asset) => { authorAvatar = asset.url; } })"
                                     class="px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
                                 📷 Pick Avatar
                             </button>

@@ -49,6 +49,7 @@ class AdminMediaManagerTest extends TestCase
         $response = $this->actingAs($this->admin)->post(route('admin.media.store'), [
             'files' => [$file],
             'category' => 'covers',
+            'folder' => 'category-thumbnails',
         ], ['Accept' => 'application/json']);
 
         $response->assertStatus(200);
@@ -59,6 +60,39 @@ class AdminMediaManagerTest extends TestCase
         $this->assertDatabaseHas('media_assets', [
             'original_name' => 'banner.jpg',
             'category'      => 'covers',
+            'folder'        => 'category-thumbnails',
+        ]);
+    }
+
+    public function test_admin_can_create_custom_folder()
+    {
+        Storage::fake('public');
+
+        $response = $this->actingAs($this->admin)->post(route('admin.media.folders.create'), [
+            'name' => 'Promotional Banners',
+        ], ['Accept' => 'application/json']);
+
+        $response->assertStatus(200);
+        $response->assertJsonFragment([
+            'success' => true,
+            'name'    => 'promotional-banners',
+        ]);
+    }
+
+    public function test_admin_can_fetch_folders_api()
+    {
+        MediaAsset::create([
+            'filename'      => 'cat.jpg',
+            'original_name' => 'cat.jpg',
+            'file_path'     => 'media/category-thumbnails/cat.jpg',
+            'url'           => 'http://localhost/storage/media/category-thumbnails/cat.jpg',
+            'folder'        => 'category-thumbnails',
+        ]);
+
+        $response = $this->actingAs($this->admin)->get(route('admin.media.folders'));
+        $response->assertStatus(200);
+        $response->assertJsonFragment([
+            'name' => 'category-thumbnails',
         ]);
     }
 
@@ -67,13 +101,14 @@ class AdminMediaManagerTest extends TestCase
         MediaAsset::create([
             'filename'      => 'test-123.jpg',
             'original_name' => 'test.jpg',
-            'file_path'     => 'public/media/test-123.jpg',
+            'file_path'     => 'media/test-123.jpg',
             'url'           => 'http://localhost/storage/media/test-123.jpg',
             'mime_type'     => 'image/jpeg',
             'extension'     => 'jpg',
             'file_size'     => 10240,
             'dimensions'    => '800x600',
             'alt_text'      => 'Test Image',
+            'folder'        => 'general',
         ]);
 
         $response = $this->actingAs($this->admin)->get(route('admin.media.api'));
@@ -88,16 +123,18 @@ class AdminMediaManagerTest extends TestCase
         $asset = MediaAsset::create([
             'filename'      => 'meta-123.png',
             'original_name' => 'meta.png',
-            'file_path'     => 'public/media/meta-123.png',
+            'file_path'     => 'media/meta-123.png',
             'url'           => 'http://localhost/storage/media/meta-123.png',
             'mime_type'     => 'image/png',
             'extension'     => 'png',
             'file_size'     => 20480,
+            'folder'        => 'general',
         ]);
 
         $response = $this->actingAs($this->admin)->put(route('admin.media.update', $asset->id), [
             'alt_text' => 'Updated Alt Text',
             'caption'  => 'Photo by CompresslyPro',
+            'folder'   => 'blog-media',
         ], ['Accept' => 'application/json']);
 
         $response->assertStatus(200);
@@ -105,6 +142,7 @@ class AdminMediaManagerTest extends TestCase
             'id'       => $asset->id,
             'alt_text' => 'Updated Alt Text',
             'caption'  => 'Photo by CompresslyPro',
+            'folder'   => 'blog-media',
         ]);
     }
 
@@ -113,13 +151,14 @@ class AdminMediaManagerTest extends TestCase
         Storage::fake('public');
 
         $file = UploadedFile::fake()->image('delete-me.jpg');
-        $path = $file->storeAs('public/media', 'delete-me.jpg');
+        $path = $file->storeAs('media', 'delete-me.jpg', 'public');
 
         $asset = MediaAsset::create([
             'filename'      => 'delete-me.jpg',
             'original_name' => 'delete-me.jpg',
             'file_path'     => $path,
             'url'           => 'http://localhost/storage/media/delete-me.jpg',
+            'folder'        => 'general',
         ]);
 
         $response = $this->actingAs($this->admin)->delete(route('admin.media.destroy', $asset->id), [], ['Accept' => 'application/json']);

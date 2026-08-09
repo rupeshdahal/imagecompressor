@@ -244,6 +244,8 @@ Route::middleware('admin.auth')->group(function () {
     // Admin Media Manager Panel & API
     Route::get('/admin/media', [AdminMediaController::class, 'index'])->name('admin.media.index');
     Route::get('/admin/api/media', [AdminMediaController::class, 'apiIndex'])->name('admin.media.api');
+    Route::get('/admin/api/media/folders', [AdminMediaController::class, 'folders'])->name('admin.media.folders');
+    Route::post('/admin/api/media/folders', [AdminMediaController::class, 'createFolder'])->name('admin.media.folders.create');
     Route::post('/admin/media', [AdminMediaController::class, 'store'])->name('admin.media.store');
     Route::put('/admin/media/{media}', [AdminMediaController::class, 'update'])->name('admin.media.update');
     Route::delete('/admin/media/{media}', [AdminMediaController::class, 'destroy'])->name('admin.media.destroy');

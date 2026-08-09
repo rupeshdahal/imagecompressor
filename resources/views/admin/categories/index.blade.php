@@ -143,7 +143,7 @@
                     <x-ui.label class="block mb-2">Banner Image URL</x-ui.label>
                     <div class="flex items-center gap-2">
                         <x-ui.input type="text" name="image_url" x-model="imageUrl" placeholder="https://... or select media" class="font-mono text-xs flex-1" />
-                        <button type="button" x-on:click="$dispatch('open-media-picker', { callback: (asset) => { imageUrl = asset.url; } })"
+                        <button type="button" x-on:click="$dispatch('open-media-picker', { folder: 'category-thumbnails', callback: (asset) => { imageUrl = asset.url; } })"
                                 class="px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
                             🖼️ Media
                         </button>

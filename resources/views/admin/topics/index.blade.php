@@ -134,7 +134,7 @@
                     <x-ui.label class="block mb-2">Icon Image URL</x-ui.label>
                     <div class="flex items-center gap-2">
                         <x-ui.input type="text" name="icon_url" x-model="iconUrl" placeholder="https://... or select icon" class="font-mono text-xs flex-1" />
-                        <button type="button" x-on:click="$dispatch('open-media-picker', { callback: (asset) => { iconUrl = asset.url; } })"
+                        <button type="button" x-on:click="$dispatch('open-media-picker', { folder: 'topic-icons', callback: (asset) => { iconUrl = asset.url; } })"
                                 class="px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
                             🖼️ Media
                         </button>

@@ -57,12 +57,28 @@
                                 <svg class="w-4 h-4 text-slate-400 absolute left-3 top-2.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
                             </div>
 
-                            <select x-model="selectedCategory" x-on:change="fetchAssets()" class="text-xs py-2 px-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 text-slate-700 dark:text-slate-300">
-                                <option value="all">All Categories</option>
-                                <option value="general">General</option>
-                                <option value="covers">Covers & Banners</option>
-                                <option value="icons">Icons & Logos</option>
-                            </select>
+                            {{-- Folder Selector --}}
+                            <div class="flex items-center gap-1">
+                                <select x-model="selectedFolder" x-on:change="fetchAssets()" class="text-xs py-2 px-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 text-slate-700 dark:text-slate-300 font-medium">
+                                    <option value="all">📁 All Folders</option>
+                                    <template x-for="f in folderList" :key="f.name">
+                                        <option :value="f.name" x-text="`📁 ${f.label} (${f.count})`"></option>
+                                    </template>
+                                </select>
+
+                                <button type="button" x-on:click="createNewFolderPrompt()" title="Create New Folder"
+                                        class="px-2.5 py-2 text-xs rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-100 dark:bg-slate-800 hover:bg-brand-500 hover:text-white dark:hover:bg-brand-600 transition-all font-extrabold">
+                                    +📁
+                                </button>
+                            </div>
+                        </div>
+
+                        {{-- Active Folder Badge Indicator --}}
+                        <div class="flex items-center justify-between px-1">
+                            <span class="text-[11px] font-mono text-slate-400">
+                                Folder: <strong class="text-brand-600 dark:text-brand-400 uppercase tracking-wider" x-text="selectedFolder"></strong>
+                            </span>
+                            <span class="text-[11px] text-slate-400 font-mono" x-text="`${assets.length} items loaded`"></span>
                         </div>
 
                         {{-- Assets Loading Spinner --}}
@@ -92,8 +108,8 @@
                         {{-- Empty State --}}
                         <template x-if="!loading && assets.length === 0">
                             <div class="text-center py-12 bg-slate-50 dark:bg-slate-950 rounded-2xl border border-dashed border-slate-300 dark:border-slate-800">
-                                <p class="text-sm font-semibold text-slate-500">No media assets found.</p>
-                                <button type="button" x-on:click="activeTab = 'upload'" class="mt-2 text-xs text-brand-600 hover:underline font-bold">Upload your first image &rarr;</button>
+                                <p class="text-sm font-semibold text-slate-500">No media assets in folder <span class="font-mono text-brand-500" x-text="selectedFolder"></span>.</p>
+                                <button type="button" x-on:click="activeTab = 'upload'" class="mt-2 text-xs text-brand-600 hover:underline font-bold">Upload to this folder &rarr;</button>
                             </div>
                         </template>
                     </div>
@@ -106,8 +122,18 @@
                             </div>
                             <div>
                                 <h4 class="text-sm font-extrabold text-slate-900 dark:text-slate-100">Upload High-Res Media</h4>
-                                <p class="text-xs text-slate-500 mt-1">Supports PNG, WebP, JPG, SVG up to 10MB per file.</p>
+                                <p class="text-xs text-slate-500 mt-1">Files will be saved into target folder: <strong class="text-brand-600 dark:text-brand-400" x-text="targetFolder"></strong></p>
                             </div>
+
+                            <div class="flex items-center justify-center gap-2 max-w-xs mx-auto">
+                                <label class="text-xs text-slate-500 font-medium">Target Folder:</label>
+                                <select x-model="targetFolder" class="text-xs py-1.5 px-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300">
+                                    <template x-for="f in folderList" :key="f.name">
+                                        <option :value="f.name" x-text="f.label"></option>
+                                    </template>
+                                </select>
+                            </div>
+
                             <input type="file" id="media-upload-input" multiple accept="image/*" x-on:change="uploadFiles($event)" class="hidden">
                             <button type="button" onclick="document.getElementById('media-upload-input').click()"
                                     class="px-5 py-2.5 rounded-xl bg-brand-600 text-white font-bold text-xs shadow-lg hover:bg-brand-500 transition-all inline-flex items-center gap-2">
@@ -131,7 +157,7 @@
 
                                 <div class="space-y-1 text-xs">
                                     <p class="font-bold text-slate-900 dark:text-slate-100 truncate" x-text="selectedAsset.original_name"></p>
-                                    <p class="text-[11px] text-slate-400 font-mono" x-text="(selectedAsset.dimensions || 'N/A') + ' | ' + selectedAsset.extension.toUpperCase()"></p>
+                                    <p class="text-[11px] text-slate-400 font-mono" x-text="(selectedAsset.dimensions || 'N/A') + ' | ' + selectedAsset.extension.toUpperCase() + ' | ' + (selectedAsset.folder || 'general')"></p>
                                 </div>
 
                                 <div>
@@ -173,15 +199,28 @@ function mediaPickerModal() {
         isOpen: false,
         activeTab: 'library',
         assets: [],
+        folderList: [],
         selectedAsset: null,
         loading: false,
         search: '',
-        selectedCategory: 'all',
+        selectedFolder: 'all',
+        targetFolder: 'general',
         targetCallback: null,
 
         openModal(detail = {}) {
             this.isOpen = true;
             this.targetCallback = detail.callback || null;
+            if (detail.folder) {
+                this.selectedFolder = detail.folder;
+                this.targetFolder = detail.folder;
+            } else if (detail.context) {
+                this.selectedFolder = detail.context;
+                this.targetFolder = detail.context;
+            } else {
+                this.selectedFolder = 'all';
+                this.targetFolder = 'general';
+            }
+            this.fetchFolders();
             this.fetchAssets();
         },
 
@@ -189,15 +228,27 @@ function mediaPickerModal() {
             this.isOpen = false;
         },
 
+        async fetchFolders() {
+            try {
+                const res = await fetch('/admin/api/media/folders', { headers: { 'Accept': 'application/json' } });
+                const json = await res.json();
+                if (json.success) {
+                    this.folderList = json.folders;
+                }
+            } catch (err) {
+                console.error('Failed to fetch folders:', err);
+            }
+        },
+
         async fetchAssets() {
             this.loading = true;
             try {
-                const url = '/admin/api/media?search=' + encodeURIComponent(this.search) + '&category=' + this.selectedCategory;
+                const url = '/admin/api/media?search=' + encodeURIComponent(this.search) + '&folder=' + this.selectedFolder;
                 const res = await fetch(url, { headers: { 'Accept': 'application/json' } });
                 const json = await res.json();
                 if (json.success) {
                     this.assets = json.data;
-                    if (this.assets.length > 0 && !this.selectedAsset) {
+                    if (this.assets.length > 0 && (!this.selectedAsset || !this.assets.some(a => a.id === this.selectedAsset.id))) {
                         this.selectedAsset = this.assets[0];
                     }
                 }
@@ -205,6 +256,34 @@ function mediaPickerModal() {
                 console.error('Failed to fetch media assets:', err);
             } finally {
                 this.loading = false;
+            }
+        },
+
+        async createNewFolderPrompt() {
+            const folderName = prompt('Enter new folder name (e.g. promotions, products):');
+            if (!folderName || !folderName.trim()) return;
+
+            try {
+                const res = await fetch('/admin/api/media/folders', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/json',
+                        'X-CSRF-TOKEN': '{{ csrf_token() }}'
+                    },
+                    body: JSON.stringify({ name: folderName.trim() })
+                });
+                const json = await res.json();
+                if (json.success) {
+                    await this.fetchFolders();
+                    this.selectedFolder = json.folder.name;
+                    this.targetFolder = json.folder.name;
+                    await this.fetchAssets();
+                } else {
+                    alert(json.message || 'Failed to create folder');
+                }
+            } catch (err) {
+                console.error('Failed to create folder:', err);
             }
         },
 
@@ -220,6 +299,8 @@ function mediaPickerModal() {
             for (let i = 0; i < files.length; i++) {
                 formData.append('files[]', files[i]);
             }
+            formData.append('folder', this.targetFolder);
+            formData.append('category', this.targetFolder);
             formData.append('_token', '{{ csrf_token() }}');
 
             this.loading = true;
@@ -233,6 +314,8 @@ function mediaPickerModal() {
                 if (json.success && json.assets.length > 0) {
                     this.selectedAsset = json.assets[0];
                     this.activeTab = 'library';
+                    this.selectedFolder = this.targetFolder;
+                    await this.fetchFolders();
                     await this.fetchAssets();
                 }
             } catch (err) {
