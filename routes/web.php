@@ -248,6 +248,7 @@ Route::middleware('admin.auth')->group(function () {
     Route::post('/admin/api/media/folders', [AdminMediaController::class, 'createFolder'])->name('admin.media.folders.create');
     Route::post('/admin/media', [AdminMediaController::class, 'store'])->name('admin.media.store');
     Route::put('/admin/media/{media}', [AdminMediaController::class, 'update'])->name('admin.media.update');
+    Route::post('/admin/media/{media}/edit', [AdminMediaController::class, 'edit'])->name('admin.media.edit');
     Route::delete('/admin/media/{media}', [AdminMediaController::class, 'destroy'])->name('admin.media.destroy');
 });
 

@@ -7,6 +7,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
+use Intervention\Image\Laravel\Facades\Image;
 
 class AdminMediaController extends Controller
 {
@@ -177,26 +178,49 @@ class AdminMediaController extends Controller
             $url = asset('storage/' . $path);
 
             $dimensions = null;
+            $thumbnailPath = null;
             if (str_contains($mimeType, 'image') && $extension !== 'svg') {
                 $imageInfo = @getimagesize($file->getRealPath());
                 if ($imageInfo) {
                     $dimensions = $imageInfo[0] . 'x' . $imageInfo[1];
                 }
+
+                // Generate thumbnail (max 300x300, maintain aspect ratio)
+                try {
+                    $thumbFilename = 'thumb_' . $filename;
+                    $thumbSubPath = ($folder !== 'general') ? "media/{$folder}/thumbnails" : "media/thumbnails";
+                    Storage::disk('public')->makeDirectory($thumbSubPath);
+                    $thumbFullPath = $thumbSubPath . '/' . $thumbFilename;
+
+                    $img = Image::read($file->getRealPath());
+                    $img->scale(300, 300);
+                    $encoded = match($extension) {
+                        'png' => $img->toPng(),
+                        'gif' => $img->toGif(),
+                        'webp' => $img->toWebp(),
+                        default => $img->toJpeg(85),
+                    };
+                    Storage::disk('public')->put($thumbFullPath, $encoded->toString());
+                    $thumbnailPath = $thumbFullPath;
+                } catch (\Exception $e) {
+                    // Thumbnail generation failed; continue without it
+                }
             }
 
             $asset = MediaAsset::create([
-                'filename'      => $filename,
-                'original_name' => $originalName,
-                'file_path'     => $path,
-                'url'           => $url,
-                'mime_type'     => $mimeType,
-                'extension'     => $extension,
-                'file_size'     => $fileSize,
-                'dimensions'    => $dimensions,
-                'alt_text'      => str_replace('-', ' ', $slugName),
-                'caption'       => '',
-                'category'      => $category,
-                'folder'        => $folder,
+                'filename'       => $filename,
+                'original_name'  => $originalName,
+                'file_path'      => $path,
+                'thumbnail_path' => $thumbnailPath,
+                'url'            => $url,
+                'mime_type'      => $mimeType,
+                'extension'      => $extension,
+                'file_size'      => $fileSize,
+                'dimensions'     => $dimensions,
+                'alt_text'       => str_replace('-', ' ', $slugName),
+                'caption'        => '',
+                'category'       => $category,
+                'folder'         => $folder,
             ]);
 
             $uploaded[] = $asset;
@@ -240,12 +264,147 @@ class AdminMediaController extends Controller
         return redirect()->back()->with('success', 'Media metadata updated.');
     }
 
+    public function edit(Request $request, MediaAsset $media)
+    {
+        $request->validate([
+            'action'   => 'required|in:crop,rotate,flip,resize,adjust',
+            'x'        => 'nullable|numeric',
+            'y'        => 'nullable|numeric',
+            'width'    => 'nullable|numeric|min:1',
+            'height'   => 'nullable|numeric|min:1',
+            'angle'    => 'nullable|numeric',
+            'direction'=> 'nullable|in:horizontal,vertical',
+            'max_width'=> 'nullable|numeric|min:1',
+            'max_height'=>'nullable|numeric|min:1',
+            'brightness'=> 'nullable|numeric|min:-100|max:100',
+            'contrast'  => 'nullable|numeric|min:-100|max:100',
+            'blur'      => 'nullable|numeric|min:0|max:100',
+            'grayscale' => 'nullable|boolean',
+        ]);
+
+        if (!str_contains($media->mime_type, 'image') || $media->extension === 'svg') {
+            return response()->json([
+                'success' => false,
+                'message' => 'Editing is only supported for raster images.',
+            ], 422);
+        }
+
+        $disk = Storage::disk('public');
+        if (!$disk->exists($media->file_path)) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Original file not found on disk.',
+            ], 404);
+        }
+
+        try {
+            $img = Image::read($disk->path($media->file_path));
+
+            switch ($request->action) {
+                case 'crop':
+                    $x = max(0, (int) $request->input('x', 0));
+                    $y = max(0, (int) $request->input('y', 0));
+                    $w = max(1, (int) $request->input('width', $img->width()));
+                    $h = max(1, (int) $request->input('height', $img->height()));
+                    $img->crop($w, $h, $x, $y);
+                    break;
+
+                case 'rotate':
+                    $angle = (float) $request->input('angle', 90);
+                    $img->rotate($angle);
+                    break;
+
+                case 'flip':
+                    $direction = $request->input('direction', 'horizontal');
+                    $img->flip($direction === 'vertical' ? 'v' : 'h');
+                    break;
+
+                case 'resize':
+                    $maxW = (int) $request->input('max_width', $img->width());
+                    $maxH = (int) $request->input('max_height', $img->height());
+                    $img->scale($maxW, $maxH);
+                    break;
+
+                case 'adjust':
+                    if ($request->filled('brightness')) {
+                        $img->brightness((int) $request->input('brightness'));
+                    }
+                    if ($request->filled('contrast')) {
+                        $img->contrast((int) $request->input('contrast'));
+                    }
+                    if ($request->filled('blur')) {
+                        $img->blur((int) $request->input('blur'));
+                    }
+                    if ($request->boolean('grayscale')) {
+                        $img->greyscale();
+                    }
+                    break;
+            }
+
+            // Encode and overwrite original
+            $encoded = match($media->extension) {
+                'png' => $img->toPng(),
+                'gif' => $img->toGif(),
+                'webp' => $img->toWebp(),
+                default => $img->toJpeg(85),
+            };
+            $disk->put($media->file_path, $encoded->toString());
+
+            // Regenerate thumbnail
+            $this->regenerateThumbnail($media, $img);
+
+            // Update dimensions and file size
+            $newSize = $disk->size($media->file_path);
+            $media->update([
+                'file_size'  => $newSize,
+                'dimensions' => $img->width() . 'x' . $img->height(),
+            ]);
+
+            return response()->json([
+                'success'  => true,
+                'message'  => 'Image edited successfully.',
+                'asset'    => $media->fresh(),
+            ]);
+        } catch (\Exception $e) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Edit failed: ' . $e->getMessage(),
+            ], 500);
+        }
+    }
+
+    protected function regenerateThumbnail(MediaAsset $media, $img): void
+    {
+        $disk = Storage::disk('public');
+        $folder = $media->folder ?? 'general';
+        $thumbSubPath = ($folder !== 'general') ? "media/{$folder}/thumbnails" : "media/thumbnails";
+        $disk->makeDirectory($thumbSubPath);
+        $thumbFilename = 'thumb_' . $media->filename;
+        $thumbFullPath = $thumbSubPath . '/' . $thumbFilename;
+
+        $thumbImg = Image::read($disk->path($media->file_path));
+        $thumbImg->scale(300, 300);
+        $encoded = match($media->extension) {
+            'png' => $thumbImg->toPng(),
+            'gif' => $thumbImg->toGif(),
+            'webp' => $thumbImg->toWebp(),
+            default => $thumbImg->toJpeg(85),
+        };
+        $disk->put($thumbFullPath, $encoded->toString());
+        $media->update(['thumbnail_path' => $thumbFullPath]);
+    }
+
     public function destroy(Request $request, MediaAsset $media)
     {
         if (Storage::disk('public')->exists($media->file_path)) {
             Storage::disk('public')->delete($media->file_path);
         } elseif (Storage::exists($media->file_path)) {
             Storage::delete($media->file_path);
+        }
+
+        // Delete thumbnail if it exists
+        if (!empty($media->thumbnail_path) && Storage::disk('public')->exists($media->thumbnail_path)) {
+            Storage::disk('public')->delete($media->thumbnail_path);
         }
 
         $media->delete();

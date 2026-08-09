@@ -93,7 +93,7 @@
                                      :class="selectedAsset && selectedAsset.id === asset.id ? 'ring-4 ring-brand-500 border-brand-500' : 'border-slate-200 dark:border-slate-800 hover:border-brand-400'"
                                      class="group relative rounded-2xl border overflow-hidden bg-slate-950 cursor-pointer transition-all p-1.5 shadow-sm block w-full">
                                     <div class="w-full aspect-square rounded-xl overflow-hidden bg-slate-900 relative flex items-center justify-center">
-                                        <img :src="asset.url" :alt="asset.alt_text" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                                        <img :src="asset.thumbnail_url || asset.url" :alt="asset.alt_text" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy">
                                         <template x-if="selectedAsset && selectedAsset.id === asset.id">
                                             <div class="absolute top-2 right-2 p-1 bg-brand-600 text-white rounded-full shadow-lg z-10">
                                                 <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>

@@ -13,6 +13,7 @@ class MediaAsset extends Model
         'filename',
         'original_name',
         'file_path',
+        'thumbnail_path',
         'url',
         'mime_type',
         'extension',
@@ -23,6 +24,8 @@ class MediaAsset extends Model
         'category',
         'folder',
     ];
+
+    protected $appends = ['thumbnail_url', 'formatted_size'];
 
     public function getUrlAttribute($value): string
     {
@@ -35,6 +38,15 @@ class MediaAsset extends Model
             return asset('storage/media/' . ($folder !== 'general' ? $folder . '/' : '') . $this->filename);
         }
         return $value ?? '';
+    }
+
+    public function getThumbnailUrlAttribute(): string
+    {
+        if (!empty($this->thumbnail_path)) {
+            $cleanPath = ltrim(str_replace('public/', '', $this->thumbnail_path), '/');
+            return asset('storage/' . $cleanPath);
+        }
+        return $this->url;
     }
 
     public function getFormattedSizeAttribute(): string
