@@ -218,7 +218,7 @@ class SiteSettingSeeder extends Seeder
                 'group' => 'seo',
                 'label' => 'Default OG Image URL',
                 'description' => 'Default Open Graph image URL for social sharing when no specific image is set.',
-                'field_type' => 'text',
+                'field_type' => 'image',
                 'sort_order' => 8,
             ],
             [
@@ -510,8 +510,8 @@ class SiteSettingSeeder extends Seeder
                 'value' => null,
                 'group' => 'appearance',
                 'label' => 'Logo URL',
-                'description' => 'Custom logo image URL. Leave blank to use the default logo.',
-                'field_type' => 'text',
+                'description' => 'Custom logo image. Leave blank to use the default logo.',
+                'field_type' => 'image',
                 'sort_order' => 3,
             ],
             [
@@ -519,8 +519,8 @@ class SiteSettingSeeder extends Seeder
                 'value' => null,
                 'group' => 'appearance',
                 'label' => 'Favicon URL',
-                'description' => 'Custom favicon URL. Leave blank to use the default favicon.',
-                'field_type' => 'text',
+                'description' => 'Custom favicon. Leave blank to use the default favicon.',
+                'field_type' => 'image',
                 'sort_order' => 4,
             ],
             [
@@ -556,7 +556,7 @@ class SiteSettingSeeder extends Seeder
                 'group' => 'appearance',
                 'label' => 'Logo URL (Dark Mode)',
                 'description' => 'Custom logo for dark mode. Leave blank to auto-invert the main logo.',
-                'field_type' => 'text',
+                'field_type' => 'image',
                 'sort_order' => 8,
             ],
             [
@@ -574,7 +574,7 @@ class SiteSettingSeeder extends Seeder
                 'group' => 'appearance',
                 'label' => 'Open Graph Image URL',
                 'description' => 'Default social sharing image. Leave blank to use /og-image.png.',
-                'field_type' => 'text',
+                'field_type' => 'image',
                 'sort_order' => 10,
             ],
             [
@@ -740,7 +740,7 @@ class SiteSettingSeeder extends Seeder
         ];
 
         foreach ($settings as $setting) {
-            SiteSetting::firstOrCreate(
+            SiteSetting::updateOrCreate(
                 ['key' => $setting['key']],
                 $setting
             );

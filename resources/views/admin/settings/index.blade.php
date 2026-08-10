@@ -120,6 +120,35 @@
                                 <input type="text" value="{{ $setting->value }}" x-on:input="$event.target.previousElementSibling.value = $event.target.value"
                                        class="flex-1 px-3 py-2 text-sm font-mono rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 text-slate-900 dark:text-slate-100 focus:ring-2 focus:ring-brand-500">
                             </div>
+
+                            @elseif($setting->field_type === 'image')
+                            <div x-data="{ imageUrl: {{ json_encode($setting->value) }} }">
+                                <div class="flex items-center gap-2">
+                                    <input type="text" name="settings[{{ $setting->key }}]" :value="imageUrl" x-model="imageUrl"
+                                           placeholder="https://... or pick from media"
+                                           class="flex-1 px-3 py-2 text-sm font-mono rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 text-slate-900 dark:text-slate-100 focus:ring-2 focus:ring-brand-500">
+                                    <button type="button"
+                                            x-on:click="$dispatch('open-media-picker', { folder: 'site-settings', callback: (asset) => { imageUrl = asset.url; } })"
+                                            class="px-3 py-2 rounded-xl bg-brand-600 text-white text-xs font-bold shadow-sm hover:bg-brand-500 transition-colors flex items-center gap-1.5 whitespace-nowrap">
+                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                                        Pick Media
+                                    </button>
+                                    <button type="button" x-show="imageUrl" x-on:click="imageUrl = ''"
+                                            class="px-2.5 py-2 rounded-xl bg-red-50 dark:bg-red-900/20 text-red-600 dark:text-red-400 text-xs font-bold hover:bg-red-100 dark:hover:bg-red-900/40 transition-colors">
+                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+                                    </button>
+                                </div>
+                                <template x-if="imageUrl">
+                                    <div class="mt-3 relative group inline-block">
+                                        <img :src="imageUrl" alt="Preview" class="h-24 w-auto rounded-xl border border-slate-200 dark:border-slate-800 object-cover">
+                                        <button type="button" x-on:click="imageUrl = ''"
+                                                class="absolute top-1.5 right-1.5 p-1 rounded-lg bg-red-500/90 text-white opacity-0 group-hover:opacity-100 transition-all hover:bg-red-600"
+                                                title="Remove image">
+                                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+                                        </button>
+                                    </div>
+                                </template>
+                            </div>
                             @endif
                         </div>
                         @endforeach
@@ -155,6 +184,9 @@
          class="fixed bottom-6 right-6 z-50 px-5 py-3 rounded-xl shadow-2xl text-sm font-bold"
          :class="toastType === 'success' ? 'bg-emerald-600 text-white' : 'bg-red-600 text-white'"
          x-text="toastMessage"></div>
+
+    {{-- Media Picker Component --}}
+    <x-media-picker />
 
 </div>
 
