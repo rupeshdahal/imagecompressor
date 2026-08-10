@@ -44,6 +44,7 @@ class Post extends Model
         'is_pinned',
         'allow_comments',
         'table_of_contents',
+        'views_count',
     ];
 
     protected $casts = [
@@ -55,6 +56,7 @@ class Post extends Model
         'table_of_contents' => 'boolean',
         'published_at'      => 'datetime',
         'reading_time'      => 'integer',
+        'views_count'       => 'integer',
     ];
 
     public static function boot()
@@ -118,5 +120,68 @@ class Post extends Model
             return array_filter(array_map('trim', explode(',', $this->topics)));
         }
         return [];
+    }
+
+    public function scopePopular($query)
+    {
+        return $query->orderBy('views_count', 'desc');
+    }
+
+    public function scopeRecent($query, int $limit = 5)
+    {
+        return $query->published()->latest('published_at')->limit($limit);
+    }
+
+    public function incrementViews(): void
+    {
+        $this->increment('views_count');
+    }
+
+    public function getPrevPublishedAttribute()
+    {
+        return static::published()
+            ->where('published_at', '<', $this->published_at)
+            ->latest('published_at')
+            ->first();
+    }
+
+    public function getNextPublishedAttribute()
+    {
+        return static::published()
+            ->where('published_at', '>', $this->published_at)
+            ->oldest('published_at')
+            ->first();
+    }
+
+    public function getRelatedPostsAttribute()
+    {
+        return static::published()
+            ->where('id', '!=', $this->id)
+            ->where(function ($q) {
+                $q->where('category', $this->category)
+                  ->orWhereJsonContains('topics', $this->topics ?? []);
+            })
+            ->latest('published_at')
+            ->limit(3)
+            ->get();
+    }
+
+    public function getTableOfContentsItemsAttribute(): array
+    {
+        if (!$this->table_of_contents || empty($this->content)) {
+            return [];
+        }
+
+        preg_match_all('/<h([23])[^>]*>(.*?)<\/h\1>/i', $this->content, $matches, PREG_SET_ORDER);
+
+        $items = [];
+        foreach ($matches as $match) {
+            $level = (int) $match[1];
+            $text = trim(strip_tags($match[2]));
+            $id = \Illuminate\Support\Str::slug($text);
+            $items[] = ['level' => $level, 'text' => $text, 'id' => $id];
+        }
+
+        return $items;
     }
 }

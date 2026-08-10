@@ -9,6 +9,7 @@ use App\Http\Controllers\AdminCategoryController;
 use App\Http\Controllers\AdminTopicController;
 use App\Http\Controllers\AdminMediaController;
 use App\Http\Controllers\AdminSettingController;
+use App\Http\Controllers\BlogController;
 use App\Http\Controllers\T2Controller;
 use App\Models\Post;
 
@@ -67,7 +68,11 @@ Route::redirect('/tools/pdf-to-image', '/pdf-to-image', 301);
     'convert-images-to-pdf-guide',
 ];
 
-Route::get('/blog', fn () => view('blog.index'))->name('blog');
+Route::get('/blog', [BlogController::class, 'index'])->name('blog');
+Route::get('/blog/feed.xml', [BlogController::class, 'feed'])->name('blog.feed');
+Route::get('/blog/category/{slug}', [BlogController::class, 'byCategory'])->name('blog.category');
+Route::get('/blog/tag/{slug}', [BlogController::class, 'byTag'])->name('blog.tag');
+Route::get('/blog/author/{name}', [BlogController::class, 'byAuthor'])->name('blog.author')->where('name', '[a-zA-Z0-9\-\s]+');
 Route::get('/sitemap', fn () => view('pages.sitemap', ['blogSlugs' => $blogSlugs]))->name('sitemap.html');
 
 Route::get('/sitemap.xml', function () use ($blogSlugs) {
@@ -103,28 +108,29 @@ Route::get('/sitemap.xml', function () use ($blogSlugs) {
         $xml .= '  <url><loc>' . htmlspecialchars($baseUrl . '/blog/' . $slug) . '</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>' . "\n";
     }
 
+    // Dynamic published posts
+    foreach (Post::published()->latest('published_at')->get(['slug', 'updated_at']) as $post) {
+        $xml .= '  <url><loc>' . htmlspecialchars($baseUrl . '/blog/' . $post->slug) . '</loc>';
+        if ($post->updated_at) {
+            $xml .= '<lastmod>' . $post->updated_at->toDateString() . '</lastmod>';
+        }
+        $xml .= '<changefreq>monthly</changefreq><priority>0.6</priority></url>' . "\n";
+    }
+
+    // Blog category and tag pages
+    foreach (\App\Models\Category::all(['slug']) as $cat) {
+        $xml .= '  <url><loc>' . htmlspecialchars($baseUrl . '/blog/category/' . $cat->slug) . '</loc><changefreq>weekly</changefreq><priority>0.4</priority></url>' . "\n";
+    }
+    foreach (\App\Models\Topic::all(['slug']) as $topic) {
+        $xml .= '  <url><loc>' . htmlspecialchars($baseUrl . '/blog/tag/' . $topic->slug) . '</loc><changefreq>weekly</changefreq><priority>0.4</priority></url>' . "\n";
+    }
+
     $xml .= '</urlset>';
 
     return response($xml, 200, ['Content-Type' => 'text/xml; charset=UTF-8']);
 })->name('sitemap.xml');
 
-Route::get('/blog/{slug}', function (string $slug) use ($blogSlugs) {
-    // 1. Check database first for dynamic post
-    $dbPost = Post::where('slug', $slug)->first();
-    if ($dbPost) {
-        if (!$dbPost->is_published && (!auth()->check() || !auth()->user()->isAdmin())) {
-            abort(404);
-        }
-        return view('blog.show-dynamic', ['post' => $dbPost]);
-    }
-
-    // 2. Fallback to static blade views if post exists in static view files
-    if (in_array($slug, $blogSlugs, true) && view()->exists('blog.' . $slug)) {
-        return view('blog.' . $slug);
-    }
-
-    abort(404);
-})->name('blog.show')->where('slug', '[a-z0-9\-]+');
+Route::get('/blog/{slug}', [BlogController::class, 'show'])->name('blog.show')->where('slug', '[a-z0-9\-]+');
 
 // ── All image-processing routes get the MemoryGuard middleware ──────────────
 Route::middleware('memory.guard')->group(function () {
