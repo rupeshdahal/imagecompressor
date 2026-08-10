@@ -8,6 +8,7 @@ use App\Http\Controllers\AdminBlogController;
 use App\Http\Controllers\AdminCategoryController;
 use App\Http\Controllers\AdminTopicController;
 use App\Http\Controllers\AdminMediaController;
+use App\Http\Controllers\AdminSettingController;
 use App\Http\Controllers\T2Controller;
 use App\Models\Post;
 
@@ -250,6 +251,11 @@ Route::middleware('admin.auth')->group(function () {
     Route::put('/admin/media/{media}', [AdminMediaController::class, 'update'])->name('admin.media.update');
     Route::post('/admin/media/{media}/edit', [AdminMediaController::class, 'edit'])->name('admin.media.edit');
     Route::delete('/admin/media/{media}', [AdminMediaController::class, 'destroy'])->name('admin.media.destroy');
+
+    // Admin Site Settings
+    Route::get('/admin/settings', [AdminSettingController::class, 'index'])->name('admin.settings.index');
+    Route::put('/admin/settings', [AdminSettingController::class, 'update'])->name('admin.settings.update');
+    Route::post('/admin/settings/regenerate-slugs', [AdminSettingController::class, 'regenerateSlugs'])->name('admin.settings.slugs');
 });
 
 Route::fallback(fn () => response('Not Found', 404, [

@@ -5,8 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>@yield('title', 'Admin Panel – CompresslyPro')</title>
     <meta name="robots" content="noindex, nofollow">
-    <link rel="icon" type="image/png" sizes="32x32" href="{{ asset('favicon-32.png') }}">
-    <link rel="icon" type="image/png" href="{{ asset('logo.png') }}">
+    <link rel="icon" type="image/png" sizes="32x32" href="{{ settings('favicon_url', asset('favicon-32.png')) }}">
+    <link rel="icon" type="image/png" href="{{ settings('favicon_url', asset('logo.png')) }}">
 
     <script>
         // Prevent dark mode FOUC — set class on <html> before paint
@@ -149,7 +149,7 @@
             {{-- Logo --}}
             <div class="p-6 border-b" style="border-color: rgb(var(--border));">
                 <a href="{{ route('admin.dashboard') }}" class="block">
-                    <img src="{{ asset('logo.png') }}" alt="CompresslyPro" class="h-10 w-auto dark:brightness-0 dark:invert transition-all">
+                    <img src="{{ settings('logo_url', asset('logo.png')) }}" alt="{{ settings('site_name', 'CompresslyPro') }}" class="h-10 w-auto dark:brightness-0 dark:invert transition-all">
                     <p class="text-xs mt-1" style="color: rgb(var(--muted-foreground));">Admin Control Center</p>
                 </a>
             </div>
@@ -190,6 +190,12 @@
                    class="flex items-center gap-3 px-3 py-2.5 rounded-lg transition-all text-sm font-medium {{ request()->routeIs('reports*') ? 'bg-brand-50 dark:bg-brand-900/30 text-brand-700 dark:text-brand-300' : 'hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-400' }}">
                     <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
                     <span>Reports</span>
+                </a>
+
+                <a href="{{ route('admin.settings.index') }}"
+                   class="flex items-center gap-3 px-3 py-2.5 rounded-lg transition-all text-sm font-medium {{ request()->routeIs('admin.settings.*') ? 'bg-brand-50 dark:bg-brand-900/30 text-brand-700 dark:text-brand-300' : 'hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-400' }}">
+                    <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                    <span>Site Settings</span>
                 </a>
 
                 <div class="pt-4 mt-4 border-t" style="border-color: rgb(var(--border));">
