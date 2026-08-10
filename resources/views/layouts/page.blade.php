@@ -155,15 +155,15 @@
     ]))
     <script type="application/ld+json">
     {
-        "@context": "https://schema.org",
-        "@graph": [
+        "@@context": "https://schema.org",
+        "@@graph": [
             {
-                "@type": "Organization",
-                "@id": "{{ rtrim($schemaUrl, '/') }}/#organization",
+                "@@type": "Organization",
+                "@@id": "{{ rtrim($schemaUrl, '/') }}/#organization",
                 "name": "{{ $siteName }}",
                 "url": "{{ rtrim($schemaUrl, '/') }}",
                 "logo": {
-                    "@type": "ImageObject",
+                    "@@type": "ImageObject",
                     "url": "{{ $schemaLogo }}",
                     "width": 512,
                     "height": 512
@@ -172,16 +172,16 @@
                 "sameAs": @json($socialLinks)
             },
             {
-                "@type": "WebSite",
-                "@id": "{{ rtrim($schemaUrl, '/') }}/#website",
+                "@@type": "WebSite",
+                "@@id": "{{ rtrim($schemaUrl, '/') }}/#website",
                 "url": "{{ rtrim($schemaUrl, '/') }}",
                 "name": "{{ $siteName }}",
                 "description": "{{ $siteTagline }}",
-                "publisher": { "@id": "{{ rtrim($schemaUrl, '/') }}/#organization" },
+                "publisher": { "@@id": "{{ rtrim($schemaUrl, '/') }}/#organization" },
                 "potentialAction": {
-                    "@type": "SearchAction",
+                    "@@type": "SearchAction",
                     "target": {
-                        "@type": "EntryPoint",
+                        "@@type": "EntryPoint",
                         "urlTemplate": "{{ rtrim($schemaUrl, '/') }}/blog?q={search_term_string}"
                     },
                     "query-input": "required name=search_term_string"

@@ -26,17 +26,17 @@
 @section('head')
 <script type="application/ld+json">
 {
-    "@context": "https://schema.org",
-    "@type": "BlogPosting",
+    "@@context": "https://schema.org",
+    "@@type": "BlogPosting",
     "headline": {{ json_encode($post->title) }},
     "description": {{ json_encode($post->meta_description ?? $post->excerpt) }},
-    "author": { "@type": "Person", "name": {{ json_encode($post->author_name ?? 'CompresslyPro Team') }} },
-    "publisher": { "@type": "Organization", "name": "CompresslyPro", "logo": { "@type": "ImageObject", "url": "https://compresslypro.com/logo.png" } },
+    "author": { "@@type": "Person", "name": {{ json_encode($post->author_name ?? 'CompresslyPro Team') }} },
+    "publisher": { "@@type": "Organization", "name": "CompresslyPro", "logo": { "@@type": "ImageObject", "url": "https://compresslypro.com/logo.png" } },
     "datePublished": "{{ $post->published_at ? $post->published_at->toIso8601String() : $post->created_at->toIso8601String() }}",
     "dateModified": "{{ $post->updated_at->toIso8601String() }}",
     "url": "{{ url('/blog/' . $post->slug) }}",
     "image": {{ json_encode($post->featured_image ?? ($post->og_image ?? 'https://compresslypro.com/og-image.png')) }},
-    "mainEntityOfPage": { "@type": "WebPage", "@id": "{{ url('/blog/' . $post->slug) }}" },
+    "mainEntityOfPage": { "@@type": "WebPage", "@@id": "{{ url('/blog/' . $post->slug) }}" },
     "wordCount": {{ str_word_count(strip_tags($post->content)) }},
     "keywords": {{ json_encode(is_array($post->topics) ? implode(', ', $post->topics) : ($post->meta_keywords ?? '')) }}
 }

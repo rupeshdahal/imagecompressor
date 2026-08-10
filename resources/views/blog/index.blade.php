@@ -136,7 +136,10 @@
             <div class="text-center py-20">
                 <div class="text-6xl mb-4">📭</div>
                 <h3 class="text-xl font-bold text-gray-700 mb-2">No articles found</h3>
-                <p class="text-gray-500 mb-6">@if($searchQuery)Try a different search term@elseCheck back soon for new content@endif</p>
+                <p class="text-gray-500 mb-6">
+                    @if($searchQuery) Try a different search term @else Check back soon for new content @endif
+                </p>
+
                 @if($searchQuery)
                 <a href="{{ route('blog') }}" class="inline-flex items-center gap-2 bg-brand-600 hover:bg-brand-500 text-white font-medium px-5 py-2.5 rounded-xl transition-colors text-sm">Clear Search</a>
                 @endif
