@@ -191,4 +191,29 @@ class Post extends Model
 
         return $items;
     }
+
+    public function getContentWithHeadingIdsAttribute(): string
+    {
+        if (empty($this->content)) {
+            return '';
+        }
+
+        return preg_replace_callback(
+            '/<(h[23])([^>]*)>(.*?)<\/\1>/i',
+            function ($match) {
+                $tag = $match[1];
+                $attrs = $match[2];
+                $inner = $match[3];
+                $text = trim(strip_tags($inner));
+                $id = \Illuminate\Support\Str::slug($text);
+
+                if (preg_match('/id=["\'][^"\']*["\']/', $attrs)) {
+                    return $match[0];
+                }
+
+                return '<' . $tag . $attrs . ' id="' . $id . '">' . $inner . '</' . $tag . '>';
+            },
+            $this->content
+        );
+    }
 }

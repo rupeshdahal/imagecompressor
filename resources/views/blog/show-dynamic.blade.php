@@ -143,7 +143,7 @@
 
             {{-- Content --}}
             <div class="bg-white rounded-2xl border border-gray-200/60 shadow-sm p-6 sm:p-10 prose max-w-none mb-12" itemprop="articleBody">
-                {!! $post->content !!}
+                {!! $post->content_with_heading_ids !!}
             </div>
 
             {{-- Tags --}}

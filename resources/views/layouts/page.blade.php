@@ -100,8 +100,8 @@
     <style>
         body { font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif; }
         .gradient-text { background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 50%, #ec4899 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
-        .prose h2 { font-size: 1.35rem; font-weight: 700; margin-top: 2rem; margin-bottom: 0.75rem; color: #111827; }
-        .prose h3 { font-size: 1.15rem; font-weight: 600; margin-top: 1.5rem; margin-bottom: 0.5rem; color: #1f2937; }
+        .prose h2 { font-size: 1.35rem; font-weight: 700; margin-top: 2rem; margin-bottom: 0.75rem; color: #111827; scroll-margin-top: 80px; }
+        .prose h3 { font-size: 1.15rem; font-weight: 600; margin-top: 1.5rem; margin-bottom: 0.5rem; color: #1f2937; scroll-margin-top: 80px; }
         .prose p, .prose li { color: #4b5563; line-height: 1.8; margin-bottom: 0.75rem; }
         .prose ul, .prose ol { padding-left: 1.5rem; margin-bottom: 1rem; }
         .prose ul { list-style: disc; }
