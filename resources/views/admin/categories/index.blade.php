@@ -82,7 +82,7 @@
                         </td>
                         <td class="py-3.5 px-4 text-right">
                             <div class="inline-flex items-center gap-1">
-                                <button type="button" x-on:click="editMode = true; showModal = true; editId = {{ $category->id }}; name = '{{ $category->name }}'; slug = '{{ $category->slug }}'; description = '{{ $category->description ?? '' }}'; badgeColor = '{{ $category->color ?? '#4f46e5' }}'; imageUrl = '{{ $category->image_url ?? '' }}'"
+                                <button type="button" x-on:click="editMode = true; showModal = true; editId = {{ $category->id }}; name = {{ json_encode($category->name) }}; slug = {{ json_encode($category->slug) }}; description = {{ json_encode($category->description ?? '') }}; badgeColor = {{ json_encode($category->color ?? '#4f46e5') }}; imageUrl = {{ json_encode($category->image_url ?? '') }}"
                                         class="p-1.5 rounded-md text-brand-600 dark:text-brand-400 hover:bg-brand-50 dark:hover:bg-brand-900/20 transition-colors" title="Edit">
                                     <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931z"/></svg>
                                 </button>
