@@ -1,7 +1,7 @@
 <div x-data="mediaPickerModal()"
      x-on:open-media-picker.window="openModal($event.detail)"
      x-show="isOpen" x-cloak
-     class="fixed inset-0 z-50 overflow-y-auto"
+     class="fixed inset-0 z-[60] overflow-y-auto"
      aria-labelledby="media-picker-title" role="dialog" aria-modal="true">
 
     {{-- Backdrop --}}

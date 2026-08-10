@@ -108,10 +108,10 @@
     <div x-show="showModal" x-cloak
          class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm"
          x-transition.opacity
-         @keydown.escape.window="showModal = false">
+         @keydown.escape.window="showModal = false"
+         @click.self="showModal = false">
         <div class="w-full max-w-md rounded-xl shadow-2xl border animate-scale-in"
-             style="background-color: rgb(var(--card)); border-color: rgb(var(--border));"
-             @click.outside="showModal = false">
+             style="background-color: rgb(var(--card)); border-color: rgb(var(--border));">
             <div class="p-6 border-b" style="border-color: rgb(var(--border));">
                 <h3 class="text-lg font-bold text-slate-900 dark:text-slate-100" x-text="editMode ? 'Edit Topic Tag' : 'New Topic Tag'"></h3>
                 <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Configure topic tag details and custom badge icon.</p>
@@ -139,6 +139,14 @@
                             🖼️ Media
                         </button>
                     </div>
+                    <template x-if="iconUrl">
+                        <div class="mt-3 relative group">
+                            <img :src="iconUrl" alt="Icon preview" class="w-20 h-20 rounded-xl object-cover border border-slate-200 dark:border-slate-800">
+                            <button type="button" x-on:click="iconUrl = ''" class="absolute top-1 right-1 p-1 rounded-lg bg-red-500/90 text-white opacity-0 group-hover:opacity-100 transition-all hover:bg-red-600" title="Remove icon">
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+                            </button>
+                        </div>
+                    </template>
                 </div>
                 <div>
                     <x-ui.label class="block mb-2">Description</x-ui.label>
