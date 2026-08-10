@@ -155,11 +155,18 @@ class Post extends Model
 
     public function getRelatedPostsAttribute()
     {
+        $topics = $this->topics ?? [];
+        if (is_string($topics)) {
+            $topics = array_filter(array_map('trim', explode(',', $topics)));
+        }
+
         return static::published()
             ->where('id', '!=', $this->id)
-            ->where(function ($q) {
-                $q->where('category', $this->category)
-                  ->orWhereJsonContains('topics', $this->topics ?? []);
+            ->where(function ($q) use ($topics) {
+                $q->where('category', $this->category);
+                foreach ($topics as $topic) {
+                    $q->orWhere('topics', 'like', '%' . $topic . '%');
+                }
             })
             ->latest('published_at')
             ->limit(3)

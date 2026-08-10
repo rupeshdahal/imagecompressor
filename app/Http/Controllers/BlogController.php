@@ -76,7 +76,7 @@ class BlogController extends Controller
         $topic = Topic::where('slug', $slug)->firstOrFail();
 
         $posts = Post::published()
-            ->whereJsonContains('topics', $topic->name)
+            ->where('topics', 'like', '%' . $topic->name . '%')
             ->latest('published_at')
             ->paginate(9);
 
