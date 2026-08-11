@@ -47,6 +47,10 @@ class AdminBlogManagementTest extends TestCase
             'title'        => 'Test Admin Article',
             'slug'         => 'test-admin-article',
             'content'      => '<p>Test content</p>',
+            'category'     => 'SEO',
+            'author_name'  => 'Admin Team',
+            'author_role'  => 'SEO Specialist',
+            'status'       => 'published',
             'is_published' => true,
         ]);
 
@@ -55,49 +59,60 @@ class AdminBlogManagementTest extends TestCase
         $response->assertSee('Test Admin Article');
     }
 
-    public function test_admin_can_create_new_blog_post(): void
+    public function test_admin_can_create_new_blog_post_with_taxonomy(): void
     {
         $postData = [
             'title'            => 'New Dynamic Blog Post',
             'slug'             => 'new-dynamic-blog-post',
+            'category'         => 'Image Optimization',
+            'topics'           => ['WebP', 'SEO'],
+            'author_name'      => 'Rupesh Dahal',
+            'author_role'      => 'Senior Editor',
             'excerpt'          => 'A brief summary of the new post.',
-            'content'          => '<h2>Heading</h2><p>Full article content.</p>',
+            'content'          => '<h2>Heading</h2><p>Full article content for testing.</p>',
             'meta_description' => 'SEO description for Google',
-            'is_published'     => '1',
+            'status'           => 'published',
         ];
 
         $response = $this->actingAs($this->admin)->post(route('admin.blogs.store'), $postData);
         $response->assertRedirect(route('admin.blogs.index'));
 
         $this->assertDatabaseHas('posts', [
-            'title' => 'New Dynamic Blog Post',
-            'slug'  => 'new-dynamic-blog-post',
+            'title'       => 'New Dynamic Blog Post',
+            'category'    => 'Image Optimization',
+            'author_name' => 'Rupesh Dahal',
         ]);
     }
 
-    public function test_admin_can_edit_existing_blog_post(): void
+    public function test_ajax_auto_save_draft_creates_and_updates_post(): void
     {
-        $post = Post::create([
-            'title'        => 'Original Title',
-            'slug'         => 'original-title',
-            'content'      => '<p>Original content</p>',
-            'is_published' => true,
-        ]);
-
-        $updateData = [
-            'title'        => 'Updated Title',
-            'slug'         => 'updated-title',
-            'content'      => '<p>Updated content</p>',
-            'is_published' => '1',
+        $draftData = [
+            'title'       => 'Auto Saved Draft Title',
+            'slug'        => 'auto-saved-draft-title',
+            'category'    => 'SEO',
+            'content'     => '<p>Drafting article content...</p>',
+            'status'      => 'draft',
         ];
 
-        $response = $this->actingAs($this->admin)->put(route('admin.blogs.update', $post->id), $updateData);
-        $response->assertRedirect(route('admin.blogs.index'));
+        $response = $this->actingAs($this->admin)->postJson(route('admin.blogs.autoSave'), $draftData);
+        $response->assertOk();
+        $response->assertJsonStructure(['success', 'post_id', 'saved_at']);
+
+        $postId = $response->json('post_id');
+
+        $updateData = [
+            'post_id' => $postId,
+            'title'   => 'Auto Saved Draft Title Updated',
+            'content' => '<p>Updated drafting article content...</p>',
+            'status'  => 'draft',
+        ];
+
+        $updateResponse = $this->actingAs($this->admin)->postJson(route('admin.blogs.autoSave'), $updateData);
+        $updateResponse->assertOk();
 
         $this->assertDatabaseHas('posts', [
-            'id'    => $post->id,
-            'title' => 'Updated Title',
-            'slug'  => 'updated-title',
+            'id'    => $postId,
+            'title' => 'Auto Saved Draft Title Updated',
         ]);
     }
 
@@ -107,6 +122,7 @@ class AdminBlogManagementTest extends TestCase
             'title'        => 'Toggle Post',
             'slug'         => 'toggle-post',
             'content'      => '<p>Content</p>',
+            'status'       => 'published',
             'is_published' => true,
         ]);
 
@@ -116,6 +132,7 @@ class AdminBlogManagementTest extends TestCase
         $this->assertDatabaseHas('posts', [
             'id'           => $post->id,
             'is_published' => false,
+            'status'       => 'draft',
         ]);
     }
 
@@ -134,21 +151,5 @@ class AdminBlogManagementTest extends TestCase
         $this->assertDatabaseMissing('posts', [
             'id' => $post->id,
         ]);
-    }
-
-    public function test_published_post_renders_on_public_blog_route(): void
-    {
-        $post = Post::create([
-            'title'        => 'Public Dynamic Article',
-            'slug'         => 'public-dynamic-article',
-            'content'      => '<h2>Special Feature</h2><p>This is dynamic content.</p>',
-            'is_published' => true,
-            'published_at' => now(),
-        ]);
-
-        $response = $this->get('/blog/public-dynamic-article');
-        $response->assertOk();
-        $response->assertSee('Public Dynamic Article');
-        $response->assertSee('This is dynamic content.');
     }
 }

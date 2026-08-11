@@ -5,6 +5,11 @@ use App\Http\Controllers\ImageController;
 use App\Http\Controllers\ReportController;
 use App\Http\Controllers\AdminController;
 use App\Http\Controllers\AdminBlogController;
+use App\Http\Controllers\AdminCategoryController;
+use App\Http\Controllers\AdminTopicController;
+use App\Http\Controllers\AdminMediaController;
+use App\Http\Controllers\AdminSettingController;
+use App\Http\Controllers\BlogController;
 use App\Http\Controllers\T2Controller;
 use App\Models\Post;
 
@@ -63,7 +68,11 @@ Route::redirect('/tools/pdf-to-image', '/pdf-to-image', 301);
     'convert-images-to-pdf-guide',
 ];
 
-Route::get('/blog', fn () => view('blog.index'))->name('blog');
+Route::get('/blog', [BlogController::class, 'index'])->name('blog');
+Route::get('/blog/feed.xml', [BlogController::class, 'feed'])->name('blog.feed');
+Route::get('/blog/category/{slug}', [BlogController::class, 'byCategory'])->name('blog.category');
+Route::get('/blog/tag/{slug}', [BlogController::class, 'byTag'])->name('blog.tag');
+Route::get('/blog/author/{name}', [BlogController::class, 'byAuthor'])->name('blog.author')->where('name', '[a-zA-Z0-9\-\s]+');
 Route::get('/sitemap', fn () => view('pages.sitemap', ['blogSlugs' => $blogSlugs]))->name('sitemap.html');
 
 Route::get('/sitemap.xml', function () use ($blogSlugs) {
@@ -99,28 +108,29 @@ Route::get('/sitemap.xml', function () use ($blogSlugs) {
         $xml .= '  <url><loc>' . htmlspecialchars($baseUrl . '/blog/' . $slug) . '</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>' . "\n";
     }
 
+    // Dynamic published posts
+    foreach (Post::published()->latest('published_at')->get(['slug', 'updated_at']) as $post) {
+        $xml .= '  <url><loc>' . htmlspecialchars($baseUrl . '/blog/' . $post->slug) . '</loc>';
+        if ($post->updated_at) {
+            $xml .= '<lastmod>' . $post->updated_at->toDateString() . '</lastmod>';
+        }
+        $xml .= '<changefreq>monthly</changefreq><priority>0.6</priority></url>' . "\n";
+    }
+
+    // Blog category and tag pages
+    foreach (\App\Models\Category::all(['slug']) as $cat) {
+        $xml .= '  <url><loc>' . htmlspecialchars($baseUrl . '/blog/category/' . $cat->slug) . '</loc><changefreq>weekly</changefreq><priority>0.4</priority></url>' . "\n";
+    }
+    foreach (\App\Models\Topic::all(['slug']) as $topic) {
+        $xml .= '  <url><loc>' . htmlspecialchars($baseUrl . '/blog/tag/' . $topic->slug) . '</loc><changefreq>weekly</changefreq><priority>0.4</priority></url>' . "\n";
+    }
+
     $xml .= '</urlset>';
 
     return response($xml, 200, ['Content-Type' => 'text/xml; charset=UTF-8']);
 })->name('sitemap.xml');
 
-Route::get('/blog/{slug}', function (string $slug) use ($blogSlugs) {
-    // 1. Check database first for dynamic post
-    $dbPost = Post::where('slug', $slug)->first();
-    if ($dbPost) {
-        if (!$dbPost->is_published && (!auth()->check() || !auth()->user()->isAdmin())) {
-            abort(404);
-        }
-        return view('blog.show-dynamic', ['post' => $dbPost]);
-    }
-
-    // 2. Fallback to static blade views if post exists in static view files
-    if (in_array($slug, $blogSlugs, true) && view()->exists('blog.' . $slug)) {
-        return view('blog.' . $slug);
-    }
-
-    abort(404);
-})->name('blog.show')->where('slug', '[a-z0-9\-]+');
+Route::get('/blog/{slug}', [BlogController::class, 'show'])->name('blog.show')->where('slug', '[a-z0-9\-]+');
 
 // ── All image-processing routes get the MemoryGuard middleware ──────────────
 Route::middleware('memory.guard')->group(function () {
@@ -220,10 +230,38 @@ Route::middleware('admin.auth')->group(function () {
     Route::get('/admin/blogs', [AdminBlogController::class, 'index'])->name('admin.blogs.index');
     Route::get('/admin/blogs/create', [AdminBlogController::class, 'create'])->name('admin.blogs.create');
     Route::post('/admin/blogs', [AdminBlogController::class, 'store'])->name('admin.blogs.store');
+    Route::post('/admin/blogs/auto-save', [AdminBlogController::class, 'ajaxAutoSave'])->name('admin.blogs.autoSave');
     Route::get('/admin/blogs/{post}/edit', [AdminBlogController::class, 'edit'])->name('admin.blogs.edit');
     Route::put('/admin/blogs/{post}', [AdminBlogController::class, 'update'])->name('admin.blogs.update');
     Route::delete('/admin/blogs/{post}', [AdminBlogController::class, 'destroy'])->name('admin.blogs.destroy');
     Route::post('/admin/blogs/{post}/toggle', [AdminBlogController::class, 'togglePublish'])->name('admin.blogs.toggle');
+
+    // Admin Category Management CRUD
+    Route::get('/admin/categories', [AdminCategoryController::class, 'index'])->name('admin.categories.index');
+    Route::post('/admin/categories', [AdminCategoryController::class, 'store'])->name('admin.categories.store');
+    Route::put('/admin/categories/{category}', [AdminCategoryController::class, 'update'])->name('admin.categories.update');
+    Route::delete('/admin/categories/{category}', [AdminCategoryController::class, 'destroy'])->name('admin.categories.destroy');
+
+    // Admin Topic Tag Management CRUD
+    Route::get('/admin/topics', [AdminTopicController::class, 'index'])->name('admin.topics.index');
+    Route::post('/admin/topics', [AdminTopicController::class, 'store'])->name('admin.topics.store');
+    Route::put('/admin/topics/{topic}', [AdminTopicController::class, 'update'])->name('admin.topics.update');
+    Route::delete('/admin/topics/{topic}', [AdminTopicController::class, 'destroy'])->name('admin.topics.destroy');
+
+    // Admin Media Manager Panel & API
+    Route::get('/admin/media', [AdminMediaController::class, 'index'])->name('admin.media.index');
+    Route::get('/admin/api/media', [AdminMediaController::class, 'apiIndex'])->name('admin.media.api');
+    Route::get('/admin/api/media/folders', [AdminMediaController::class, 'folders'])->name('admin.media.folders');
+    Route::post('/admin/api/media/folders', [AdminMediaController::class, 'createFolder'])->name('admin.media.folders.create');
+    Route::post('/admin/media', [AdminMediaController::class, 'store'])->name('admin.media.store');
+    Route::put('/admin/media/{media}', [AdminMediaController::class, 'update'])->name('admin.media.update');
+    Route::post('/admin/media/{media}/edit', [AdminMediaController::class, 'edit'])->name('admin.media.edit');
+    Route::delete('/admin/media/{media}', [AdminMediaController::class, 'destroy'])->name('admin.media.destroy');
+
+    // Admin Site Settings
+    Route::get('/admin/settings', [AdminSettingController::class, 'index'])->name('admin.settings.index');
+    Route::put('/admin/settings', [AdminSettingController::class, 'update'])->name('admin.settings.update');
+    Route::post('/admin/settings/regenerate-slugs', [AdminSettingController::class, 'regenerateSlugs'])->name('admin.settings.slugs');
 });
 
 Route::fallback(fn () => response('Not Found', 404, [

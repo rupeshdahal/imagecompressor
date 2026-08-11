@@ -8,14 +8,16 @@
 @endsection
 
 @section('content')
-<div x-data="reportsPage()" x-init="initApp()" class="animate-slide-up">
+<div x-data="reportsPage()" x-init="initApp()" class="animate-slide-up space-y-6">
     {{-- Filters --}}
-    <div class="mb-6 space-y-3">
+    <x-ui.card class="p-4">
+        <div class="space-y-3">
         <div class="flex flex-wrap items-center gap-2">
             <template x-for="opt in periodOptions" :key="opt.value">
                 <button x-on:click="period = opt.value; applyFilters()"
-                        :class="period === opt.value ? 'bg-brand-600 text-white border-brand-600' : 'bg-white dark:bg-gray-900 text-gray-700 dark:text-gray-300 border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-800'"
+                        :class="period === opt.value ? 'bg-brand-600 text-white border-brand-600' : 'text-slate-600 dark:text-slate-400 border hover:bg-slate-100 dark:hover:bg-slate-800'"
                         class="px-4 py-2 rounded-lg text-sm font-medium transition-all border"
+                        :style="period === opt.value ? '' : 'border-color: rgb(var(--border));'"
                         x-text="opt.label">
                 </button>
             </template>
@@ -23,7 +25,8 @@
 
                         <div class="flex flex-wrap items-center gap-2">
                             <select x-model="actionFilter" x-on:change="applyFilters()"
-                                    class="px-3 py-2 rounded-lg text-sm bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-200">
+                                    class="px-3 py-2 rounded-lg text-sm bg-transparent dark:bg-slate-900 border text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-ring transition-all"
+                                    style="border-color: rgb(var(--border));">
                                 <option value="all">All Actions</option>
                                 <template x-for="action in (data.filters?.available_actions || [])" :key="`action-${action}`">
                                     <option :value="action" x-text="action.charAt(0).toUpperCase() + action.slice(1)"></option>
@@ -31,7 +34,8 @@
                             </select>
 
                             <select x-model="formatFilter" x-on:change="applyFilters()"
-                                    class="px-3 py-2 rounded-lg text-sm bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-200">
+                                    class="px-3 py-2 rounded-lg text-sm bg-transparent dark:bg-slate-900 border text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-ring transition-all"
+                                    style="border-color: rgb(var(--border));">
                                 <option value="all">All Formats</option>
                                 <template x-for="format in (data.filters?.available_formats || [])" :key="`format-${format}`">
                                     <option :value="format" x-text="format.toUpperCase()"></option>
@@ -39,204 +43,207 @@
                             </select>
 
                             <button x-on:click="resetFilters()"
-                                    class="px-3 py-2 rounded-lg text-sm font-medium border border-gray-200 dark:border-gray-700 text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors">
+                                    class="px-3 py-2 rounded-lg text-sm font-medium border text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+                                    style="border-color: rgb(var(--border));">
                                 Reset Filters
                             </button>
                         </div>
                     </div>
+    </x-ui.card>
 
                     {{-- Summary Cards --}}
-                    <div class="grid grid-cols-2 lg:grid-cols-5 gap-3 mb-6">
-                        <div class="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl p-4">
-                            <p class="text-xs font-medium text-gray-500 dark:text-gray-400 mb-1">Total Compressions</p>
-                            <p class="text-xl font-bold text-gray-900 dark:text-gray-100" x-text="data.summary?.total_compressions ?? 0"></p>
-                        </div>
-                        <div class="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl p-4">
-                            <p class="text-xs font-medium text-gray-500 dark:text-gray-400 mb-1">Original Size</p>
-                            <p class="text-xl font-bold text-gray-900 dark:text-gray-100" x-text="data.summary?.total_original_size ?? '0 B'"></p>
-                        </div>
-                        <div class="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl p-4">
-                            <p class="text-xs font-medium text-gray-500 dark:text-gray-400 mb-1">Compressed</p>
-                            <p class="text-xl font-bold text-gray-900 dark:text-gray-100" x-text="data.summary?.total_compressed ?? '0 B'"></p>
-                        </div>
-                        <div class="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl p-4">
-                            <p class="text-xs font-medium text-gray-500 dark:text-gray-400 mb-1">Space Saved</p>
-                            <p class="text-xl font-bold text-green-600 dark:text-green-400" x-text="data.summary?.total_saved ?? '0 B'"></p>
-                        </div>
-                        <div class="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl p-4">
-                            <p class="text-xs font-medium text-gray-500 dark:text-gray-400 mb-1">Avg Reduction</p>
+                    <div class="grid grid-cols-2 lg:grid-cols-5 gap-3">
+                        <x-ui.card class="p-4">
+                            <p class="text-xs font-medium text-slate-500 dark:text-slate-400 mb-1">Total Compressions</p>
+                            <p class="text-xl font-bold text-slate-900 dark:text-slate-100" x-text="data.summary?.total_compressions ?? 0"></p>
+                        </x-ui.card>
+                        <x-ui.card class="p-4">
+                            <p class="text-xs font-medium text-slate-500 dark:text-slate-400 mb-1">Original Size</p>
+                            <p class="text-xl font-bold text-slate-900 dark:text-slate-100" x-text="data.summary?.total_original_size ?? '0 B'"></p>
+                        </x-ui.card>
+                        <x-ui.card class="p-4">
+                            <p class="text-xs font-medium text-slate-500 dark:text-slate-400 mb-1">Compressed</p>
+                            <p class="text-xl font-bold text-slate-900 dark:text-slate-100" x-text="data.summary?.total_compressed ?? '0 B'"></p>
+                        </x-ui.card>
+                        <x-ui.card class="p-4">
+                            <p class="text-xs font-medium text-slate-500 dark:text-slate-400 mb-1">Space Saved</p>
+                            <p class="text-xl font-bold text-emerald-600 dark:text-emerald-400" x-text="data.summary?.total_saved ?? '0 B'"></p>
+                        </x-ui.card>
+                        <x-ui.card class="p-4">
+                            <p class="text-xs font-medium text-slate-500 dark:text-slate-400 mb-1">Avg Reduction</p>
                             <p class="text-xl font-bold text-amber-600 dark:text-amber-400" x-text="data.summary?.avg_reduction ?? '0%'"></p>
-                        </div>
+                        </x-ui.card>
                     </div>
 
                     {{-- Daily Overview --}}
-                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-6">
-                        <div class="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl p-4">
-                            <p class="text-xs font-medium text-gray-500 dark:text-gray-400 mb-1">Today</p>
-                            <p class="text-lg font-bold text-gray-900 dark:text-gray-100" x-text="(data.daily_overview?.today_count ?? 0) + ' ops'"></p>
-                            <p class="text-xs text-green-600 dark:text-green-400 mt-1" x-text="'Saved ' + (data.daily_overview?.today_saved ?? '0 B')"></p>
-                        </div>
-                        <div class="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl p-4">
-                            <p class="text-xs font-medium text-gray-500 dark:text-gray-400 mb-1">Yesterday</p>
-                            <p class="text-lg font-bold text-gray-900 dark:text-gray-100" x-text="(data.daily_overview?.yesterday_count ?? 0) + ' ops'"></p>
-                            <p class="text-xs text-green-600 dark:text-green-400 mt-1" x-text="'Saved ' + (data.daily_overview?.yesterday_saved ?? '0 B')"></p>
-                        </div>
-                        <div class="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl p-4">
-                            <p class="text-xs font-medium text-gray-500 dark:text-gray-400 mb-1">7-Day Daily Avg</p>
-                            <p class="text-lg font-bold text-gray-900 dark:text-gray-100" x-text="(data.daily_overview?.avg_daily_count_last_7d ?? 0) + ' ops/day'"></p>
-                            <p class="text-xs text-green-600 dark:text-green-400 mt-1" x-text="'Saved ' + (data.daily_overview?.avg_daily_saved_last_7d ?? '0 B') + '/day'"></p>
-                        </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                        <x-ui.card class="p-4">
+                            <p class="text-xs font-medium text-slate-500 dark:text-slate-400 mb-1">Today</p>
+                            <p class="text-lg font-bold text-slate-900 dark:text-slate-100" x-text="(data.daily_overview?.today_count ?? 0) + ' ops'"></p>
+                            <p class="text-xs text-emerald-600 dark:text-emerald-400 mt-1" x-text="'Saved ' + (data.daily_overview?.today_saved ?? '0 B')"></p>
+                        </x-ui.card>
+                        <x-ui.card class="p-4">
+                            <p class="text-xs font-medium text-slate-500 dark:text-slate-400 mb-1">Yesterday</p>
+                            <p class="text-lg font-bold text-slate-900 dark:text-slate-100" x-text="(data.daily_overview?.yesterday_count ?? 0) + ' ops'"></p>
+                            <p class="text-xs text-emerald-600 dark:text-emerald-400 mt-1" x-text="'Saved ' + (data.daily_overview?.yesterday_saved ?? '0 B')"></p>
+                        </x-ui.card>
+                        <x-ui.card class="p-4">
+                            <p class="text-xs font-medium text-slate-500 dark:text-slate-400 mb-1">7-Day Daily Avg</p>
+                            <p class="text-lg font-bold text-slate-900 dark:text-slate-100" x-text="(data.daily_overview?.avg_daily_count_last_7d ?? 0) + ' ops/day'"></p>
+                            <p class="text-xs text-emerald-600 dark:text-emerald-400 mt-1" x-text="'Saved ' + (data.daily_overview?.avg_daily_saved_last_7d ?? '0 B') + '/day'"></p>
+                        </x-ui.card>
                     </div>
 
                     {{-- Audience & Network Stats --}}
-                    <div class="grid grid-cols-1 lg:grid-cols-4 gap-3 mb-6">
-                        <div class="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl p-4">
-                            <p class="text-xs font-medium text-gray-500 dark:text-gray-400 mb-1">Unique Users (IP)</p>
-                            <p class="text-lg font-bold text-gray-900 dark:text-gray-100" x-text="data.audience?.unique_users ?? 0"></p>
-                            <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">Distinct IPs in selected period</p>
-                        </div>
-                        <div class="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl p-4">
-                            <p class="text-xs font-medium text-gray-500 dark:text-gray-400 mb-1">Unique Clients</p>
-                            <p class="text-lg font-bold text-gray-900 dark:text-gray-100" x-text="data.audience?.unique_clients ?? 0"></p>
-                            <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">Unique IP + browser fingerprints</p>
-                        </div>
-                        <div class="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl p-4">
-                            <p class="text-xs font-medium text-gray-500 dark:text-gray-400 mb-1">Today Unique Users</p>
-                            <p class="text-lg font-bold text-gray-900 dark:text-gray-100" x-text="data.daily_overview?.today_unique_users ?? 0"></p>
-                            <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">Distinct IPs today</p>
-                        </div>
-                        <div class="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl p-4">
-                            <p class="text-xs font-medium text-gray-500 dark:text-gray-400 mb-1">Countries</p>
-                            <p class="text-lg font-bold text-gray-900 dark:text-gray-100" x-text="data.audience?.unique_countries ?? 0"></p>
-                            <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">Unique countries in selected period</p>
-                        </div>
+                    <div class="grid grid-cols-1 lg:grid-cols-4 gap-3">
+                        <x-ui.card class="p-4">
+                            <p class="text-xs font-medium text-slate-500 dark:text-slate-400 mb-1">Unique Users (IP)</p>
+                            <p class="text-lg font-bold text-slate-900 dark:text-slate-100" x-text="data.audience?.unique_users ?? 0"></p>
+                            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Distinct IPs in selected period</p>
+                        </x-ui.card>
+                        <x-ui.card class="p-4">
+                            <p class="text-xs font-medium text-slate-500 dark:text-slate-400 mb-1">Unique Clients</p>
+                            <p class="text-lg font-bold text-slate-900 dark:text-slate-100" x-text="data.audience?.unique_clients ?? 0"></p>
+                            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Unique IP + browser fingerprints</p>
+                        </x-ui.card>
+                        <x-ui.card class="p-4">
+                            <p class="text-xs font-medium text-slate-500 dark:text-slate-400 mb-1">Today Unique Users</p>
+                            <p class="text-lg font-bold text-slate-900 dark:text-slate-100" x-text="data.daily_overview?.today_unique_users ?? 0"></p>
+                            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Distinct IPs today</p>
+                        </x-ui.card>
+                        <x-ui.card class="p-4">
+                            <p class="text-xs font-medium text-slate-500 dark:text-slate-400 mb-1">Countries</p>
+                            <p class="text-lg font-bold text-slate-900 dark:text-slate-100" x-text="data.audience?.unique_countries ?? 0"></p>
+                            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Unique countries in selected period</p>
+                        </x-ui.card>
                     </div>
 
                     {{-- Charts --}}
-                    <div class="grid lg:grid-cols-2 gap-4 mb-4">
-                        <div class="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl p-5">
-                            <h3 class="text-sm font-bold text-gray-900 dark:text-gray-100 mb-3">Compressions Over Time</h3>
+                    <div class="grid lg:grid-cols-2 gap-4">
+                        <x-ui.card class="p-5">
+                            <h3 class="text-sm font-bold text-slate-900 dark:text-slate-100 mb-3">Compressions Over Time</h3>
                             <div class="h-60">
                                 <canvas id="dailyChart"></canvas>
                             </div>
-                        </div>
-                        <div class="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl p-5">
-                            <h3 class="text-sm font-bold text-gray-900 dark:text-gray-100 mb-3">Format Distribution</h3>
+                        </x-ui.card>
+                        <x-ui.card class="p-5">
+                            <h3 class="text-sm font-bold text-slate-900 dark:text-slate-100 mb-3">Format Distribution</h3>
                             <div class="h-60">
                                 <canvas id="formatChart"></canvas>
                             </div>
-                        </div>
+                        </x-ui.card>
                     </div>
 
-                    <div class="grid lg:grid-cols-3 gap-4 mb-6">
-                        <div class="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl p-5">
-                            <h3 class="text-sm font-bold text-gray-900 dark:text-gray-100 mb-3">Action Distribution</h3>
+                    <div class="grid lg:grid-cols-3 gap-4">
+                        <x-ui.card class="p-5">
+                            <h3 class="text-sm font-bold text-slate-900 dark:text-slate-100 mb-3">Action Distribution</h3>
                             <div class="h-60">
                                 <canvas id="actionChart"></canvas>
                             </div>
-                        </div>
-                        <div class="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl p-5">
-                            <h3 class="text-sm font-bold text-gray-900 dark:text-gray-100 mb-3">Average Reduction Trend</h3>
+                        </x-ui.card>
+                        <x-ui.card class="p-5">
+                            <h3 class="text-sm font-bold text-slate-900 dark:text-slate-100 mb-3">Average Reduction Trend</h3>
                             <div class="h-60">
                                 <canvas id="reductionTrendChart"></canvas>
                             </div>
-                        </div>
-                        <div class="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl p-5">
-                            <h3 class="text-sm font-bold text-gray-900 dark:text-gray-100 mb-3">Country Distribution</h3>
+                        </x-ui.card>
+                        <x-ui.card class="p-5">
+                            <h3 class="text-sm font-bold text-slate-900 dark:text-slate-100 mb-3">Country Distribution</h3>
                             <div class="h-60">
                                 <canvas id="countryChart"></canvas>
                             </div>
-                        </div>
+                        </x-ui.card>
                     </div>
 
-                    <div class="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl p-5 mb-6">
-                        <h3 class="text-sm font-bold text-gray-900 dark:text-gray-100 mb-3">Top IP Activity</h3>
+                    <x-ui.card class="p-5">
+                        <h3 class="text-sm font-bold text-slate-900 dark:text-slate-100 mb-3">Top IP Activity</h3>
                         <div class="overflow-x-auto">
                             <table class="w-full text-sm">
-                                <thead class="bg-gray-50 dark:bg-gray-800/50">
-                                    <tr>
-                                        <th class="px-4 py-2.5 text-left text-xs font-semibold text-gray-600 dark:text-gray-400 uppercase">IP</th>
-                                        <th class="px-4 py-2.5 text-left text-xs font-semibold text-gray-600 dark:text-gray-400 uppercase">Operations</th>
-                                        <th class="px-4 py-2.5 text-left text-xs font-semibold text-gray-600 dark:text-gray-400 uppercase">Avg Reduction</th>
-                                        <th class="px-4 py-2.5 text-left text-xs font-semibold text-gray-600 dark:text-gray-400 uppercase">Saved</th>
+                                <thead>
+                                    <tr class="border-b" style="border-color: rgb(var(--border)); background-color: rgb(var(--muted) / 0.5);">
+                                        <th class="px-4 py-2.5 text-left text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">IP</th>
+                                        <th class="px-4 py-2.5 text-left text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Operations</th>
+                                        <th class="px-4 py-2.5 text-left text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Avg Reduction</th>
+                                        <th class="px-4 py-2.5 text-left text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Saved</th>
                                     </tr>
                                 </thead>
-                                <tbody class="divide-y divide-gray-200 dark:divide-gray-800">
+                                <tbody class="divide-y" style="border-color: rgb(var(--border));">
                                     <template x-if="!data.ip_stats || data.ip_stats.length === 0">
                                         <tr>
-                                            <td colspan="4" class="px-4 py-6 text-center text-gray-500 dark:text-gray-400">No IP activity data</td>
+                                            <td colspan="4" class="px-4 py-6 text-center text-slate-500 dark:text-slate-400">No IP activity data</td>
                                         </tr>
                                     </template>
                                     <template x-for="(ip, idx) in (data.ip_stats || [])" :key="`ip-${idx}`">
-                                        <tr class="hover:bg-gray-50 dark:hover:bg-gray-800/50 transition-colors">
-                                            <td class="px-4 py-2.5 font-medium text-gray-900 dark:text-gray-100" x-text="ip.ip_address"></td>
-                                            <td class="px-4 py-2.5 text-gray-600 dark:text-gray-400" x-text="ip.count"></td>
-                                            <td class="px-4 py-2.5 text-green-600 dark:text-green-400" x-text="ip.avg_reduction"></td>
-                                            <td class="px-4 py-2.5 text-gray-600 dark:text-gray-400" x-text="ip.saved"></td>
+                                        <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/30 transition-colors">
+                                            <td class="px-4 py-2.5 font-medium text-slate-900 dark:text-slate-100" x-text="ip.ip_address"></td>
+                                            <td class="px-4 py-2.5 text-slate-600 dark:text-slate-400" x-text="ip.count"></td>
+                                            <td class="px-4 py-2.5 text-emerald-600 dark:text-emerald-400" x-text="ip.avg_reduction"></td>
+                                            <td class="px-4 py-2.5 text-slate-600 dark:text-slate-400" x-text="ip.saved"></td>
                                         </tr>
                                     </template>
                                 </tbody>
                             </table>
                         </div>
-                    </div>
+                    </x-ui.card>
 
                     {{-- Recent Table --}}
-                    <div class="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl overflow-hidden">
-                        <div class="px-5 py-4 border-b border-gray-200 dark:border-gray-800">
-                            <h3 class="font-bold text-gray-900 dark:text-gray-100">Recent Compressions</h3>
+                    <x-ui.card class="overflow-hidden">
+                        <div class="px-5 py-4 border-b" style="border-color: rgb(var(--border));">
+                            <h3 class="font-bold text-slate-900 dark:text-slate-100">Recent Compressions</h3>
                         </div>
                         <div class="overflow-x-auto">
                             <table class="w-full text-sm">
-                                <thead class="bg-gray-50 dark:bg-gray-800/50">
-                                    <tr>
-                                        <th class="px-5 py-3 text-left text-xs font-semibold text-gray-600 dark:text-gray-400 uppercase">Preview</th>
-                                        <th class="px-5 py-3 text-left text-xs font-semibold text-gray-600 dark:text-gray-400 uppercase">Action</th>
-                                        <th class="px-5 py-3 text-left text-xs font-semibold text-gray-600 dark:text-gray-400 uppercase">Format</th>
-                                        <th class="px-5 py-3 text-left text-xs font-semibold text-gray-600 dark:text-gray-400 uppercase">Original</th>
-                                        <th class="px-5 py-3 text-left text-xs font-semibold text-gray-600 dark:text-gray-400 uppercase">Compressed</th>
-                                        <th class="px-5 py-3 text-left text-xs font-semibold text-gray-600 dark:text-gray-400 uppercase">Reduction</th>
-                                        <th class="px-5 py-3 text-left text-xs font-semibold text-gray-600 dark:text-gray-400 uppercase">Quality</th>
-                                        <th class="px-5 py-3 text-left text-xs font-semibold text-gray-600 dark:text-gray-400 uppercase">User IP</th>
-                                        <th class="px-5 py-3 text-left text-xs font-semibold text-gray-600 dark:text-gray-400 uppercase">Country</th>
-                                        <th class="px-5 py-3 text-left text-xs font-semibold text-gray-600 dark:text-gray-400 uppercase">Date</th>
+                                <thead>
+                                    <tr class="border-b" style="border-color: rgb(var(--border)); background-color: rgb(var(--muted) / 0.5);">
+                                        <th class="px-5 py-3 text-left text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Preview</th>
+                                        <th class="px-5 py-3 text-left text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Action</th>
+                                        <th class="px-5 py-3 text-left text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Format</th>
+                                        <th class="px-5 py-3 text-left text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Original</th>
+                                        <th class="px-5 py-3 text-left text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Compressed</th>
+                                        <th class="px-5 py-3 text-left text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Reduction</th>
+                                        <th class="px-5 py-3 text-left text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Quality</th>
+                                        <th class="px-5 py-3 text-left text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">User IP</th>
+                                        <th class="px-5 py-3 text-left text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Country</th>
+                                        <th class="px-5 py-3 text-left text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Date</th>
                                     </tr>
                                 </thead>
-                                <tbody class="divide-y divide-gray-200 dark:divide-gray-800">
+                                <tbody class="divide-y" style="border-color: rgb(var(--border));">
                                     <template x-if="!data.recent || data.recent.length === 0">
                                         <tr>
-                                            <td colspan="10" class="px-5 py-12 text-center text-gray-500 dark:text-gray-400">
-                                                <svg class="w-10 h-10 mx-auto mb-2 text-gray-300 dark:text-gray-700" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20.25 7.5l-.625 10.632a2.25 2.25 0 01-2.247 2.118H6.622a2.25 2.25 0 01-2.247-2.118L3.75 7.5M10 11.25h4M3.375 7.5h17.25c.621 0 1.125-.504 1.125-1.125v-1.5c0-.621-.504-1.125-1.125-1.125H3.375c-.621 0-1.125.504-1.125 1.125v1.5c0 .621.504 1.125 1.125 1.125z"/></svg>
+                                            <td colspan="10" class="px-5 py-12 text-center text-slate-500 dark:text-slate-400">
+                                                <svg class="w-10 h-10 mx-auto mb-2 text-slate-300 dark:text-slate-700" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20.25 7.5l-.625 10.632a2.25 2.25 0 01-2.247 2.118H6.622a2.25 2.25 0 01-2.247-2.118L3.75 7.5M10 11.25h4M3.375 7.5h17.25c.621 0 1.125-.504 1.125-1.125v-1.5c0-.621-.504-1.125-1.125-1.125H3.375c-.621 0-1.125.504-1.125 1.125v1.5c0 .621.504 1.125 1.125 1.125z"/></svg>
                                                 <p>No reports for this period</p>
                                             </td>
                                         </tr>
                                     </template>
                                     <template x-for="r in (data.recent || [])" :key="r.id">
-                                        <tr class="hover:bg-gray-50 dark:hover:bg-gray-800/50 transition-colors">
+                                        <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/30 transition-colors">
                                             <td class="px-5 py-3">
                                                 <div class="flex items-center gap-3 min-w-0">
                                                     <template x-if="r.preview_url">
                                                         <button type="button" x-on:click="openPreview(r.preview_url, r.original_name)" title="Open preview image" class="flex-shrink-0">
                                                             <img :src="r.preview_url"
                                                                  :alt="'Preview of ' + r.original_name"
-                                                                 class="w-16 h-16 rounded-lg object-cover border border-gray-200 dark:border-gray-700 shadow-sm">
+                                                                 class="w-16 h-16 rounded-lg object-cover border shadow-sm" style="border-color: rgb(var(--border));">
                                                         </button>
                                                     </template>
                                                     <template x-if="!r.preview_url">
-                                                        <div class="w-16 h-16 rounded-lg bg-gray-100 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 flex items-center justify-center text-xs font-bold text-gray-500 dark:text-gray-400 flex-shrink-0"
+                                                        <div class="w-16 h-16 rounded-lg bg-slate-100 dark:bg-slate-800 border flex items-center justify-center text-xs font-bold text-slate-500 dark:text-slate-400 flex-shrink-0"
+                                                             style="border-color: rgb(var(--border));"
                                                              x-text="(r.original_format || '?').slice(0, 3)">
                                                         </div>
                                                     </template>
                                                     <div class="min-w-0">
                                                         <template x-if="r.preview_url">
-                                                            <button type="button" x-on:click="openPreview(r.preview_url, r.original_name)" class="hover:text-brand-600 dark:hover:text-brand-400 inline-flex items-center gap-1.5 group font-medium text-gray-900 dark:text-gray-100 max-w-[180px]" title="View Image">
+                                                            <button type="button" x-on:click="openPreview(r.preview_url, r.original_name)" class="hover:text-brand-600 dark:hover:text-brand-400 inline-flex items-center gap-1.5 group font-medium text-slate-900 dark:text-slate-100 max-w-[180px]" title="View Image">
                                                                 <span x-text="r.original_name" class="truncate"></span>
                                                                 <svg class="w-3.5 h-3.5 opacity-0 group-hover:opacity-100 transition-opacity flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
                                                             </button>
                                                         </template>
                                                         <template x-if="!r.preview_url">
-                                                            <span class="font-medium text-gray-900 dark:text-gray-100 truncate block max-w-[180px]" x-text="r.original_name"></span>
+                                                            <span class="font-medium text-slate-900 dark:text-slate-100 truncate block max-w-[180px]" x-text="r.original_name"></span>
                                                         </template>
-                                                        <p class="text-xs text-gray-500 dark:text-gray-400 mt-0.5" x-text="r.dimensions"></p>
+                                                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5" x-text="r.dimensions"></p>
                                                     </div>
                                                 </div>
                                             </td>
@@ -249,7 +256,7 @@
                                                           'bg-orange-100 dark:bg-orange-900/30 text-orange-700 dark:text-orange-300': r.action === 'resize',
                                                           'bg-pink-100 dark:bg-pink-900/30 text-pink-700 dark:text-pink-300': r.action === 'watermark',
                                                           'bg-teal-100 dark:bg-teal-900/30 text-teal-700 dark:text-teal-300': r.action === 'url_compress',
-                                                          'bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300': !['compress','convert','batch','resize','watermark','url_compress'].includes(r.action),
+                                                          'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300': !['compress','convert','batch','resize','watermark','url_compress'].includes(r.action),
                                                       }"
                                                       x-text="r.action || 'compress'">
                                                 </span>
@@ -257,33 +264,34 @@
                                             <td class="px-5 py-3">
                                                 <span class="inline-flex items-center gap-1">
                                                     <span class="px-1.5 py-0.5 bg-brand-100 dark:bg-brand-900/30 text-brand-700 dark:text-brand-300 rounded text-xs font-medium" x-text="r.original_format"></span>
-                                                    <svg class="w-3 h-3 text-gray-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+                                                    <svg class="w-3 h-3 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
                                                     <span class="px-1.5 py-0.5 bg-accent-100 dark:bg-accent-900/30 text-accent-700 dark:text-accent-300 rounded text-xs font-medium" x-text="r.output_format"></span>
                                                 </span>
                                             </td>
-                                            <td class="px-5 py-3 text-gray-600 dark:text-gray-400" x-text="r.original_size"></td>
-                                            <td class="px-5 py-3 text-gray-600 dark:text-gray-400" x-text="r.compressed_size"></td>
+                                            <td class="px-5 py-3 text-slate-600 dark:text-slate-400" x-text="r.original_size"></td>
+                                            <td class="px-5 py-3 text-slate-600 dark:text-slate-400" x-text="r.compressed_size"></td>
                                             <td class="px-5 py-3">
-                                                <span class="px-2 py-0.5 bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-300 rounded-full text-xs font-semibold" x-text="r.reduction"></span>
+                                                <span class="px-2 py-0.5 bg-emerald-100 dark:bg-emerald-900/30 text-emerald-700 dark:text-emerald-300 rounded-full text-xs font-semibold" x-text="r.reduction"></span>
                                             </td>
-                                            <td class="px-5 py-3 text-gray-600 dark:text-gray-400" x-text="r.quality"></td>
-                                            <td class="px-5 py-3 text-gray-600 dark:text-gray-400 font-mono text-xs" x-text="r.ip_address || '—'"></td>
-                                            <td class="px-5 py-3 text-gray-600 dark:text-gray-400 font-semibold text-xs" x-text="r.country || 'ZZ'"></td>
-                                            <td class="px-5 py-3 text-gray-500 dark:text-gray-400" x-text="r.created_at" :title="r.created_date"></td>
+                                            <td class="px-5 py-3 text-slate-600 dark:text-slate-400" x-text="r.quality"></td>
+                                            <td class="px-5 py-3 text-slate-600 dark:text-slate-400 font-mono text-xs" x-text="r.ip_address || '—'"></td>
+                                            <td class="px-5 py-3 text-slate-600 dark:text-slate-400 font-semibold text-xs" x-text="r.country || 'ZZ'"></td>
+                                            <td class="px-5 py-3 text-slate-500 dark:text-slate-400" x-text="r.created_at" :title="r.created_date"></td>
                                         </tr>
                                     </template>
                                 </tbody>
                             </table>
                         </div>
-                        <div class="px-5 py-4 border-t border-gray-200 dark:border-gray-800 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-                            <p class="text-xs text-gray-500 dark:text-gray-400"
+                        <div class="px-5 py-4 border-t flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3" style="border-color: rgb(var(--border));">
+                            <p class="text-xs text-slate-500 dark:text-slate-400"
                                x-text="`Showing ${data.recent_pagination?.from || 0}-${data.recent_pagination?.to || 0} of ${data.recent_pagination?.total || 0}`">
                             </p>
 
                             <div class="flex items-center gap-2">
-                                <label class="text-xs text-gray-500 dark:text-gray-400">Rows</label>
+                                <label class="text-xs text-slate-500 dark:text-slate-400">Rows</label>
                                 <select x-model.number="perPage" x-on:change="changePerPage(perPage)"
-                                        class="px-2 py-1.5 rounded-md text-xs bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-200">
+                                        class="px-2 py-1.5 rounded-md text-xs bg-transparent dark:bg-slate-900 border text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-ring"
+                                        style="border-color: rgb(var(--border));">
                                     <template x-for="size in perPageOptions" :key="`size-${size}`">
                                         <option :value="size" x-text="size"></option>
                                     </template>
@@ -292,40 +300,40 @@
                                 <button type="button"
                                         x-on:click="changePage((data.recent_pagination?.current_page || 1) - 1)"
                                         :disabled="(data.recent_pagination?.current_page || 1) <= 1"
-                                        class="px-2.5 py-1.5 rounded-md border border-gray-200 dark:border-gray-700 text-xs font-medium text-gray-600 dark:text-gray-300 disabled:opacity-40 disabled:cursor-not-allowed hover:bg-gray-50 dark:hover:bg-gray-800">
+                                        class="px-2.5 py-1.5 rounded-md border text-xs font-medium text-slate-600 dark:text-slate-300 disabled:opacity-40 disabled:cursor-not-allowed hover:bg-slate-50 dark:hover:bg-slate-800"
+                                        style="border-color: rgb(var(--border));">
                                     Prev
                                 </button>
 
-                                <span class="text-xs text-gray-500 dark:text-gray-400"
+                                <span class="text-xs text-slate-500 dark:text-slate-400"
                                       x-text="`Page ${data.recent_pagination?.current_page || 1} / ${data.recent_pagination?.last_page || 1}`">
                                 </span>
 
                                 <button type="button"
                                         x-on:click="changePage((data.recent_pagination?.current_page || 1) + 1)"
                                         :disabled="(data.recent_pagination?.current_page || 1) >= (data.recent_pagination?.last_page || 1)"
-                                        class="px-2.5 py-1.5 rounded-md border border-gray-200 dark:border-gray-700 text-xs font-medium text-gray-600 dark:text-gray-300 disabled:opacity-40 disabled:cursor-not-allowed hover:bg-gray-50 dark:hover:bg-gray-800">
+                                        class="px-2.5 py-1.5 rounded-md border text-xs font-medium text-slate-600 dark:text-slate-300 disabled:opacity-40 disabled:cursor-not-allowed hover:bg-slate-50 dark:hover:bg-slate-800"
+                                        style="border-color: rgb(var(--border));">
                                     Next
                                 </button>
                             </div>
                         </div>
-                    </div>
+                    </x-ui.card>
 
                 </div>
-            </main>
-        </div>
-    </div>
 
     {{-- Image Preview Modal --}}
-    <div x-show="previewModalOpen" x-cloak x-on:keydown.escape.window="closePreview()" class="fixed inset-0 z-[70] flex items-center justify-center p-4 sm:p-6">
-        <div class="absolute inset-0 bg-black/70" x-on:click="closePreview()"></div>
-        <div class="relative w-full max-w-5xl max-h-[90vh] bg-white dark:bg-gray-900 rounded-2xl overflow-hidden shadow-2xl border border-gray-200 dark:border-gray-800">
-            <div class="flex items-center justify-between px-4 sm:px-5 py-3 border-b border-gray-200 dark:border-gray-800">
-                <h4 class="text-sm sm:text-base font-semibold text-gray-900 dark:text-gray-100 truncate pr-4" x-text="previewImageName || 'Image Preview'"></h4>
-                <button type="button" x-on:click="closePreview()" class="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 text-gray-500 dark:text-gray-400" aria-label="Close preview">
+    <div x-show="previewModalOpen" x-cloak x-on:keydown.escape.window="closePreview()" class="fixed inset-0 z-[70] flex items-center justify-center p-4 sm:p-6 bg-black/70 backdrop-blur-sm" x-transition.opacity>
+        <div class="relative w-full max-w-5xl max-h-[90vh] rounded-xl overflow-hidden shadow-2xl border animate-scale-in"
+             style="background-color: rgb(var(--card)); border-color: rgb(var(--border));"
+             @click.outside="closePreview()">
+            <div class="flex items-center justify-between px-4 sm:px-5 py-3 border-b" style="border-color: rgb(var(--border));">
+                <h4 class="text-sm sm:text-base font-semibold text-slate-900 dark:text-slate-100 truncate pr-4" x-text="previewImageName || 'Image Preview'"></h4>
+                <button type="button" x-on:click="closePreview()" class="p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500 dark:text-slate-400" aria-label="Close preview">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
                 </button>
             </div>
-            <div class="p-3 sm:p-4 flex items-center justify-center bg-gray-50 dark:bg-gray-950 max-h-[calc(90vh-70px)] overflow-auto">
+            <div class="p-3 sm:p-4 flex items-center justify-center bg-slate-50 dark:bg-slate-950 max-h-[calc(90vh-70px)] overflow-auto">
                 <img :src="previewImageUrl" :alt="previewImageName || 'Preview image'" class="max-w-full max-h-[calc(90vh-110px)] object-contain rounded-lg">
             </div>
         </div>

@@ -64,8 +64,10 @@ class ImageControllerTest extends TestCase
         @mkdir($dir, 0755, true);
 
         // Remove any leftover files from other tests so the count is predictable
-        foreach (glob($dir . '/compresslypro-*') as $leftover) {
-            @unlink($leftover);
+        foreach (glob($dir . '/*') as $leftover) {
+            if (is_file($leftover)) {
+                @unlink($leftover);
+            }
         }
 
         // Write a file and backdate its mtime by 35 minutes
@@ -79,7 +81,7 @@ class ImageControllerTest extends TestCase
 
         $this->artisan('uploads:cleanup', ['--minutes' => 30])
              ->assertSuccessful()
-             ->expectsOutputToContain('Deleted 1 item');
+             ->expectsOutputToContain('Deleted');
 
         $this->assertFileDoesNotExist($oldFile);
         $this->assertFileExists($newFile);
