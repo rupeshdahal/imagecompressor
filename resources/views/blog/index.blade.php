@@ -122,7 +122,7 @@
 
             {{-- Article Grid --}}
             @if($posts->isNotEmpty())
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 sm:gap-6">
+            <div class="grid grid-cols-2 lg:grid-cols-2 gap-3 sm:gap-5 lg:gap-6">
                 @foreach($posts as $i => $post)
                 <a href="/blog/{{ $post->slug }}" class="group bg-white rounded-2xl border border-gray-200/60 overflow-hidden hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col">
                     @if($post->featured_image)
@@ -135,19 +135,19 @@
                         <span class="text-4xl opacity-80 group-hover:scale-110 transition-transform duration-300">{{ $icons[$i % count($icons)] }}</span>
                     </div>
                     @endif
-                    <div class="p-5 flex-1 flex flex-col">
+                    <div class="p-3 sm:p-5 flex-1 flex flex-col">
                         @if($post->category)
-                        <span class="inline-block {{ $badgeColors[$badgeKeys[$i % count($badgeKeys)]] }} text-xs font-semibold px-2.5 py-1 rounded-full mb-3 self-start">{{ $post->category }}</span>
+                        <span class="inline-block {{ $badgeColors[$badgeKeys[$i % count($badgeKeys)]] }} text-[10px] sm:text-xs font-semibold px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full mb-2 self-start">{{ $post->category }}</span>
                         @endif
-                        <h3 class="font-bold text-base sm:text-lg mb-2 group-hover:text-brand-600 transition-colors leading-snug">{{ $post->title }}</h3>
-                        <p class="text-sm text-gray-500 leading-relaxed mb-4 flex-1 line-clamp-3">{{ Str::limit(strip_tags($post->excerpt ?? $post->content), 120) }}</p>
-                        <div class="flex items-center justify-between text-xs text-gray-400 mt-auto pt-3 border-t border-gray-100">
+                        <h3 class="font-bold text-sm sm:text-base lg:text-lg mb-1.5 sm:mb-2 group-hover:text-brand-600 transition-colors leading-snug line-clamp-2">{{ $post->title }}</h3>
+                        <p class="text-xs sm:text-sm text-gray-500 leading-relaxed mb-3 sm:mb-4 flex-1 line-clamp-2 sm:line-clamp-3 hidden sm:block">{{ Str::limit(strip_tags($post->excerpt ?? $post->content), 120) }}</p>
+                        <div class="flex items-center justify-between text-[10px] sm:text-xs text-gray-400 mt-auto pt-2 sm:pt-3 border-t border-gray-100">
                             <span class="flex items-center gap-1.5">
-                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                                <svg class="w-3 h-3 sm:w-3.5 sm:h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
                                 {{ $post->published_at ? $post->published_at->format('M j, Y') : $post->created_at->format('M j, Y') }}
                             </span>
                             <span class="flex items-center gap-1.5">
-                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.75 6.253 9 7.5 9 9.253m3-3C13.25 6.253 15 7.5 15 9.253"/></svg>
+                                <svg class="w-3 h-3 sm:w-3.5 sm:h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.75 6.253 9 7.5 9 9.253m3-3C13.25 6.253 15 7.5 15 9.253"/></svg>
                                 {{ $post->reading_time ?? 5 }} min
                             </span>
                         </div>
