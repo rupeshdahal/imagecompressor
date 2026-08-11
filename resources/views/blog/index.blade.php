@@ -50,19 +50,19 @@
     $badgeKeys = array_keys($badgeColors);
     $searchQuery = request()->get('q', '');
 @endphp
-<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
 
     {{-- Header --}}
-    <div class="mb-8 text-center">
-        <span class="inline-block bg-indigo-100 text-indigo-700 text-xs font-semibold px-3 py-1 rounded-full mb-4">Blog & Guides</span>
-        <h1 class="text-4xl sm:text-5xl font-extrabold mb-4">Image <span class="gradient-text">Optimisation</span> Guides</h1>
-        <p class="text-lg text-gray-500 max-w-2xl mx-auto leading-relaxed">
+    <div class="mb-6 sm:mb-8 text-center">
+        <span class="inline-block bg-indigo-100 text-indigo-700 text-xs font-semibold px-3 py-1 rounded-full mb-3 sm:mb-4">Blog & Guides</span>
+        <h1 class="text-3xl sm:text-5xl font-extrabold mb-3 sm:mb-4">Image <span class="gradient-text">Optimisation</span> Guides</h1>
+        <p class="text-base sm:text-lg text-gray-500 max-w-2xl mx-auto leading-relaxed px-2">
             Practical, expert advice on image compression, web performance, and getting the most out of your images.
         </p>
     </div>
 
     {{-- Search Bar --}}
-    <div class="max-w-2xl mx-auto mb-10">
+    <div class="max-w-2xl mx-auto mb-8 sm:mb-10">
         <form action="{{ route('blog') }}" method="GET" class="relative">
             <svg class="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
             <input type="text" name="q" value="{{ $searchQuery }}" placeholder="Search articles..."
@@ -75,7 +75,7 @@
         </form>
     </div>
 
-    <div class="grid lg:grid-cols-[1fr_300px] gap-8">
+    <div class="grid lg:grid-cols-[1fr_300px] gap-6 lg:gap-8">
 
         {{-- Main Content --}}
         <div>
@@ -85,11 +85,11 @@
 
             {{-- Featured Article (only on first page, no search) --}}
             @if($featuredPost && $posts->currentPage() === 1 && !$searchQuery)
-            <a href="/blog/{{ $featuredPost->slug }}" class="block bg-gradient-to-br from-brand-600 to-brand-800 rounded-2xl p-8 sm:p-10 mb-8 text-white hover:shadow-2xl transition-shadow group">
-                <span class="inline-block bg-white/20 text-white text-xs font-semibold px-3 py-1 rounded-full mb-4">Featured Guide</span>
-                <h2 class="text-2xl sm:text-3xl font-extrabold mb-3 group-hover:underline decoration-2 underline-offset-4">{{ $featuredPost->title }}</h2>
-                <p class="text-indigo-100 leading-relaxed max-w-2xl mb-4">{{ $featuredPost->excerpt }}</p>
-                <div class="flex items-center gap-4 text-sm text-indigo-200">
+            <a href="/blog/{{ $featuredPost->slug }}" class="block bg-gradient-to-br from-brand-600 to-brand-800 rounded-2xl p-6 sm:p-10 mb-6 sm:mb-8 text-white hover:shadow-2xl transition-shadow group">
+                <span class="inline-block bg-white/20 text-white text-xs font-semibold px-3 py-1 rounded-full mb-3 sm:mb-4">Featured Guide</span>
+                <h2 class="text-xl sm:text-3xl font-extrabold mb-3 group-hover:underline decoration-2 underline-offset-4">{{ $featuredPost->title }}</h2>
+                <p class="text-indigo-100 leading-relaxed max-w-2xl mb-4 text-sm sm:text-base">{{ $featuredPost->excerpt }}</p>
+                <div class="flex items-center gap-2 sm:gap-4 text-xs sm:text-sm text-indigo-200 flex-wrap">
                     <span>📅 {{ $featuredPost->published_at ? $featuredPost->published_at->format('F j, Y') : $featuredPost->created_at->format('F j, Y') }}</span>
                     <span>·</span>
                     <span>📖 {{ $featuredPost->reading_time ?? 5 }} min read</span>
@@ -101,7 +101,7 @@
 
             {{-- Article Grid --}}
             @if($posts->isNotEmpty())
-            <div class="grid sm:grid-cols-2 gap-6">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
                 @foreach($posts as $i => $post)
                 <a href="/blog/{{ $post->slug }}" class="bg-white rounded-2xl border border-gray-200/60 overflow-hidden hover:shadow-lg transition-shadow group flex flex-col">
                     @if($post->featured_image)
@@ -113,12 +113,12 @@
                         <span class="text-4xl">{{ $icons[$i % count($icons)] }}</span>
                     </div>
                     @endif
-                    <div class="p-5 flex-1 flex flex-col">
+                    <div class="p-4 sm:p-5 flex-1 flex flex-col">
                         @if($post->category)
                         <a href="/blog/category/{{ \Illuminate\Support\Str::slug($post->category) }}" class="inline-block {{ $badgeColors[$badgeKeys[$i % count($badgeKeys)]] }} text-xs font-semibold px-2.5 py-1 rounded-full mb-2 self-start hover:opacity-80 transition-opacity">{{ $post->category }}</a>
                         @endif
-                        <h3 class="font-bold text-lg mb-2 group-hover:text-brand-600 transition-colors">{{ $post->title }}</h3>
-                        <p class="text-sm text-gray-500 leading-relaxed mb-3 flex-1">{{ Str::limit(strip_tags($post->excerpt ?? $post->content), 120) }}</p>
+                        <h3 class="font-bold text-base sm:text-lg mb-2 group-hover:text-brand-600 transition-colors">{{ $post->title }}</h3>
+                        <p class="text-sm text-gray-500 leading-relaxed mb-3 flex-1 line-clamp-3">{{ Str::limit(strip_tags($post->excerpt ?? $post->content), 120) }}</p>
                         <div class="flex items-center justify-between text-xs text-gray-400 mt-auto">
                             <span>📅 {{ $post->published_at ? $post->published_at->format('M j, Y') : $post->created_at->format('M j, Y') }}</span>
                             <span>📖 {{ $post->reading_time ?? 5 }} min</span>
@@ -129,7 +129,7 @@
             </div>
 
             {{-- Pagination --}}
-            <div class="mt-10">
+            <div class="mt-8 sm:mt-10">
                 {{ $posts->withQueryString()->links('pagination::tailwind') }}
             </div>
             @else
@@ -151,9 +151,9 @@
         <aside class="space-y-6">
 
             {{-- Newsletter Signup --}}
-            <div class="bg-gradient-to-br from-brand-600 to-indigo-700 rounded-2xl p-6 text-white">
-                <h3 class="font-bold text-lg mb-2">📬 Subscribe</h3>
-                <p class="text-sm text-indigo-100 mb-4">Get the latest image optimization tips delivered to your inbox.</p>
+            <div class="bg-gradient-to-br from-brand-600 to-indigo-700 rounded-2xl p-5 sm:p-6 text-white">
+                <h3 class="font-bold text-base sm:text-lg mb-2">📬 Subscribe</h3>
+                <p class="text-xs sm:text-sm text-indigo-100 mb-4">Get the latest image optimization tips delivered to your inbox.</p>
                 <form class="space-y-2" onsubmit="event.preventDefault(); this.querySelector('input').value=''; this.querySelector('.sub-btn').textContent='✓ Subscribed!';">
                     <input type="email" required placeholder="your@email.com" class="w-full px-3 py-2.5 rounded-lg text-gray-900 text-sm bg-white/95 focus:outline-none focus:ring-2 focus:ring-amber-400">
                     <button type="submit" class="sub-btn w-full bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold py-2.5 rounded-lg text-sm transition-colors">Subscribe Free</button>

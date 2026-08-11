@@ -60,9 +60,9 @@
     <div class="h-full bg-gradient-to-r from-brand-500 to-indigo-600 transition-all duration-150" :style="`width: ${progress}%`"></div>
 </div>
 
-<article class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12" itemscope itemtype="https://schema.org/BlogPosting">
+<article class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12" itemscope itemtype="https://schema.org/BlogPosting">
 
-    <div class="grid lg:grid-cols-[1fr_250px] gap-8">
+    <div class="grid lg:grid-cols-[1fr_250px] gap-6 lg:gap-8">
 
         {{-- Main Article Column --}}
         <div class="min-w-0">
@@ -79,13 +79,13 @@
                         @endforeach
                     @endif
                 </div>
-                <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight mb-4 text-gray-900" itemprop="headline">
+                <h1 class="text-2xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight mb-4 text-gray-900" itemprop="headline">
                     {{ $post->title }}
                 </h1>
                 @if($post->subtitle)
                 <p class="text-lg text-gray-600 leading-relaxed border-l-4 border-brand-200 pl-4 mb-6">{{ $post->subtitle }}</p>
                 @endif
-                <div class="flex items-center gap-4 text-sm text-gray-400 mb-6 flex-wrap">
+                <div class="flex items-center gap-2 sm:gap-4 text-xs sm:text-sm text-gray-400 mb-6 flex-wrap">
                     <time itemprop="datePublished" datetime="{{ $post->published_at ? $post->published_at->toIso8601String() : $post->created_at->toIso8601String() }}">
                         📅 {{ $post->published_at ? $post->published_at->format('F j, Y') : $post->created_at->format('F j, Y') }}
                     </time>
@@ -100,7 +100,7 @@
                 </div>
 
                 {{-- Share Buttons --}}
-                <div class="flex items-center gap-2" x-data="{ copied: false }">
+                <div class="flex items-center gap-2 flex-wrap" x-data="{ copied: false }">
                     <span class="text-xs text-gray-400 font-semibold mr-1">Share:</span>
                     <a href="https://twitter.com/intent/tweet?text={{ $shareTitle }}&url={{ $shareUrl }}" target="_blank" rel="noopener noreferrer" class="w-8 h-8 rounded-lg bg-gray-100 hover:bg-blue-500 hover:text-white text-gray-600 flex items-center justify-center transition-colors" title="Share on Twitter">
                         <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
@@ -141,8 +141,25 @@
             </div>
             @endif
 
+            {{-- Mobile TOC Toggle --}}
+            @if(!empty($tocItems))
+            <div class="lg:hidden mb-6" x-data="{ open: false }">
+                <button @click="open = !open" class="w-full flex items-center justify-between bg-white rounded-xl border border-gray-200/60 px-4 py-3 text-sm font-semibold text-gray-700 hover:bg-gray-50 transition-colors">
+                    <span class="flex items-center gap-2">📑 Table of Contents</span>
+                    <svg class="w-4 h-4 transition-transform" :class="{ 'rotate-180': open }" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+                </button>
+                <div x-show="open" x-transition:enter="transition ease-out duration-150" x-transition:enter-start="opacity-0 max-h-0" x-transition:enter-end="opacity-100 max-h-screen" x-transition:leave="transition ease-in duration-100" x-transition:leave-start="opacity-100" x-transition:leave-end="opacity-0" class="overflow-hidden mt-2" style="display: none;">
+                    <nav class="bg-white rounded-xl border border-gray-200/60 p-4 space-y-1 text-sm">
+                        @foreach($tocItems as $item)
+                        <a href="#{{ $item['id'] }}" @click="open = false" class="block text-gray-600 hover:text-brand-600 transition-colors py-1.5 {{ $item['level'] === 3 ? 'pl-4 text-xs' : '' }}">{{ $item['text'] }}</a>
+                        @endforeach
+                    </nav>
+                </div>
+            </div>
+            @endif
+
             {{-- Content --}}
-            <div class="bg-white rounded-2xl border border-gray-200/60 shadow-sm p-6 sm:p-10 prose max-w-none mb-12" itemprop="articleBody">
+            <div class="bg-white rounded-2xl border border-gray-200/60 shadow-sm p-4 sm:p-6 lg:p-10 prose max-w-none mb-8 sm:mb-12 overflow-hidden" itemprop="articleBody">
                 {!! $post->content_with_heading_ids !!}
             </div>
 
@@ -158,12 +175,12 @@
 
             {{-- Author Box --}}
             @if($post->author_name)
-            <div class="bg-gradient-to-br from-gray-50 to-brand-50/30 rounded-2xl p-6 border border-gray-200/60 mb-8">
-                <div class="flex items-start gap-4">
+            <div class="bg-gradient-to-br from-gray-50 to-brand-50/30 rounded-2xl p-4 sm:p-6 border border-gray-200/60 mb-6 sm:mb-8">
+                <div class="flex items-start gap-3 sm:gap-4">
                     @if($post->author_avatar)
-                    <img src="{{ $post->author_avatar }}" alt="{{ $post->author_name }}" class="w-16 h-16 rounded-full object-cover flex-shrink-0">
+                    <img src="{{ $post->author_avatar }}" alt="{{ $post->author_name }}" class="w-12 h-12 sm:w-16 sm:h-16 rounded-full object-cover flex-shrink-0">
                     @else
-                    <div class="w-16 h-16 rounded-full bg-brand-600 text-white flex items-center justify-center text-xl font-bold flex-shrink-0">{{ strtoupper(substr($post->author_name, 0, 1)) }}</div>
+                    <div class="w-12 h-12 sm:w-16 sm:h-16 rounded-full bg-brand-600 text-white flex items-center justify-center text-lg sm:text-xl font-bold flex-shrink-0">{{ strtoupper(substr($post->author_name, 0, 1)) }}</div>
                     @endif
                     <div class="flex-1 min-w-0">
                         <div class="flex items-center gap-2 mb-1">
@@ -194,7 +211,7 @@
 
             {{-- Prev/Next Navigation --}}
             @if($prevPost || $nextPost)
-            <div class="grid sm:grid-cols-2 gap-4 mb-8">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4 mb-6 sm:mb-8">
                 @if($prevPost)
                 <a href="/blog/{{ $prevPost->slug }}" class="bg-white rounded-2xl border border-gray-200/60 p-5 hover:shadow-lg transition-shadow group">
                     <span class="text-xs text-gray-400 font-semibold">← Previous Article</span>
@@ -213,19 +230,19 @@
             @endif
 
             {{-- CTA --}}
-            <div class="bg-gradient-to-r from-brand-600 to-indigo-700 rounded-3xl p-8 sm:p-10 text-white text-center shadow-xl mb-12">
-                <h2 class="text-2xl font-bold mb-3 text-white">Optimize Your Web Images Today</h2>
-                <p class="text-indigo-100 mb-6 max-w-lg mx-auto">Compress JPG, PNG &amp; WebP files up to 90% smaller online for free with CompresslyPro.</p>
-                <a href="/#compress" class="inline-flex items-center gap-2 bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold px-8 py-3.5 rounded-2xl shadow-lg transition-all text-base">
+            <div class="bg-gradient-to-r from-brand-600 to-indigo-700 rounded-2xl sm:rounded-3xl p-6 sm:p-10 text-white text-center shadow-xl mb-8 sm:mb-12">
+                <h2 class="text-xl sm:text-2xl font-bold mb-3 text-white">Optimize Your Web Images Today</h2>
+                <p class="text-indigo-100 mb-6 max-w-lg mx-auto text-sm sm:text-base">Compress JPG, PNG &amp; WebP files up to 90% smaller online for free with CompresslyPro.</p>
+                <a href="/#compress" class="inline-flex items-center gap-2 bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold px-6 sm:px-8 py-3 sm:py-3.5 rounded-xl sm:rounded-2xl shadow-lg transition-all text-sm sm:text-base">
                     Compress Images Now &rarr;
                 </a>
             </div>
 
             {{-- Related Articles --}}
             @if($related->isNotEmpty())
-            <div class="mt-12">
-                <h2 class="text-2xl font-extrabold mb-6">Related Articles</h2>
-                <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            <div class="mt-8 sm:mt-12">
+                <h2 class="text-xl sm:text-2xl font-extrabold mb-4 sm:mb-6">Related Articles</h2>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
                     @foreach($related as $relatedPost)
                     <a href="/blog/{{ $relatedPost->slug }}" class="bg-white rounded-2xl border border-gray-200/60 p-5 hover:shadow-lg transition-shadow group">
                         @if($relatedPost->category)
@@ -241,7 +258,7 @@
             @endif
         </div>
 
-        {{-- TOC Sidebar --}}
+        {{-- TOC Sidebar (Desktop) --}}
         @if(!empty($tocItems))
         <aside class="hidden lg:block">
             <div class="sticky top-20">
@@ -265,8 +282,9 @@ document.addEventListener('DOMContentLoaded', function() {
     document.querySelectorAll('article pre').forEach(function(pre) {
         if (pre.querySelector('.copy-btn')) return;
         pre.style.position = 'relative';
+        pre.style.overflowX = 'auto';
         var btn = document.createElement('button');
-        btn.className = 'copy-btn absolute top-3 right-3 px-2.5 py-1.5 rounded-lg bg-slate-700/80 text-white text-xs font-bold opacity-0 hover:opacity-100 transition-opacity';
+        btn.className = 'copy-btn absolute top-2 right-2 px-2 py-1 rounded-lg bg-slate-700/80 text-white text-xs font-bold transition-opacity';
         btn.textContent = 'Copy';
         btn.addEventListener('click', function() {
             var code = pre.querySelector('code');
@@ -277,8 +295,13 @@ document.addEventListener('DOMContentLoaded', function() {
             }
         });
         pre.appendChild(btn);
-        pre.addEventListener('mouseenter', function() { btn.style.opacity = '1'; });
-        pre.addEventListener('mouseleave', function() { btn.style.opacity = '0'; });
+        if (window.matchMedia('(hover: hover)').matches) {
+            btn.style.opacity = '0';
+            pre.addEventListener('mouseenter', function() { btn.style.opacity = '1'; });
+            pre.addEventListener('mouseleave', function() { btn.style.opacity = '0'; });
+        } else {
+            btn.style.opacity = '1';
+        }
     });
 });
 </script>

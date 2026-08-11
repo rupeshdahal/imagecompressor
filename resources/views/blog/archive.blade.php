@@ -28,28 +28,28 @@
     $pageIcon = isset($category) ? '📂' : (isset($topic) ? '🏷️' : '✍️');
     $pageDesc = isset($category) ? ($category->description ?? 'All articles in this category.') : (isset($topic) ? ($topic->description ?? 'All articles with this tag.') : 'All articles by this author.');
 @endphp
-<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
 
     {{-- Header --}}
-    <div class="mb-8">
+    <div class="mb-6 sm:mb-8">
         <a href="/blog" class="inline-flex items-center gap-1 text-sm text-brand-600 hover:text-brand-700 font-medium mb-4 transition-colors">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
             Back to Blog
         </a>
         <div class="flex items-center gap-3 mb-2">
-            <span class="text-3xl">{{ $pageIcon }}</span>
-            <h1 class="text-3xl sm:text-4xl font-extrabold">{{ $pageTitle }}</h1>
+            <span class="text-2xl sm:text-3xl">{{ $pageIcon }}</span>
+            <h1 class="text-2xl sm:text-4xl font-extrabold">{{ $pageTitle }}</h1>
         </div>
-        <p class="text-gray-500">{{ $pageDesc }}</p>
-        <p class="text-sm text-gray-400 mt-2">{{ $posts->total() }} article(s)</p>
+        <p class="text-sm sm:text-base text-gray-500">{{ $pageDesc }}</p>
+        <p class="text-xs sm:text-sm text-gray-400 mt-2">{{ $posts->total() }} article(s)</p>
     </div>
 
-    <div class="grid lg:grid-cols-[1fr_300px] gap-8">
+    <div class="grid lg:grid-cols-[1fr_300px] gap-6 lg:gap-8">
 
         {{-- Main Content --}}
         <div>
             @if($posts->isNotEmpty())
-            <div class="grid sm:grid-cols-2 gap-6">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
                 @foreach($posts as $i => $post)
                 <a href="/blog/{{ $post->slug }}" class="bg-white rounded-2xl border border-gray-200/60 overflow-hidden hover:shadow-lg transition-shadow group flex flex-col">
                     @if($post->featured_image)
@@ -61,12 +61,12 @@
                         <span class="text-4xl">{{ $icons[$i % count($icons)] }}</span>
                     </div>
                     @endif
-                    <div class="p-5 flex-1 flex flex-col">
+                    <div class="p-4 sm:p-5 flex-1 flex flex-col">
                         @if($post->category)
                         <span class="inline-block {{ $badgeColors[$badgeKeys[$i % count($badgeKeys)]] }} text-xs font-semibold px-2.5 py-1 rounded-full mb-2 self-start">{{ $post->category }}</span>
                         @endif
-                        <h3 class="font-bold text-lg mb-2 group-hover:text-brand-600 transition-colors">{{ $post->title }}</h3>
-                        <p class="text-sm text-gray-500 leading-relaxed mb-3 flex-1">{{ Str::limit(strip_tags($post->excerpt ?? $post->content), 120) }}</p>
+                        <h3 class="font-bold text-base sm:text-lg mb-2 group-hover:text-brand-600 transition-colors">{{ $post->title }}</h3>
+                        <p class="text-sm text-gray-500 leading-relaxed mb-3 flex-1 line-clamp-3">{{ Str::limit(strip_tags($post->excerpt ?? $post->content), 120) }}</p>
                         <div class="flex items-center justify-between text-xs text-gray-400 mt-auto">
                             <span>📅 {{ $post->published_at ? $post->published_at->format('M j, Y') : $post->created_at->format('M j, Y') }}</span>
                             <span>📖 {{ $post->reading_time ?? 5 }} min</span>
@@ -77,7 +77,7 @@
             </div>
 
             {{-- Pagination --}}
-            <div class="mt-10">
+            <div class="mt-8 sm:mt-10">
                 {{ $posts->withQueryString()->links('pagination::tailwind') }}
             </div>
             @else

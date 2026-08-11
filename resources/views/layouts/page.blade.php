@@ -109,9 +109,18 @@
         .prose a { color: #6366f1; text-decoration: underline; }
         .prose strong { color: #1f2937; }
         .prose blockquote { border-left: 4px solid #c7d2fe; padding-left: 1rem; margin: 1.5rem 0; font-style: italic; color: #6b7280; }
-        .prose table { width: 100%; border-collapse: collapse; margin: 1.5rem 0; }
+        .prose table { width: 100%; border-collapse: collapse; margin: 1.5rem 0; display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; }
         .prose th, .prose td { padding: 0.75rem 1rem; border: 1px solid #e5e7eb; text-align: left; }
         .prose th { background: #f9fafb; font-weight: 600; color: #111827; }
+        .prose pre { overflow-x: auto; padding: 1rem; border-radius: 0.5rem; font-size: 0.875rem; }
+        .prose img { max-width: 100%; height: auto; border-radius: 0.5rem; }
+        @media (max-width: 640px) {
+            .prose { font-size: 0.95rem; }
+            .prose pre { padding: 0.75rem; font-size: 0.8rem; }
+            .prose h2 { font-size: 1.2rem; }
+            .prose h3 { font-size: 1.05rem; }
+            .prose p, .prose li { line-height: 1.7; }
+        }
     </style>
 
     {{-- Alpine.js --}}
