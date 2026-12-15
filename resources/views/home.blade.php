@@ -23,6 +23,8 @@
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
     <meta name="author" content="CompresslyPro">
     <link rel="canonical" href="{{ url('/') }}">
+    <link rel="sitemap" type="application/xml" href="{{ url('/sitemap.xml') }}">
+    <link rel="alternate" type="text/plain" href="{{ url('/llms.txt') }}" title="LLM-readable site guide">
 
     {{-- Additional SEO --}}
     <meta name="application-name" content="CompresslyPro">
@@ -78,369 +80,8 @@
     <meta name="baidu-site-verification" content="{{ config('services.baidu_site_verification') }}" />
     @endif
 
-    {{-- Schema Markup — raw block prevents Blade parsing @context/@type --}}
-    @verbatim
-    <script type="application/ld+json">
-    {
-        "@context": "https://schema.org",
-        "@type": ["WebApplication", "SoftwareApplication"],
-        "name": "CompresslyPro",
-        "alternateName": ["CompresslyPro Image Tools", "Free Image Compressor Online"],
-        "description": "Free online image tools: compress JPG, PNG, WebP up to 90% smaller, convert formats, resize images, add watermarks, batch compress, and convert images to/from PDF. No signup required. Privacy-first.",
-        "image": [
-            "https://compresslypro.com/og-image.png"
-        ],
-        "url": "https://compresslypro.com",
-        "applicationCategory": "MultimediaApplication",
-        "applicationSubCategory": "Image Editing",
-        "operatingSystem": "All",
-        "browserRequirements": "Requires JavaScript. Requires HTML5.",
-        "softwareVersion": "2.0",
-        "datePublished": "2024-01-01",
-        "dateModified": "2026-04-15",
-        "inLanguage": "en",
-        "isAccessibleForFree": true,
-        "offers": {
-            "@type": "Offer",
-            "price": "0",
-            "priceCurrency": "USD",
-            "availability": "https://schema.org/InStock",
-            "priceValidUntil": "2030-12-31"
-        },
-        "creator": {
-            "@type": "Organization",
-            "name": "CompresslyPro",
-            "url": "https://compresslypro.com"
-        },
-        "featureList": [
-            "Compress JPG/JPEG images online free",
-            "Compress PNG images online free",
-            "Compress WebP images online free",
-            "Compress GIF images online free",
-            "Convert image formats (JPG, PNG, WebP)",
-            "Resize images — percentage, max width, max height, exact dimensions",
-            "Batch compress up to 20 images and download as ZIP",
-            "Add text watermark to images with custom position and opacity",
-            "Compress images from URL",
-            "Convert images to PDF (A4, A3, Letter, Legal)",
-            "Convert PDF to image (JPG, PNG, WebP)",
-            "Adjustable quality control (10-90%)",
-            "Before/after visual comparison slider",
-            "Copy compressed image to clipboard",
-            "No signup or registration required",
-            "Free unlimited image compressions",
-            "Fast processing under 5 seconds",
-            "Private — images never leave your device",
-            "Drag and drop image upload",
-            "Paste from clipboard support",
-            "Up to 20MB file size support",
-            "Mobile-friendly and fully responsive"
-        ],
-        "screenshot": [
-            "https://compresslypro.com/og-image.png"
-        ],
-        "potentialAction": {
-            "@type": "UseAction",
-            "target": {
-                "@type": "EntryPoint",
-                "urlTemplate": "https://compresslypro.com",
-                "actionPlatform": [
-                    "https://schema.org/DesktopWebPlatform",
-                    "https://schema.org/MobileWebPlatform",
-                    "https://schema.org/IOSPlatform",
-                    "https://schema.org/AndroidPlatform"
-                ]
-            }
-        },
-        "aggregateRating": {
-            "@type": "AggregateRating",
-            "ratingValue": "4.8",
-            "ratingCount": "4200",
-            "reviewCount": "4200",
-            "bestRating": "5",
-            "worstRating": "1"
-        }
-    }
-    </script>
-    <script type="application/ld+json">
-    {
-        "@context": "https://schema.org",
-        "@type": "ItemList",
-        "name": "Free Online Image Tools by CompresslyPro",
-        "description": "7 free online image processing tools — no signup required",
-        "numberOfItems": 7,
-        "itemListElement": [
-            {
-                "@type": "ListItem",
-                "position": 1,
-                "name": "Free Image Compressor Online",
-                "url": "https://compresslypro.com/compress",
-                "description": "Compress JPG, PNG, WebP and GIF images up to 90% smaller online for free. Adjustable quality with before/after comparison."
-            },
-            {
-                "@type": "ListItem",
-                "position": 2,
-                "name": "Image Format Converter",
-                "url": "https://compresslypro.com/convert",
-                "description": "Convert images between JPG, PNG and WebP formats online free. High quality conversion."
-            },
-            {
-                "@type": "ListItem",
-                "position": 3,
-                "name": "Batch Image Compressor",
-                "url": "https://compresslypro.com/batch-compress",
-                "description": "Compress up to 20 images at once and download all results as a single ZIP file."
-            },
-            {
-                "@type": "ListItem",
-                "position": 4,
-                "name": "Image Resizer Online Free",
-                "url": "https://compresslypro.com/resize",
-                "description": "Resize images by percentage, max width, max height, or exact pixel dimensions. Aspect ratio preserved."
-            },
-            {
-                "@type": "ListItem",
-                "position": 5,
-                "name": "Add Watermark to Image Free",
-                "url": "https://compresslypro.com/watermark",
-                "description": "Add custom text watermarks to images with adjustable position, opacity and font size."
-            },
-            {
-                "@type": "ListItem",
-                "position": 6,
-                "name": "Image to PDF Converter Free",
-                "url": "https://compresslypro.com/image-to-pdf",
-                "description": "Convert JPG, PNG or WebP images to PDF in A4, A3, Letter or Legal size. Free, no signup."
-            },
-            {
-                "@type": "ListItem",
-                "position": 7,
-                "name": "PDF to Image Converter",
-                "url": "https://compresslypro.com/pdf-to-image",
-                "description": "Extract PDF pages as JPG, PNG or WebP images online free."
-            }
-        ]
-    }
-    </script>
-    <script type="application/ld+json">
-    {
-        "@context": "https://schema.org",
-        "@type": "BreadcrumbList",
-        "itemListElement": [
-            {
-                "@type": "ListItem",
-                "position": 1,
-                "name": "Home",
-                "item": "https://compresslypro.com"
-            },
-            {
-                "@type": "ListItem",
-                "position": 2,
-                "name": "Image Compressor",
-                "item": "https://compresslypro.com/#compress"
-            },
-            {
-                "@type": "ListItem",
-                "position": 3,
-                "name": "Image Converter",
-                "item": "https://compresslypro.com/#convert"
-            },
-            {
-                "@type": "ListItem",
-                "position": 4,
-                "name": "Image Resizer",
-                "item": "https://compresslypro.com/#resize"
-            }
-        ]
-    }
-    </script>
-    <script type="application/ld+json">
-    {
-        "@context": "https://schema.org",
-        "@type": "HowTo",
-        "name": "How to Use CompresslyPro Image Tools",
-        "description": "Step-by-step guide to compress, convert, resize or process your images using our free online tools",
-        "totalTime": "PT2M",
-        "step": [
-            {
-                "@type": "HowToStep",
-                "position": 1,
-                "name": "Choose a Tool",
-                "text": "Select the tool you need — Compress, Convert, Batch, Resize, Watermark, Image-to-PDF, or PDF-to-Image — from the tabs at the top.",
-                "image": "https://compresslypro.com/og-image.png"
-            },
-            {
-                "@type": "HowToStep",
-                "position": 2,
-                "name": "Upload Your Image",
-                "text": "Drag and drop your image, click to browse files, or paste from clipboard (Ctrl+V / Cmd+V). Supports JPG, PNG, WebP, GIF up to 20MB.",
-                "image": "https://compresslypro.com/og-image.png"
-            },
-            {
-                "@type": "HowToStep",
-                "position": 3,
-                "name": "Adjust Settings",
-                "text": "Choose compression quality (10–90%), target format, resize dimensions, watermark text, PDF page size, or other tool-specific options.",
-                "image": "https://compresslypro.com/og-image.png"
-            },
-            {
-                "@type": "HowToStep",
-                "position": 4,
-                "name": "Download Result",
-                "text": "Click the Download button to save your processed image. For batch jobs, download all files as a single ZIP archive.",
-                "image": "https://compresslypro.com/og-image.png"
-            }
-        ]
-    }
-    </script>
-    <script type="application/ld+json">
-    {
-        "@context": "https://schema.org",
-        "@type": "FAQPage",
-        "mainEntity": [
-            {
-                "@type": "Question",
-                "name": "Is CompresslyPro free to use?",
-                "acceptedAnswer": {
-                    "@type": "Answer",
-                    "text": "Yes, all tools on CompresslyPro are 100% free with no signup required. No watermarks, no hidden fees, no limits on usage."
-                }
-            },
-            {
-                "@type": "Question",
-                "name": "How do I compress an image online for free?",
-                "acceptedAnswer": {
-                    "@type": "Answer",
-                    "text": "To compress an image online free: 1) Go to CompresslyPro.com, 2) Drag & drop your JPG, PNG or WebP image, 3) Adjust quality slider (50% recommended for best balance), 4) Click Download. Your image will be compressed up to 90% smaller with minimal quality loss."
-                }
-            },
-            {
-                "@type": "Question",
-                "name": "How can I compress an image without losing quality?",
-                "acceptedAnswer": {
-                    "@type": "Answer",
-                    "text": "Use our smart compression algorithm at 70-80% quality setting. This reduces file size by 50-70% while keeping the image visually identical to the original. Use our before/after slider to verify quality before downloading."
-                }
-            },
-            {
-                "@type": "Question",
-                "name": "How do I reduce image file size for email?",
-                "acceptedAnswer": {
-                    "@type": "Answer",
-                    "text": "To compress an image for email: upload it to CompresslyPro, set quality to 60-70%, and download. Most email attachments should be under 1MB. Our tool can reduce a 5MB photo to under 500KB while keeping it looking great."
-                }
-            },
-            {
-                "@type": "Question",
-                "name": "What image formats are supported?",
-                "acceptedAnswer": {
-                    "@type": "Answer",
-                    "text": "We support JPG/JPEG, PNG, WebP, and GIF for compression, conversion and resizing. PDF is supported for image-to-PDF and PDF-to-image conversion. Max file size is 20MB per file."
-                }
-            },
-            {
-                "@type": "Question",
-                "name": "Can I convert JPG to PDF online free?",
-                "acceptedAnswer": {
-                    "@type": "Answer",
-                    "text": "Yes! Click the 'More Tools' menu, then select 'Image → PDF'. Upload your JPG, PNG or WebP image, choose page size (A4, A3, Letter, Legal) and orientation (portrait or landscape), then click Convert. No signup needed."
-                }
-            },
-            {
-                "@type": "Question",
-                "name": "Can I resize images online for free?",
-                "acceptedAnswer": {
-                    "@type": "Answer",
-                    "text": "Yes! Use the Resize tab to resize images by percentage, max width, max height, or exact pixel dimensions. Aspect ratio is preserved automatically unless you choose exact dimensions."
-                }
-            },
-            {
-                "@type": "Question",
-                "name": "How do I compress multiple images at once?",
-                "acceptedAnswer": {
-                    "@type": "Answer",
-                    "text": "Use the Batch tab to upload up to 20 images at once. They are all compressed in parallel and you can download them all as a single ZIP file with one click."
-                }
-            },
-            {
-                "@type": "Question",
-                "name": "How do I add a watermark to an image?",
-                "acceptedAnswer": {
-                    "@type": "Answer",
-                    "text": "Use the Watermark tool in the More Tools menu. Enter your watermark text, choose position (center, top-left, top-right, bottom-left, bottom-right) and adjust opacity, then download the watermarked image."
-                }
-            },
-            {
-                "@type": "Question",
-                "name": "Are my images stored on the server?",
-                "acceptedAnswer": {
-                    "@type": "Answer",
-                    "text": "Images are processed entirely in your browser and are never uploaded to our servers, so nothing is stored, shared, sold or analyzed."
-                }
-            },
-            {
-                "@type": "Question",
-                "name": "What is the best free image compressor online?",
-                "acceptedAnswer": {
-                    "@type": "Answer",
-                    "text": "CompresslyPro is a top-rated free online image compressor that supports JPG, PNG, WebP and GIF. It offers up to 90% size reduction, real-time before/after comparison, batch compression, and 7 total image processing tools — all free with no signup."
-                }
-            },
-            {
-                "@type": "Question",
-                "name": "Can I compress an image to a specific size like 100KB or 200KB?",
-                "acceptedAnswer": {
-                    "@type": "Answer",
-                    "text": "Yes — adjust the quality slider to control output size. Start at 60% quality for typical photos: this usually produces files between 100-300KB depending on image complexity. The result shows exact file size before you download."
-                }
-            }
-        ]
-    }
-    </script>
-    <script type="application/ld+json">
-    {
-        "@context": "https://schema.org",
-        "@type": "Organization",
-        "name": "CompresslyPro",
-        "alternateName": "compresslypro.com",
-        "url": "https://compresslypro.com",
-        "logo": {
-            "@type": "ImageObject",
-            "url": "https://compresslypro.com/logo.png",
-            "width": 512,
-            "height": 512
-        },
-        "description": "Free online image tools — compress, convert, resize, watermark, batch compress, and convert between image and PDF formats. No signup required.",
-        "sameAs": [
-            "https://twitter.com/compresslypro"
-        ],
-        "contactPoint": {
-            "@type": "ContactPoint",
-            "contactType": "customer support",
-            "availableLanguage": "English"
-        }
-    }
-    </script>
-    <script type="application/ld+json">
-    {
-        "@context": "https://schema.org",
-        "@type": "WebSite",
-        "name": "CompresslyPro",
-        "alternateName": ["Free Image Compressor Online", "compresslypro.com"],
-        "url": "https://compresslypro.com",
-        "description": "Free online image tools — compress JPG/PNG/WebP up to 90% smaller, convert formats, resize, watermark, batch compress, image to PDF and PDF to image.",
-        "inLanguage": "en",
-        "potentialAction": {
-            "@type": "SearchAction",
-            "target": {
-                "@type": "EntryPoint",
-                "urlTemplate": "https://compresslypro.com/?q={search_term_string}"
-            },
-            "query-input": "required name=search_term_string"
-        }
-    }
-    </script>
-    @endverbatim
+    {{-- Structured data (generated from config/seo_home.php and config/seo_tools.php) --}}
+    @include('partials.seo.home-schema')
 
     {{-- Tailwind CSS CDN --}}
     <link rel="preconnect" href="https://cdn.tailwindcss.com">
@@ -795,10 +436,10 @@
     <section class="bg-white border-y border-gray-200/60 py-10 mt-4" aria-label="Statistics"
              x-data="{
                 counters: [
-                    { label: 'Images Processed', suffix: 'M+', target: 4.2, current: 0, decimals: 1 },
-                    { label: 'Max Size Reduction', suffix: '%', target: 90, current: 0, decimals: 0 },
-                    { label: 'Powerful Tools', suffix: '', target: 7, current: 0, decimals: 0 },
-                    { label: 'Free · No Signup', suffix: '%', target: 100, current: 0, decimals: 0 },
+                    { label: 'Free Tools', suffix: '', target: 11, current: 0, decimals: 0 },
+                    { label: 'Files per Batch', suffix: '', target: 100, current: 0, decimals: 0 },
+                    { label: 'Max MB per File', suffix: '', target: 100, current: 0, decimals: 0 },
+                    { label: 'Files Uploaded', suffix: '', target: 0, current: 0, decimals: 0 },
                 ],
                 started: false,
                 startCounters() {
@@ -825,9 +466,9 @@
                 </template>
             </div>
             <p class="text-center text-xs text-gray-400 mt-5 font-medium">
-                ⭐ Rated <strong class="text-gray-600">4.8/5</strong> by over 4,200 users &nbsp;·&nbsp;
                 🔒 Images never leave your device &nbsp;·&nbsp;
-                🌍 Used in <strong class="text-gray-600">180+ countries</strong>
+                ⚡ No signup &nbsp;·&nbsp;
+                🆓 Free, no limits
             </p>
         </div>
     </section>
@@ -848,7 +489,7 @@
                     <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5"/></svg>
                 </div>
                 <span class="inline-block bg-brand-100 text-brand-700 text-xs font-bold px-2.5 py-1 rounded-full mb-3">Step 1</span>
-                <h3 class="font-bold text-lg mb-2">Choose a Tool &amp; Upload</h3>
+                <h3 class="font-bold text-lg mb-2">Choose a Tool &amp; Add Files</h3>
                 <p class="text-sm text-gray-500 leading-relaxed">Select Compress, Convert, Resize, Batch, Watermark, or PDF from the tabs. Drag &amp; drop, browse, or paste with <kbd class="text-xs bg-gray-100 border border-gray-200 rounded px-1.5 py-0.5">Ctrl+V</kbd>.</p>
             </div>
 
@@ -870,47 +511,6 @@
                 <span class="inline-block bg-accent-100 text-accent-700 text-xs font-bold px-2.5 py-1 rounded-full mb-3">Step 3</span>
                 <h3 class="font-bold text-lg mb-2">Download Result</h3>
                 <p class="text-sm text-gray-500 leading-relaxed">Click Download to save your processed image. For batch jobs, download all results as a single ZIP. See stats instantly.</p>
-            </div>
-        </div>
-    </section>
-
-    {{-- Testimonials Section --}}
-    <section class="bg-gradient-to-b from-brand-50/60 to-white py-16" aria-labelledby="testimonials-title">
-        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center mb-10">
-                <div class="inline-flex items-center gap-1.5 bg-yellow-50 text-yellow-700 text-sm font-semibold px-4 py-1.5 rounded-full mb-4 border border-yellow-200">
-                    <svg class="w-4 h-4 text-yellow-500" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
-                    Rated 4.8/5 · 4,200+ reviews
-                </div>
-                <h2 id="testimonials-title" class="text-3xl sm:text-4xl font-extrabold mb-3">What People Are Saying</h2>
-                <p class="text-gray-500 max-w-lg mx-auto">Real users. Real results.</p>
-            </div>
-            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
-                @php $testimonials = [
-                    ['name' => 'Sarah K.', 'role' => 'Web Designer', 'rating' => 5, 'title' => 'Best free image compressor', 'text' => 'Best free image compressor I\'ve found. Batch compression with ZIP download is a game changer for my workflow. Way better than TinyPNG for my needs.', 'date' => '2026-02-14'],
-                    ['name' => 'Marcus T.', 'role' => 'Blogger', 'rating' => 5, 'title' => 'Excellent compression quality', 'text' => 'Compressed a 4MB PNG screenshot down to 600KB with zero visible quality loss. The before/after slider is really helpful. No signup needed — perfect.', 'date' => '2026-01-28'],
-                    ['name' => 'Priya M.', 'role' => 'Photographer', 'rating' => 5, 'title' => 'Professional watermark tool', 'text' => 'The watermark tile mode looks professional — font options, rotation and opacity control make it just as good as paid tools. Highly recommend!', 'date' => '2026-02-22'],
-                    ['name' => 'James W.', 'role' => 'Developer', 'rating' => 5, 'title' => 'Improved PageSpeed score', 'text' => 'Improved my Google PageSpeed score from 62 to 94 using the batch compressor. Compress 15 images at once and download as ZIP. Brilliant tool.', 'date' => '2026-02-10'],
-                ]; @endphp
-                @foreach($testimonials as $t)
-                <div class="bg-white rounded-2xl border border-gray-200/60 p-5 shadow-sm hover:shadow-lg transition-shadow">
-                    <div class="flex items-center gap-0.5 mb-3">
-                        @for($s=0; $s<$t['rating']; $s++)
-                        <svg class="w-4 h-4 text-yellow-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
-                        @endfor
-                    </div>
-                    <p class="text-sm text-gray-600 leading-relaxed mb-4">"{{ $t['text'] }}"</p>
-                    <div class="flex items-center gap-2.5">
-                        <div class="w-8 h-8 bg-gradient-to-br from-brand-400 to-brand-600 rounded-full flex items-center justify-center text-white text-xs font-bold flex-shrink-0">
-                            {{ strtoupper(substr($t['name'], 0, 1)) }}
-                        </div>
-                        <div>
-                            <p class="text-sm font-semibold text-gray-800">{{ $t['name'] }}</p>
-                            <p class="text-xs text-gray-400">{{ $t['role'] }}</p>
-                        </div>
-                    </div>
-                </div>
-                @endforeach
             </div>
         </div>
     </section>
@@ -944,7 +544,7 @@
                     <svg class="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 9.776c.112-.017.227-.026.344-.026h15.812c.117 0 .232.009.344.026m-16.5 0a2.25 2.25 0 00-1.883 2.542l.857 6a2.25 2.25 0 002.227 1.932H19.05a2.25 2.25 0 002.227-1.932l.857-6a2.25 2.25 0 00-1.883-2.542m-16.5 0V6A2.25 2.25 0 016 3.75h3.879a1.5 1.5 0 011.06.44l2.122 2.12a1.5 1.5 0 001.06.44H18A2.25 2.25 0 0120.25 9v.776"/></svg>
                 </div>
                 <h3 class="font-bold text-lg mb-2">Batch Compressor</h3>
-                <p class="text-sm text-gray-500 leading-relaxed">Upload up to 20 images at once. Compress all in parallel and download a single ZIP with one click.</p>
+                <p class="text-sm text-gray-500 leading-relaxed">Add up to 100 images at once. They compress in parallel on your device and download as a single ZIP.</p>
             </div>
             {{-- Tool 4 — Resize --}}
             <div class="bg-white rounded-2xl border border-gray-200/60 p-6 hover:shadow-lg transition-shadow group">
@@ -1020,7 +620,7 @@
             <div class="bg-gradient-to-br from-blue-50 to-white rounded-2xl border border-blue-100 p-6">
                 <div class="text-2xl mb-3">📦</div>
                 <h3 class="font-bold text-base mb-2">Bulk Compress Images for Blog</h3>
-                <p class="text-sm text-gray-500 leading-relaxed">Bloggers and developers: batch compress 20 images at once and download a ZIP file. Perfect for WordPress, Shopify, or any CMS image optimisation workflow.</p>
+                <p class="text-sm text-gray-500 leading-relaxed">Bloggers and developers: batch compress up to 100 images at once and download a ZIP file. Perfect for WordPress, Shopify, or any CMS image optimisation workflow.</p>
             </div>
         </div>
     </section>
@@ -1062,21 +662,21 @@
                 </div>
                 <div class="bg-gray-50 rounded-2xl p-5 border border-gray-200/60">
                     <div class="flex items-center gap-2 mb-2"><span class="text-lg font-bold">📦</span><h3 class="font-bold">ZIP Archives</h3></div>
-                    <p class="text-sm text-gray-500">Batch compress up to 20 images and download all results in a single ZIP archive.</p>
+                    <p class="text-sm text-gray-500">Batch compress up to 100 images and download all results in a single ZIP archive.</p>
                 </div>
             </div>
         </div>
     </section>
 
-    {{-- Competitor Comparison Table --}}
+    {{-- Feature overview table --}}
     <section class="bg-white border-y border-gray-200/60 py-16" aria-labelledby="compare-title">
         <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center mb-10">
-                <h2 id="compare-title" class="text-3xl sm:text-4xl font-extrabold mb-3">How We Compare</h2>
-                <p class="text-gray-500 max-w-xl mx-auto">CompresslyPro vs TinyPNG, Squoosh &amp; iLoveIMG — see why 4M+ users choose us</p>
+                <h2 id="compare-title" class="text-3xl sm:text-4xl font-extrabold mb-3">What You Get, Free</h2>
+                <p class="text-gray-500 max-w-xl mx-auto">Every CompresslyPro feature at a glance — all running privately in your browser</p>
             </div>
             <div class="overflow-x-auto -mx-4 sm:mx-0">
-                <table class="w-full min-w-[640px] text-sm" aria-label="Feature comparison table">
+                <table class="w-full min-w-[320px] text-sm" aria-label="Feature comparison table">
                     <thead>
                         <tr class="border-b-2 border-gray-200">
                             <th class="text-left py-3 px-4 font-semibold text-gray-600 w-48">Feature</th>
@@ -1086,27 +686,25 @@
                                     <span class="text-[10px] font-medium text-brand-500 bg-brand-100 px-2 py-0.5 rounded-full">Recommended</span>
                                 </div>
                             </th>
-                            <th class="py-3 px-4 text-gray-500 font-semibold text-center">TinyPNG</th>
-                            <th class="py-3 px-4 text-gray-500 font-semibold text-center">Squoosh</th>
-                            <th class="py-3 px-4 text-gray-500 font-semibold text-center">iLoveIMG</th>
                         </tr>
                     </thead>
                     <tbody>
                         @php $rows = [
-                            ['Free to use', true, true, true, 'Limited'],
-                            ['No signup required', true, true, true, false],
-                            ['Compress JPG/PNG/WebP', true, true, true, true],
-                            ['Batch compress (up to 20)', true, 'Up to 20', false, 'Up to 10'],
-                            ['Download as ZIP', true, false, false, true],
-                            ['Before/after slider', true, false, true, false],
-                            ['Image format converter', true, false, true, true],
-                            ['Image resizer', true, false, false, true],
-                            ['Add watermark', true, false, false, true],
-                            ['Image → PDF', true, false, false, true],
-                            ['PDF → Image', true, false, false, true],
-                            ['Compress from URL', true, false, false, false],
-                            ['Max file size', '20MB', '5MB', '—', '30MB'],
-                            ['Privacy: auto-delete files', '30 min', 'Unknown', 'Client-side', 'Unknown'],
+                            ['Free to use', true],
+                            ['No signup required', true],
+                            ['Compress JPG, PNG, WebP, AVIF, GIF', true],
+                            ['Target file size in KB', true],
+                            ['Batch compress (up to 100 files)', true],
+                            ['Download as ZIP', true],
+                            ['Live preview and before/after slider', true],
+                            ['Format converter (JPG, PNG, WebP, AVIF)', true],
+                            ['Resize, crop, rotate and adjust', true],
+                            ['Text and logo watermark', true],
+                            ['Image → PDF', true],
+                            ['PDF → Image', true],
+                            ['Compress from URL', true],
+                            ['Max file size', '100 MB'],
+                            ['Files uploaded to a server', 'Never'],
                         ]; @endphp
                         @foreach($rows as $ri => $row)
                         <tr class="{{ $ri % 2 === 0 ? 'bg-gray-50/50' : 'bg-white' }} border-b border-gray-100 last:border-0">
@@ -1131,8 +729,7 @@
                     </tbody>
                 </table>
             </div>
-            <p class="text-center text-xs text-gray-400 mt-4">Data based on publicly available feature lists as of March 2026. Always verify with original sources.</p>
-        </div>
+                    </div>
     </section>
 
     {{-- Tips & Tricks / Educational Content --}}
@@ -1193,24 +790,7 @@
             <p class="text-gray-500">Everything you need to know about our free image tools</p>
         </div>
         <div class="space-y-3">
-            @php
-                $faqs = [
-                    ['Is CompresslyPro free?', 'Yes, all 7 tools on CompresslyPro are 100% free. No hidden charges, no signup required, and no watermarks on your images. Use it as many times as you want.'],
-                    ['How do I compress an image online for free?', 'Simply drag & drop your JPG, PNG, WebP or GIF image onto the Compress tab, adjust the quality slider (50–70% recommended for best balance of size vs quality), then click Download. Your image will be compressed up to 90% smaller instantly.'],
-                    ['How can I compress an image without losing quality?', 'Set the quality slider to 70–80%. Our smart compression algorithm reduces file size by 50–70% while keeping the image visually identical. Use the before/after comparison slider to verify quality before downloading.'],
-                    ['How do I reduce image size for email attachments?', 'Upload your photo to the Compress tab and set quality to 60–70%. This typically reduces a 3–5MB photo to under 500KB — well within email attachment limits — while still looking great on screen.'],
-                    ['What image formats are supported?', 'We support JPG/JPEG, PNG, WebP, and GIF for compression, resizing and conversion. PDF is supported for image-to-PDF and PDF-to-image conversions. Max file size is 20MB per file.'],
-                    ['Can I convert JPG to PDF online free?', 'Yes! Click the More Tools menu, select Image → PDF, upload your JPG/PNG/WebP, choose page size (A4, A3, Letter, Legal) and orientation (portrait or landscape), then click Convert. No signup needed.'],
-                    ['Does compression reduce image quality?', 'Our smart algorithm minimises quality loss. At balanced settings (50–70%), the difference is virtually imperceptible to the naked eye. Use the real-time before/after slider to compare results before downloading.'],
-                    ['Can I resize images online?', 'Yes! Use the Resize tab to resize by percentage, max width, max height, or exact pixel dimensions. Aspect ratio is preserved by default, so your images never look stretched.'],
-                    ['How do I compress multiple images at once?', 'Use the Batch tab to upload up to 20 images at once. They are all compressed in parallel and you can download a single ZIP file with all results in one click.'],
-                    ['Can I compress an image to a specific size like 100KB or 200KB?', 'Adjust the quality slider to control output file size. Start at 60% for typical photos (usually 100–300KB). The result shows the exact compressed size before you download.'],
-                    ['How do I add a watermark?', 'Use the Watermark tool in the More Tools menu. Enter your watermark text, choose position (center or any corner) and set opacity. Download the protected image instantly — no signup required.'],
-                    ['What is the best free image compressor online?', 'CompresslyPro is one of the top-rated free online image compressors. It supports JPG, PNG, WebP and GIF, offers up to 90% compression, includes a real-time before/after comparison, and provides 7 total tools — all free with no account needed.'],
-                    ['Can I compress an image from a URL?', 'Yes! Use the "Compress from URL" tool in More Tools (or at /compress-from-url). Paste a public image link and your browser fetches and compresses it locally. If the site blocks cross-origin downloads, save the image and drop it into the tool instead.'],
-                    ['Are my images stored on the server?', 'No. Every tool runs in your browser, so your images and PDFs are never uploaded to or stored on our servers.'],
-                ];
-            @endphp
+            @php($faqs = config('seo_home.faqs'))
 
             @foreach ($faqs as $i => $faq)
                 <div class="bg-white rounded-2xl border border-gray-200/60 overflow-hidden transition-shadow hover:shadow-md">
@@ -1272,13 +852,6 @@
                     <p class="text-indigo-300/60 text-xs leading-relaxed max-w-xs mb-4">
                         Free online image tools: compress, convert, resize, watermark, batch compress, image-to-PDF and PDF-to-image. No signup, no watermarks, privacy-first.
                     </p>
-                    {{-- Star rating --}}
-                    <div class="flex items-center gap-1.5">
-                        <div class="flex items-center gap-0.5">
-                            @for($i=0;$i<5;$i++)<svg class="w-3.5 h-3.5 text-yellow-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>@endfor
-                        </div>
-                        <span class="text-xs text-indigo-300/70">4.8/5 · 4,200+ reviews</span>
-                    </div>
                 </div>
 
                 {{-- Compress Tools --}}
@@ -1336,7 +909,7 @@
                         </div>
                         <div class="flex items-center gap-2">
                             <svg class="w-3.5 h-3.5 text-accent-400 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064"/></svg>
-                            <span>Used in 180+ countries</span>
+                            <span>Runs privately in your browser</span>
                         </div>
                     </div>
                 </div>
@@ -1350,7 +923,7 @@
                     <span class="w-1 h-1 bg-indigo-600 rounded-full"></span>
                     <a href="/terms" class="hover:text-white transition-colors">Terms of Service</a>
                     <span class="w-1 h-1 bg-indigo-600 rounded-full"></span>
-                    <span>Max 20MB per file</span>
+                    <span>Up to 100 MB per file</span>
                     <span class="w-1 h-1 bg-indigo-600 rounded-full"></span>
                     <a href="/sitemap" class="hover:text-white transition-colors">Sitemap</a>
                     <span class="w-1 h-1 bg-indigo-600 rounded-full"></span>
