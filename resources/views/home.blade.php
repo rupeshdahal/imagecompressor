@@ -1864,26 +1864,47 @@
                     }
 
                     try {
-                        // Finalize: server assembles each uploaded ID and compresses it
-                        const body = new URLSearchParams();
-                        body.append('quality', this.bquality);
-                        valid.forEach((m, i) => {
-                            body.append(`files[${i}][upload_id]`,     m.upload_id);
-                            body.append(`files[${i}][total_chunks]`,  m.total_chunks);
-                            body.append(`files[${i}][original_name]`, m.original_name);
-                        });
-                        const res = await fetch(window.__cp.btchf, {
-                            method: 'POST',
-                            headers: {
-                                'X-CSRF-TOKEN': csrf,
-                                'Content-Type': 'application/x-www-form-urlencoded',
-                            },
-                            body: body.toString(),
-                        });
-                        const data = await res.json();
-                        if (!res.ok) throw new Error(data.message || 'Batch compression failed.');
+                        // Finalize ONE file per request: each gets its own memory budget and a
+                        // failure on one image can't take the whole batch down.
+                        const batchId = (crypto.randomUUID ? crypto.randomUUID() : null);
+                        const all = { success: true, batch_id: batchId, results: [], filenames: [] };
+                        for (let i = 0; i < valid.length; i++) {
+                            const m = valid[i];
+                            this.bCurrentFile = 'Compressing ' + m.original_name;
+                            const body = new URLSearchParams();
+                            body.append('quality', this.bquality);
+                            if (batchId) body.append('batch_id', batchId);
+                            body.append('files[0][upload_id]',     m.upload_id);
+                            body.append('files[0][total_chunks]',  m.total_chunks);
+                            body.append('files[0][original_name]', m.original_name);
+                            let r;
+                            try {
+                                const res = await fetch(window.__cp.btchf, {
+                                    method: 'POST',
+                                    headers: { 'X-CSRF-TOKEN': csrf, 'Accept': 'application/json', 'Content-Type': 'application/x-www-form-urlencoded' },
+                                    body: body.toString(),
+                                });
+                                const text = await res.text();
+                                let data = null;
+                                try { data = JSON.parse(text); } catch (_) { /* server returned HTML */ }
+                                if (!data) throw new Error(res.status === 419 ? 'Session expired — refresh the page.' : 'Server error (' + res.status + ').');
+                                if (!res.ok) throw new Error(data.message || 'Compression failed.');
+                                r = data.results && data.results[0] ? data.results[0] : { success: false, original_name: m.original_name, message: 'No result.' };
+                                if (!all.batch_id && data.batch_id) all.batch_id = data.batch_id;
+                            } catch (err) {
+                                r = { success: false, original_name: m.original_name, message: err.message || 'Processing failed.' };
+                            }
+                            all.results.push(r);
+                            if (r.success) all.filenames.push(r.filename);
+                            this.buploadProgress = 90 + Math.round(((i + 1) / valid.length) * 10);
+                        }
+                        // include files whose upload failed locally
+                        manifests.filter(m => m._failed).forEach(m => all.results.push({ success: false, original_name: m.original_name, message: 'Upload failed.' }));
+                        all.total = all.results.length;
+                        all.succeeded = all.results.filter(r => r.success).length;
+                        all.failed = all.total - all.succeeded;
                         this.buploadProgress = 100;
-                        this.bresults = data;
+                        this.bresults = all;
                         this.bstate = 'result';
                     } catch (err) {
                         this.berrorMessage = err.message || 'An error occurred.';
