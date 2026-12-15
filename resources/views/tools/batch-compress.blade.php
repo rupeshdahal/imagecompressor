@@ -1,12 +1,12 @@
 @extends('layouts.page')
 
-@section('title', 'Batch Image Compressor — Compress Multiple Images at Once, Download as ZIP | CompresslyPro')
-@section('description', 'Free batch image compressor. Compress up to 100 JPG, PNG, WebP images at once in your browser — no upload — and download all files as a single ZIP. Bulk image compression online — no signup required.')
+@section('title', config('seo_tools.batch.title'))
+@section('description', config('seo_tools.batch.meta'))
 @section('keywords', 'batch image compressor, compress multiple images at once, bulk image compression, batch compress images, batch image optimizer, compress multiple photos free, bulk photo compressor, batch resize images, compress images bulk download zip, multiple image compressor online')
 @section('canonical', route('tool.batch'))
 @section('og_type', 'website')
-@section('og_title', 'Free Batch Image Compressor — Compress 100 Images at Once')
-@section('og_description', 'Add up to 100 images, compress them all in parallel in your browser, and download a ZIP file. Free, no signup, no upload.')
+@section('og_title', config('seo_tools.batch.title'))
+@section('og_description', config('seo_tools.batch.meta'))
 
 @section('breadcrumb')
     <li class="flex items-center gap-1.5">
