@@ -17,110 +17,7 @@
 @endsection
 
 @section('head')
-@verbatim
-<script type="application/ld+json">
-{
-    "@context": "https://schema.org",
-    "@graph": [
-        {
-            "@type": "SoftwareApplication",
-            "name": "CompresslyPro Image Compressor",
-            "description": "Free online image compressor that reduces JPG, PNG, WebP and GIF file sizes by up to 90% without losing quality.",
-            "image": "https://compresslypro.com/og-image.png",
-            "url": "https://compresslypro.com/compress",
-            "applicationCategory": "MultimediaApplication",
-            "operatingSystem": "All",
-            "isAccessibleForFree": true,
-            "offers": {
-                "@type": "Offer",
-                "price": "0",
-                "priceCurrency": "USD",
-                "availability": "https://schema.org/InStock",
-                "priceValidUntil": "2030-12-31"
-            },
-            "aggregateRating": {
-                "@type": "AggregateRating",
-                "ratingValue": "4.8",
-                "reviewCount": "2,841",
-                "bestRating": "5",
-                "worstRating": "1"
-            }
-        },
-        {
-            "@type": "HowTo",
-            "name": "How to Compress an Image Online",
-            "description": "Compress JPG, PNG, WebP and GIF images online for free in three easy steps.",
-            "totalTime": "PT1M",
-            "tool": { "@type": "HowToTool", "name": "CompresslyPro Image Compressor" },
-            "step": [
-                {
-                    "@type": "HowToStep",
-                    "position": 1,
-                    "name": "Upload your image",
-                    "text": "Drag and drop a JPG, PNG, WebP, or GIF file (up to 20 MB) into the compressor — or click to browse your files."
-                },
-                {
-                    "@type": "HowToStep",
-                    "position": 2,
-                    "name": "Adjust the quality slider",
-                    "text": "Set the compression level from 10% (maximum compression) to 90% (maximum quality). The default of 50% works well for most images."
-                },
-                {
-                    "@type": "HowToStep",
-                    "position": 3,
-                    "name": "Download your compressed image",
-                    "text": "Preview the before/after comparison using the built-in slider. When satisfied, click Download to save the compressed file."
-                }
-            ]
-        },
-        {
-            "@type": "FAQPage",
-            "mainEntity": [
-                {
-                    "@type": "Question",
-                    "name": "Is the image compressor really free?",
-                    "acceptedAnswer": {
-                        "@type": "Answer",
-                        "text": "Yes, 100% free with no limits. No signup, no watermarks, no hidden fees. Compress as many images as you want."
-                    }
-                },
-                {
-                    "@type": "Question",
-                    "name": "What is the maximum file size I can compress?",
-                    "acceptedAnswer": {
-                        "@type": "Answer",
-                        "text": "You can upload images up to 20 MB each. For larger files, we use chunked uploading to ensure reliable transfers even on slower connections."
-                    }
-                },
-                {
-                    "@type": "Question",
-                    "name": "Can I compress images to a specific file size?",
-                    "acceptedAnswer": {
-                        "@type": "Answer",
-                        "text": "While you cannot set an exact target file size, adjusting the quality slider gives you precise control. Quality 40-50% typically produces 100-300 KB files for standard photos."
-                    }
-                },
-                {
-                    "@type": "Question",
-                    "name": "Does compression remove EXIF metadata?",
-                    "acceptedAnswer": {
-                        "@type": "Answer",
-                        "text": "Yes, the compression process strips EXIF metadata (camera info, GPS coordinates, timestamps) from your images, which also contributes to smaller file sizes and better privacy."
-                    }
-                }
-            ]
-        },
-        {
-            "@type": "BreadcrumbList",
-            "itemListElement": [
-                { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://compresslypro.com" },
-                { "@type": "ListItem", "position": 2, "name": "Image Compressor", "item": "https://compresslypro.com/compress" }
-            ]
-        }
-    ]
-}
-</script>
-@endverbatim
+@include('partials.seo.tool-schema', ['tool' => 'compress'])
 @endsection
 
 @section('content')
@@ -139,6 +36,8 @@
         </p>
     </div>
 
+    @include('partials.seo.tool-answer', ['tool' => 'compress'])
+
     {{-- CTA Card --}}
     <div id="tool" class="max-w-2xl mx-auto mb-14 scroll-mt-24">
         @include('partials.studio', ['tab'=>'export'])
@@ -147,13 +46,7 @@
     {{-- SEO Content --}}
     <div class="bg-white rounded-2xl border border-gray-200/60 shadow-sm p-8 sm:p-10 mb-10">
         <div class="prose max-w-none">
-            <h2>How to Compress Images Online</h2>
-            <p>Compressing images with CompresslyPro takes seconds. Follow these three simple steps:</p>
-            <ol>
-                <li><strong>Upload your image.</strong> Drag and drop a JPG, PNG, WebP, or GIF file (up to 20 MB) into the compressor — or click to browse your files. You can also paste an image directly from your clipboard.</li>
-                <li><strong>Adjust the quality slider.</strong> Set the compression level from 10% (maximum compression) to 90% (maximum quality). The default of 50% works well for most images — reducing file size by 60–80% with virtually no visible quality loss.</li>
-                <li><strong>Download your compressed image.</strong> Preview the before/after comparison using the built-in slider. When you're satisfied, click Download to save the compressed file. You can also copy the compressed image to your clipboard.</li>
-            </ol>
+            @include('partials.seo.tool-steps', ['tool' => 'compress'])
 
             <h2>Why Compress Images?</h2>
             <p>Image compression is essential for web performance, email attachments, and storage efficiency:</p>
@@ -186,21 +79,7 @@
                 <li><strong>20–30%:</strong> Maximum compression. Visible artifacts may appear but file sizes are extremely small. Useful for thumbnails or low-bandwidth scenarios.</li>
             </ul>
 
-            <h2>Privacy & Security</h2>
-            <p>Your privacy matters. All uploaded files are processed on our secure servers and <strong>automatically deleted within 30 minutes</strong>. We never store, share, analyse, or sell your images. The entire compression process is encrypted via HTTPS.</p>
-
-            <h2>Frequently Asked Questions</h2>
-            <h3>Is the image compressor really free?</h3>
-            <p>Yes, 100% free with no limits. No signup, no watermarks, no hidden fees. Compress as many images as you want.</p>
-
-            <h3>What's the maximum file size?</h3>
-            <p>You can upload images up to 20 MB each. For larger files, we use chunked uploading to ensure reliable transfers even on slower connections.</p>
-
-            <h3>Can I compress images to a specific file size?</h3>
-            <p>While you can't set an exact target file size, adjusting the quality slider gives you precise control. Quality 40–50% typically produces 100–300 KB files for standard photos. The result shows the exact compressed size before downloading.</p>
-
-            <h3>Does compression remove EXIF metadata?</h3>
-            <p>Yes, the compression process strips EXIF metadata (camera info, GPS coordinates, timestamps) from your images, which also contributes to smaller file sizes and better privacy.</p>
+            @include('partials.seo.tool-faq', ['tool' => 'compress'])
         </div>
     </div>
 
@@ -211,7 +90,7 @@
             <a href="{{ route('tool.batch') }}" class="bg-white rounded-2xl border border-gray-200/60 p-5 hover:shadow-lg transition-shadow group text-center">
                 <div class="text-3xl mb-2">📦</div>
                 <h3 class="font-bold text-sm mb-1 group-hover:text-brand-600 transition-colors">Batch Compressor</h3>
-                <p class="text-xs text-gray-500">Compress up to 20 images at once</p>
+                <p class="text-xs text-gray-500">Compress up to 100 images at once</p>
             </a>
             <a href="{{ route('tool.convert') }}" class="bg-white rounded-2xl border border-gray-200/60 p-5 hover:shadow-lg transition-shadow group text-center">
                 <div class="text-3xl mb-2">🔄</div>
