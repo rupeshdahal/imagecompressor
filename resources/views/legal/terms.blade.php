@@ -77,23 +77,24 @@
             </ul>
 
             <h2>4. Intellectual Property</h2>
-            <p>You retain full ownership of all images and files you upload to CompresslyPro. By uploading files, you grant us a temporary, limited licence to process those files solely to provide the requested service. We do not claim any ownership over your uploaded content.</p>
+            <p>You retain full ownership of all images and files you open in CompresslyPro. Files are processed locally in your browser and are not sent to us, so we receive no licence to and claim no ownership over your content.</p>
             <p>The CompresslyPro website, logo, design, and software are owned by CompresslyPro and protected by intellectual property laws. You may not copy, reproduce, or redistribute any part of the Service without written permission.</p>
 
-            <h2>5. File Upload &amp; Storage</h2>
-            <p>Files uploaded to our Service are:</p>
+            <h2>5. File Processing &amp; Storage</h2>
+            <p>Files you open in our tools:</p>
             <ul>
-                <li>Used solely for the purpose of completing your requested image processing task</li>
-                <li>Automatically and permanently deleted from our servers within 30 minutes of upload</li>
-                <li>Never shared, sold, or used for any purpose other than processing your request</li>
+                <li>Are processed entirely in your browser on your own device</li>
+                <li>Are never uploaded to or stored on our servers</li>
+                <li>Are never shared, sold, or used for any other purpose</li>
             </ul>
+            <p>After a download we receive only anonymous usage numbers (tool used, formats, file sizes). See the Privacy Policy for details.</p>
             <p>You are responsible for maintaining copies of your original files. CompresslyPro is not liable for any data loss.</p>
 
             <h2>6. Service Limitations</h2>
             <ul>
-                <li>Maximum file size: 20MB per file</li>
-                <li>Batch compression: up to 20 files per batch</li>
-                <li>Supported formats: JPG, PNG, WebP, GIF (images); PDF (for conversion)</li>
+                <li>Maximum file size: 100 MB per file (practical limits depend on your device's memory)</li>
+                <li>Batch processing: up to 100 files per batch</li>
+                <li>Supported formats: JPG, PNG, WebP, AVIF, GIF, BMP and HEIC where your browser supports them (images); PDF (for conversion)</li>
                 <li>We reserve the right to impose rate limits to maintain service quality</li>
             </ul>
 
