@@ -112,16 +112,8 @@
     </div>
 
     {{-- Call to Action Card --}}
-    <div class="bg-white rounded-3xl border-2 border-dashed border-brand-300 p-10 text-center mb-14 hover:border-brand-500 hover:shadow-lg transition-all">
-        <div class="mx-auto w-20 h-20 bg-gradient-to-br from-brand-500 to-brand-700 rounded-3xl flex items-center justify-center mb-5 shadow-xl shadow-brand-500/25">
-            <svg class="w-10 h-10 text-white" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 001.5-1.5V6a1.5 1.5 0 00-1.5-1.5H3.75A1.5 1.5 0 002.25 6v12a1.5 1.5 0 001.5 1.5zm10.5-11.25h.008v.008h-.008V8.25zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z"/></svg>
-        </div>
-        <h2 class="text-xl font-bold mb-2">Compress Your JPG Photo Now</h2>
-        <p class="text-gray-500 mb-6 max-w-md mx-auto">Upload any .jpg or .jpeg photo up to 20 MB for instant server-side lossy compression.</p>
-        <a href="/#compress" class="inline-flex items-center gap-2 bg-gradient-to-r from-brand-600 to-brand-700 text-white font-bold px-8 py-3.5 rounded-2xl shadow-lg shadow-brand-500/25 hover:shadow-xl hover:from-brand-500 hover:to-brand-600 transition-all text-base">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
-            Open JPG Compressor
-        </a>
+    <div id="tool" class="max-w-2xl mx-auto mb-14 scroll-mt-24">
+        @include('partials.studio', ['tab'=>'export','format'=>'jpeg'])
     </div>
 
     {{-- SEO Articles --}}
@@ -151,4 +143,5 @@
     </div>
 
 </div>
+@include('partials.studio-runtime')
 @endsection
