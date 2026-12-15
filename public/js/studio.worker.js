@@ -257,6 +257,223 @@ async function encodePalettePng(imageData, colors, dither) {
     return new Blob(parts, { type: 'image/png' });
 }
 
+/* ───────────────────────── geometry ───────────────────────── */
+
+const RATIOS = { '1:1': 1, '4:3': 4 / 3, '3:2': 3 / 2, '16:9': 16 / 9, '9:16': 9 / 16, '4:5': 4 / 5, '3:4': 3 / 4, '2:3': 2 / 3 };
+
+function mul(A, B) {   // apply B first, then A  (affine [a b c d e f])
+    return [
+        A[0] * B[0] + A[2] * B[1], A[1] * B[0] + A[3] * B[1],
+        A[0] * B[2] + A[2] * B[3], A[1] * B[2] + A[3] * B[3],
+        A[0] * B[4] + A[2] * B[5] + A[4], A[1] * B[4] + A[3] * B[5] + A[5],
+    ];
+}
+
+/** Works out the crop rectangle (as fractions of the rotated image) and the final size. */
+function plan(w, h, o) {
+    const rot = (((o.rotate || 0) % 360) + 360) % 360;
+    const swap = rot === 90 || rot === 270;
+    const rw = swap ? h : w, rh = swap ? w : h;
+    const c = o.crop || {};
+    const rs = o.resize || { mode: 'none' };
+
+    // aspect ratio of the crop window
+    let ratio = rw / rh;
+    if (rs.mode === 'exact' && rs.fit === 'cover' && rs.w > 0 && rs.h > 0) ratio = rs.w / rs.h;
+    else if (c.aspect === 'custom' && c.rw > 0 && c.rh > 0) ratio = c.rw / c.rh;
+    else if (RATIOS[c.aspect]) ratio = RATIOS[c.aspect];
+    if (c.swapAspect && ratio !== rw / rh) ratio = 1 / ratio;
+
+    let cw, ch;
+    if (rw / rh > ratio) { ch = rh; cw = rh * ratio; } else { cw = rw; ch = rw / ratio; }
+    const z = Math.min(8, Math.max(1, c.zoom || 1));
+    cw /= z; ch /= z;
+    cw = Math.max(1, Math.min(rw, cw)); ch = Math.max(1, Math.min(rh, ch));
+    const px = c.x == null ? 0.5 : c.x, py = c.y == null ? 0.5 : c.y;
+    const cx = (rw - cw) * Math.min(1, Math.max(0, px));
+    const cy = (rh - ch) * Math.min(1, Math.max(0, py));
+
+    // output size
+    let tw = cw, th = ch, ix = 0, iy = 0, iw, ih;
+    if (rs.mode === 'percent') {
+        const p = Math.max(1, rs.percent || 100) / 100;
+        tw = cw * p; th = ch * p;
+    } else if (rs.mode === 'box') {
+        let s = Infinity;
+        if (rs.w > 0) s = Math.min(s, rs.w / cw);
+        if (rs.h > 0) s = Math.min(s, rs.h / ch);
+        if (!isFinite(s)) s = 1;
+        if (rs.noUpscale !== false) s = Math.min(s, 1);
+        tw = cw * s; th = ch * s;
+    } else if (rs.mode === 'exact') {
+        const W = rs.w > 0 ? rs.w : (rs.h > 0 ? cw * (rs.h / ch) : cw);
+        const H = rs.h > 0 ? rs.h : (rs.w > 0 ? ch * (rs.w / cw) : ch);
+        tw = W; th = H;
+    }
+    tw = Math.max(1, Math.round(tw)); th = Math.max(1, Math.round(th));
+    const area = tw * th;
+    if (area > MAX_PIXELS) { const f = Math.sqrt(MAX_PIXELS / area); tw = Math.max(1, Math.floor(tw * f)); th = Math.max(1, Math.floor(th * f)); }
+
+    iw = tw; ih = th;
+    if (rs.mode === 'exact' && rs.fit === 'contain') {
+        const s = Math.min(tw / cw, th / ch);
+        iw = Math.max(1, Math.round(cw * s)); ih = Math.max(1, Math.round(ch * s));
+        ix = Math.round((tw - iw) / 2); iy = Math.round((th - ih) / 2);
+    }
+    return { rot, swap, rw, rh, fx: cx / rw, fy: cy / rh, fw: cw / rw, fh: ch / rh, tw, th, ix, iy, iw, ih };
+}
+
+function halve(src) {
+    const nw = Math.max(1, Math.floor(src.width / 2)), nh = Math.max(1, Math.floor(src.height / 2));
+    const c = new OffscreenCanvas(nw, nh), g = c.getContext('2d');
+    g.imageSmoothingQuality = 'high';
+    g.drawImage(src, 0, 0, nw, nh);
+    return c;
+}
+
+/** Draw crop + rotate + flip + resize into a fresh canvas at scale `s` (s<1 for previews). */
+function render(bmp, P, o, s, fillBg) {
+    const Tw = Math.max(1, Math.round(P.tw * s)), Th = Math.max(1, Math.round(P.th * s));
+    const iw = P.iw * s, ih = P.ih * s;
+    let src = bmp, shrunk = false;
+    const kmin = Math.min(iw / (P.fw * P.rw), ih / (P.fh * P.rh));
+    if (kmin < 0.5) {
+        const n = Math.min(6, Math.floor(Math.log2(1 / kmin)));
+        for (let i = 0; i < n; i++) { const nx = halve(src); if (shrunk) src.width = src.height = 0; src = nx; shrunk = true; }
+    }
+    const sw = src.width, sh = src.height;
+    const rw = P.swap ? sh : sw, rh = P.swap ? sw : sh;
+    const cx = P.fx * rw, cy = P.fy * rh, cw = P.fw * rw, ch = P.fh * rh;
+
+    let R;
+    switch (P.rot) {
+        case 90:  R = [0, 1, -1, 0, sh, 0]; break;
+        case 180: R = [-1, 0, 0, -1, sw, sh]; break;
+        case 270: R = [0, -1, 1, 0, 0, sw]; break;
+        default:  R = [1, 0, 0, 1, 0, 0];
+    }
+    let M = R;
+    if (o.flipH) M = mul([-1, 0, 0, 1, rw, 0], M);
+    if (o.flipV) M = mul([1, 0, 0, -1, 0, rh], M);
+    const kx = iw / cw, ky = ih / ch;
+    M = mul([kx, 0, 0, ky, -cx * kx + P.ix * s, -cy * ky + P.iy * s], M);
+
+    const canvas = new OffscreenCanvas(Tw, Th);
+    const ctx = canvas.getContext('2d', { willReadFrequently: true });
+    if (fillBg) { ctx.fillStyle = fillBg; ctx.fillRect(0, 0, Tw, Th); }
+    ctx.imageSmoothingQuality = 'high';
+    ctx.setTransform(M[0], M[1], M[2], M[3], M[4], M[5]);
+    ctx.drawImage(src, 0, 0);
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    if (shrunk) src.width = src.height = 0;
+    return { canvas, ctx, Tw, Th };
+}
+
+/* ───────────────────────── adjustments ───────────────────────── */
+
+function hasAdjust(a) {
+    return a && (a.brightness !== 100 || a.contrast !== 100 || a.saturation !== 100 || a.grayscale > 0 || a.sepia > 0 || a.blur > 0 || a.sharpen > 0);
+}
+
+function adjust(R, a, s) {
+    const { canvas, ctx, Tw, Th } = R;
+    if (a.blur > 0 && typeof ctx.filter === 'string') {
+        const tmp = new OffscreenCanvas(Tw, Th), tg = tmp.getContext('2d');
+        tg.filter = `blur(${(a.blur * s).toFixed(2)}px)`;
+        tg.drawImage(canvas, 0, 0);
+        ctx.clearRect(0, 0, Tw, Th); ctx.drawImage(tmp, 0, 0);
+        tmp.width = tmp.height = 0;
+    }
+    const needPix = a.brightness !== 100 || a.contrast !== 100 || a.saturation !== 100 || a.grayscale > 0 || a.sepia > 0 || a.sharpen > 0;
+    if (!needPix) return;
+    const img = ctx.getImageData(0, 0, Tw, Th), d = img.data, n = d.length;
+    const br = a.brightness / 100, ct = a.contrast / 100, sat = a.saturation / 100, gr = a.grayscale / 100, sp = a.sepia / 100;
+    if (br !== 1 || ct !== 1 || sat !== 1 || gr > 0 || sp > 0) {
+        for (let i = 0; i < n; i += 4) {
+            let r = d[i] * br, g = d[i + 1] * br, b = d[i + 2] * br;
+            if (ct !== 1) { r = (r - 128) * ct + 128; g = (g - 128) * ct + 128; b = (b - 128) * ct + 128; }
+            if (sat !== 1 || gr > 0) {
+                const l = 0.299 * r + 0.587 * g + 0.114 * b;
+                const k = sat * (1 - gr);
+                r = l + (r - l) * k; g = l + (g - l) * k; b = l + (b - l) * k;
+            }
+            if (sp > 0) {
+                const tr = 0.393 * r + 0.769 * g + 0.189 * b, tg = 0.349 * r + 0.686 * g + 0.168 * b, tb = 0.272 * r + 0.534 * g + 0.131 * b;
+                r += (tr - r) * sp; g += (tg - g) * sp; b += (tb - b) * sp;
+            }
+            d[i] = r < 0 ? 0 : r > 255 ? 255 : r; d[i + 1] = g < 0 ? 0 : g > 255 ? 255 : g; d[i + 2] = b < 0 ? 0 : b > 255 ? 255 : b;
+        }
+    }
+    if (a.sharpen > 0) {
+        const k = a.sharpen / 100 * 1.2, src = new Uint8ClampedArray(d), W = Tw * 4;
+        for (let y = 1; y < Th - 1; y++) {
+            for (let x = 1; x < Tw - 1; x++) {
+                const p = y * W + x * 4;
+                for (let c = 0; c < 3; c++) {
+                    const v = src[p + c] * (1 + 4 * k) - k * (src[p + c - 4] + src[p + c + 4] + src[p + c - W] + src[p + c + W]);
+                    d[p + c] = v < 0 ? 0 : v > 255 ? 255 : v;
+                }
+            }
+        }
+    }
+    ctx.putImageData(img, 0, 0);
+}
+
+/* ───────────────────────── watermark ───────────────────────── */
+
+function anchor(pos, Tw, Th, w, h, m) {
+    const col = pos[1] || 'c', row = pos[0] || 'm';        // e.g. 'tl','mc','br'
+    const x = col === 'l' ? m : col === 'r' ? Tw - w - m : (Tw - w) / 2;
+    const y = row === 't' ? m : row === 'b' ? Th - h - m : (Th - h) / 2;
+    return [x, y];
+}
+
+function watermark(R, wm) {
+    if (!wm || wm.type === 'none') return;
+    const { ctx, Tw, Th } = R;
+    const op = Math.min(1, Math.max(0, (wm.opacity == null ? 60 : wm.opacity) / 100));
+    const margin = Math.round(Tw * (wm.margin == null ? 3 : wm.margin) / 100);
+    const rad = ((wm.rotate || 0) * Math.PI) / 180;
+    let w, h, draw;
+
+    if (wm.type === 'text' && wm.text) {
+        const px = Math.max(6, Math.round(Tw * (wm.size || 6) / 100));
+        const font = `${wm.bold ? '700' : '400'} ${wm.italic ? 'italic ' : ''}${px}px ${wm.font || 'Arial'}, sans-serif`;
+        ctx.font = font;
+        w = Math.ceil(ctx.measureText(wm.text).width); h = Math.ceil(px * 1.2);
+        draw = (x, y) => {
+            ctx.font = font; ctx.textBaseline = 'top'; ctx.fillStyle = wm.color || '#ffffff';
+            if (wm.shadow) { ctx.shadowColor = 'rgba(0,0,0,.55)'; ctx.shadowBlur = px * 0.15; ctx.shadowOffsetY = px * 0.05; }
+            ctx.fillText(wm.text, x, y + px * 0.1);
+            ctx.shadowColor = 'transparent'; ctx.shadowBlur = 0; ctx.shadowOffsetY = 0;
+        };
+    } else if (wm.type === 'image' && wm.logo) {
+        w = Math.max(4, Math.round(Tw * (wm.size || 20) / 100)); h = Math.max(4, Math.round(w * wm.logo.height / wm.logo.width));
+        draw = (x, y) => ctx.drawImage(wm.logo, x, y, w, h);
+    } else return;
+
+    ctx.save();
+    ctx.globalAlpha = op;
+    const place = (x, y) => {
+        ctx.save();
+        ctx.translate(x + w / 2, y + h / 2); ctx.rotate(rad); ctx.translate(-w / 2, -h / 2);
+        draw(0, 0);
+        ctx.restore();
+    };
+    if (wm.tile) {
+        const gap = Math.max(w, h) * 0.6;
+        const stepX = w + gap, stepY = h + gap;
+        let row = 0;
+        for (let y = -h; y < Th + h; y += stepY, row++) {
+            for (let x = -w + (row % 2 ? stepX / 2 : 0); x < Tw + w; x += stepX) place(x, y);
+        }
+    } else {
+        const [x, y] = anchor(wm.pos || 'br', Tw, Th, w, h, margin);
+        place(x, y);
+    }
+    ctx.restore();
+}
+
 /* ───────────────────────── main job ───────────────────────── */
 
 async function encodeLossy(canvas, type, quality) {
@@ -276,68 +493,89 @@ async function encodeToTarget(canvas, type, targetBytes) {
     return best || (await encodeLossy(canvas, type, 0.05));
 }
 
+const cache = { key: '', bmp: null };
+
+async function getBitmap(job) {
+    const key = job.id + ':' + job.file.size + ':' + job.file.lastModified;
+    if (job.cache && cache.key === key && cache.bmp) return { bmp: cache.bmp, owned: false };
+    const bmp = await decode(job.file);
+    if (job.cache) {
+        if (cache.bmp) cache.bmp.close();
+        cache.key = key; cache.bmp = bmp;
+        return { bmp, owned: false };
+    }
+    return { bmp, owned: true };
+}
+
+function resolveFormat(file, fmt) {
+    if (fmt === 'auto') return { 'image/jpeg': 'jpeg', 'image/png': 'png', 'image/webp': 'webp', 'image/avif': 'avif' }[file.type] || 'webp';
+    return fmt;
+}
+
 async function process(job) {
     const { file, opts } = job;
     const t0 = performance.now();
-    const bmp = await decode(file);
-    const ow = bmp.width, oh = bmp.height;
-    if (ow * oh > MAX_PIXELS) { bmp.close(); throw new Error('Image is too large (over 120 megapixels).'); }
+    const { bmp, owned } = await getBitmap(job);
+    try {
+        const ow = bmp.width, oh = bmp.height;
+        if (ow * oh > MAX_PIXELS) throw new Error('Image is too large (over 120 megapixels).');
 
-    const [tw, th] = fitSize(ow, oh, opts.maxDim);
-    const resized = tw !== ow || th !== oh;
-    let src = bmp;
-    if (resized) src = resample(bmp, tw, th);
+        const P = plan(ow, oh, opts);
+        const fmt = resolveFormat(file, opts.format);
+        const type = MIME[fmt];
+        const fillBg = fmt === 'jpeg' || (opts.resize && opts.resize.fit === 'contain' && opts.resize.fillBg) ? (opts.bg || '#ffffff') : null;
 
-    let fmt = opts.format;
-    if (fmt === 'auto') {
-        fmt = { 'image/jpeg': 'jpeg', 'image/png': 'png', 'image/webp': 'webp', 'image/avif': 'avif' }[file.type] || 'webp';
-    }
-    const type = MIME[fmt];
+        // preview renders at reduced scale so dragging stays instant
+        let s = 1;
+        if (job.preview) s = Math.min(1, (job.previewMax || 1100) / Math.max(P.tw, P.th));
 
-    const canvas = new OffscreenCanvas(tw, th);
-    const ctx = canvas.getContext('2d');
-    if (fmt === 'jpeg') { ctx.fillStyle = opts.bg || '#ffffff'; ctx.fillRect(0, 0, tw, th); }
-    ctx.drawImage(src, 0, 0, tw, th);
+        const R = render(bmp, P, opts, s, fillBg);
+        if (hasAdjust(opts.adjust)) adjust(R, opts.adjust, s);
+        watermark(R, opts.watermark);
 
-    let thumb = null;
-    if (job.thumb) {
-        const s = 144 / Math.max(tw, th), sw = Math.max(1, Math.round(tw * Math.min(1, s))), sh = Math.max(1, Math.round(th * Math.min(1, s)));
-        const tc = new OffscreenCanvas(sw, sh);
-        const tg = tc.getContext('2d'); tg.imageSmoothingQuality = 'high';
-        tg.drawImage(canvas, 0, 0, sw, sh);
-        thumb = await tc.convertToBlob({ type: 'image/jpeg', quality: 0.7 });
-    }
-
-    let blob;
-    const q = Math.min(100, Math.max(1, opts.quality)) / 100;
-    if (fmt === 'png') {
-        const lossless = await encodeLossy(canvas, 'image/png');
-        if (q >= 0.995 || typeof CompressionStream === 'undefined') {
-            blob = lossless;
-        } else {
-            const colors = Math.round(Math.min(256, Math.max(8, 8 + Math.pow(q, 1.4) * 248)));
-            const imgData = ctx.getImageData(0, 0, tw, th);
-            const pal = await encodePalettePng(imgData, colors, true);
-            blob = pal.size < lossless.size ? pal : lossless;
+        let thumb = null;
+        if (job.thumb) {
+            const k = Math.min(1, 144 / Math.max(R.Tw, R.Th)), sw = Math.max(1, Math.round(R.Tw * k)), sh = Math.max(1, Math.round(R.Th * k));
+            const tc = new OffscreenCanvas(sw, sh), tg = tc.getContext('2d');
+            tg.imageSmoothingQuality = 'high'; tg.drawImage(R.canvas, 0, 0, sw, sh);
+            thumb = await tc.convertToBlob({ type: 'image/jpeg', quality: 0.7 });
         }
-    } else if (opts.targetKB > 0) {
-        blob = await encodeToTarget(canvas, type, opts.targetKB * 1024);
-    } else {
-        blob = await encodeLossy(canvas, type, q);
+
+        let blob;
+        const q = Math.min(100, Math.max(1, opts.quality)) / 100;
+        if (job.preview) {
+            // preview is encoded in the real lossy format so artefacts are visible; PNG stays lossless
+            blob = fmt === 'png' ? await encodeLossy(R.canvas, 'image/png') : await encodeLossy(R.canvas, type, q);
+        } else if (fmt === 'png') {
+            const lossless = await encodeLossy(R.canvas, 'image/png');
+            if (q >= 0.995 || typeof CompressionStream === 'undefined') {
+                blob = lossless;
+            } else {
+                const colors = Math.round(Math.min(256, Math.max(8, 8 + Math.pow(q, 1.4) * 248)));
+                const pal = await encodePalettePng(R.ctx.getImageData(0, 0, R.Tw, R.Th), colors, true);
+                blob = pal.size < lossless.size ? pal : lossless;
+            }
+        } else if (opts.targetKB > 0) {
+            blob = await encodeToTarget(R.canvas, type, opts.targetKB * 1024);
+        } else {
+            blob = await encodeLossy(R.canvas, type, q);
+        }
+        R.canvas.width = R.canvas.height = 0;
+
+        const edited = P.tw !== ow || P.th !== oh || P.fw < 0.9999 || P.fh < 0.9999 || P.rot !== 0 || opts.flipH || opts.flipV
+            || hasAdjust(opts.adjust) || (opts.watermark && opts.watermark.type !== 'none');
+        return { blob, thumb, width: P.tw, height: P.th, origWidth: ow, origHeight: oh, resized: edited, format: fmt, ms: Math.round(performance.now() - t0) };
+    } finally {
+        if (owned) bmp.close();
     }
-
-    if (src !== bmp) src.width = src.height = 0;
-    bmp.close();
-    canvas.width = canvas.height = 0;
-
-    return { blob, thumb, width: tw, height: th, origWidth: ow, origHeight: oh, resized, format: fmt, ms: Math.round(performance.now() - t0) };
 }
 
-/** Feature probe: which output types can this browser actually encode? */
+/** Feature probe: which output types / filters can this browser actually use? */
 async function probe() {
-    const out = { jpeg: true, png: true, webp: false, avif: false };
+    const out = { jpeg: true, png: true, webp: false, avif: false, blur: false };
     try {
-        const c = new OffscreenCanvas(2, 2); c.getContext('2d').fillRect(0, 0, 2, 2);
+        const c = new OffscreenCanvas(2, 2); const g = c.getContext('2d'); g.fillRect(0, 0, 2, 2);
+        out.blur = typeof g.filter === 'string';
         for (const f of ['webp', 'avif']) {
             try { out[f] = (await c.convertToBlob({ type: MIME[f], quality: 0.5 })).type === MIME[f]; } catch (_) { /* unsupported */ }
         }
@@ -348,6 +586,7 @@ async function probe() {
 self.onmessage = async (e) => {
     const m = e.data;
     if (m.cmd === 'probe') { self.postMessage({ cmd: 'probe', support: await probe() }); return; }
+    if (m.cmd === 'drop') { if (cache.bmp && cache.key.startsWith(m.id + ':')) { cache.bmp.close(); cache.bmp = null; cache.key = ''; } return; }
     try {
         const r = await process(m);
         self.postMessage({ id: m.id, token: m.token, ok: true, ...r });
