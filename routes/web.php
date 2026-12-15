@@ -74,46 +74,58 @@ Route::get('/blog/feed.xml', [BlogController::class, 'feed'])->name('blog.feed')
 Route::get('/blog/category/{slug}', [BlogController::class, 'byCategory'])->name('blog.category');
 Route::get('/blog/tag/{slug}', [BlogController::class, 'byTag'])->name('blog.tag');
 Route::get('/blog/author/{name}', [BlogController::class, 'byAuthor'])->name('blog.author')->where('name', '[a-zA-Z0-9\-\s]+');
-Route::get('/sitemap', fn () => view('pages.sitemap', ['blogSlugs' => $blogSlugs]))->name('sitemap.html');
+Route::get('/sitemap', fn () => view('pages.sitemap', [
+    'guides' => \App\Http\Controllers\BlogController::guideIndex(),
+    'posts' => Post::published()->latest('published_at')->get(['slug', 'title']),
+    'tools' => config('seo_tools'),
+]))->name('sitemap.html');
 
 Route::get('/sitemap.xml', function () use ($blogSlugs) {
     $baseUrl = rtrim(config('app.url', 'https://compresslypro.com'), '/');
-    $today = now()->toDateString();
-    $toolPaths = collect(config('seo_tools'))->pluck('path')->all();
+    // lastmod reflects when the page's own files last changed, not "today".
+    $mod = fn (string ...$files) => date('Y-m-d', max(array_map(fn ($f) => @filemtime(base_path($f)) ?: time(), $files)));
 
-    $entries = [['/', '1.0', 'weekly', $today]];
-    foreach ($toolPaths as $path) {
-        $entries[] = [$path, '0.9', 'weekly', $today];
+    $entries = [['/', '1.0', 'weekly', $mod('resources/views/home.blade.php', 'config/seo_home.php'), true]];
+    foreach (config('seo_tools') as $key => $tool) {
+        $view = 'resources/views/tools/' . (['compress-from-url' => 'url-compress'][basename($tool['path'])] ?? basename($tool['path'])) . '.blade.php';
+        $entries[] = [$tool['path'], '0.9', 'weekly', $mod($view, 'config/seo_tools.php'), true];
     }
-    foreach (['/blog' => '0.7', '/about' => '0.5', '/contact' => '0.4', '/privacy-policy' => '0.3', '/terms' => '0.3', '/sitemap' => '0.2'] as $path => $prio) {
-        $entries[] = [$path, $prio, 'monthly', $today];
+    $entries[] = ['/blog', '0.7', 'weekly', $mod('resources/views/blog/index.blade.php'), false];
+    foreach (config('seo_guides') as $slug => $guide) {
+        $entries[] = ['/blog/' . $slug, '0.7', 'monthly', $guide['modified'] ?? $guide['published'] ?? $mod('config/seo_guides.php'), false];
     }
     foreach ($blogSlugs as $slug) {
-        $entries[] = ['/blog/' . $slug, '0.6', 'monthly', null];
-    }
-    foreach (config('seo_guides') as $slug => $guide) {
-        $entries[] = ['/blog/' . $slug, '0.7', 'monthly', $guide['modified'] ?? $guide['published'] ?? '2026-12-15'];
+        $file = 'resources/views/blog/' . $slug . '.blade.php';
+        $entries[] = ['/blog/' . $slug, '0.6', 'monthly', file_exists(base_path($file)) ? $mod($file) : null, false];
     }
     foreach (Post::published()->latest('published_at')->get(['slug', 'updated_at']) as $post) {
-        $entries[] = ['/blog/' . $post->slug, '0.6', 'monthly', $post->updated_at?->toDateString()];
+        $entries[] = ['/blog/' . $post->slug, '0.6', 'monthly', $post->updated_at?->toDateString(), false];
     }
     foreach (\App\Models\Category::all(['slug']) as $cat) {
-        $entries[] = ['/blog/category/' . $cat->slug, '0.4', 'weekly', null];
+        $entries[] = ['/blog/category/' . $cat->slug, '0.4', 'weekly', null, false];
     }
     foreach (\App\Models\Topic::all(['slug']) as $topic) {
-        $entries[] = ['/blog/tag/' . $topic->slug, '0.4', 'weekly', null];
+        $entries[] = ['/blog/tag/' . $topic->slug, '0.4', 'weekly', null, false];
+    }
+    foreach (['/about' => ['0.5', 'resources/views/pages/about.blade.php'], '/contact' => ['0.4', 'resources/views/pages/contact.blade.php'],
+              '/privacy-policy' => ['0.3', 'resources/views/legal/privacy.blade.php'], '/terms' => ['0.3', 'resources/views/legal/terms.blade.php'],
+              '/sitemap' => ['0.2', 'resources/views/pages/sitemap.blade.php']] as $path => [$prio, $file]) {
+        $entries[] = [$path, $prio, 'monthly', $mod($file), false];
     }
 
-    $xml = '<?xml version="1.0" encoding="UTF-8"?>' . "\n" . '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' . "\n";
+    $xml = '<?xml version="1.0" encoding="UTF-8"?>' . "\n"
+        . '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">' . "\n";
     $seen = [];
-    foreach ($entries as [$path, $priority, $freq, $lastmod]) {
+    foreach ($entries as [$path, $priority, $freq, $lastmod, $image]) {
         if (isset($seen[$path])) {
             continue;
         }
         $seen[$path] = true;
         $xml .= '  <url><loc>' . htmlspecialchars($baseUrl . $path) . '</loc>'
             . ($lastmod ? '<lastmod>' . $lastmod . '</lastmod>' : '')
-            . '<changefreq>' . $freq . '</changefreq><priority>' . $priority . '</priority></url>' . "\n";
+            . '<changefreq>' . $freq . '</changefreq><priority>' . $priority . '</priority>'
+            . ($image ? '<image:image><image:loc>' . htmlspecialchars($baseUrl . '/og-image.png') . '</image:loc></image:image>' : '')
+            . '</url>' . "\n";
     }
 
     return response($xml . '</urlset>', 200, ['Content-Type' => 'application/xml; charset=UTF-8']);
