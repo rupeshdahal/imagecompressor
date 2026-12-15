@@ -4,18 +4,18 @@
     $tools = collect(config('seo_tools'))->values();
     $graph = [
         [
-            '@type' => 'Organization', '@id' => $base . '/#organization', 'name' => 'CompresslyPro', 'url' => $base,
+            '@type' => 'Organization', '@id' => $base . '/#organization', 'name' => 'CompresslyPro', 'alternateName' => ['Compressly Pro', 'Compressly', 'CompresslyPro.com'], 'url' => $base,
             'logo' => ['@type' => 'ImageObject', 'url' => $base . '/logo.png'],
             'description' => 'CompresslyPro builds free, private, browser-based image and PDF tools.',
         ],
         [
-            '@type' => 'WebSite', '@id' => $base . '/#website', 'url' => $base, 'name' => 'CompresslyPro',
+            '@type' => 'WebSite', '@id' => $base . '/#website', 'url' => $base, 'name' => 'CompresslyPro', 'alternateName' => ['Compressly Pro', 'Compressly', 'CompresslyPro.com'],
             'description' => 'Free online image compressor, converter, resizer, watermark and PDF tools that run in your browser.',
             'publisher' => ['@id' => $base . '/#organization'], 'inLanguage' => 'en',
         ],
         [
             '@type' => 'WebApplication', '@id' => $base . '/#app', 'name' => 'CompresslyPro', 'url' => $base,
-            'alternateName' => ['CompresslyPro Image Tools', 'Free Image Compressor Online'],
+            'alternateName' => ['Compressly Pro', 'Compressly', 'CompresslyPro Image Tools', 'Compress Free'],
             'description' => 'Free online image tools that run in your browser without uploading files: compress JPG, PNG, WebP and AVIF, convert formats, resize, crop, rotate, adjust, watermark, batch process, image to PDF and PDF to image.',
             'applicationCategory' => 'MultimediaApplication', 'applicationSubCategory' => 'Image Editing',
             'operatingSystem' => 'Any (runs in a web browser)',
