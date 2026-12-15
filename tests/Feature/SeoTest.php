@@ -134,4 +134,48 @@ class SeoTest extends TestCase
             $this->assertStringNotContainsString('not re-compressed', $text, $slug);
         }
     }
+
+    public static function guideSlugs(): array
+    {
+        return collect(require __DIR__ . '/../../config/seo_guides.php')->mapWithKeys(fn ($g, $k) => [$k => [$k]])->all();
+    }
+
+    #[DataProvider('guideSlugs')]
+    public function test_new_guides_render_with_schema_and_limits(string $slug): void
+    {
+        $g = config("seo_guides.$slug");
+        $this->assertLessThanOrEqual(62, mb_strlen($g['title']), "$slug title");
+        $this->assertLessThanOrEqual(160, mb_strlen($g['meta']), "$slug meta");
+
+        $html = $this->get('/blog/' . $slug)->assertOk()->getContent();
+        $this->assertStringContainsString('class="cp-answer', $html);
+        preg_match_all('#<script type="application/ld\+json">(.*?)</script>#s', $html, $m);
+        $types = [];
+        foreach ($m[1] as $json) {
+            $d = json_decode($json, true);
+            $this->assertNotNull($d, $slug);
+            foreach ($d['@graph'] ?? [$d] as $n) {
+                $types[] = $n['@type'] ?? '';
+            }
+        }
+        foreach (['Article', 'FAQPage', 'BreadcrumbList'] as $t) {
+            $this->assertContains($t, $types, "$slug lacks $t");
+        }
+        foreach ($g['faqs'] as $f) {
+            $this->assertStringContainsString(e($f[0]), $html);
+        }
+        $this->assertStringContainsString('/blog/' . $slug, $this->get('/sitemap.xml')->getContent());
+        $this->assertStringContainsString('/blog/' . $slug, $this->get('/llms.txt')->getContent());
+    }
+
+    public function test_brand_variants_are_present(): void
+    {
+        $home = $this->get('/')->assertOk()->getContent();
+        foreach (['Compressly Pro', 'compresslypro', 'Compress Free'] as $v) {
+            $this->assertStringContainsStringIgnoringCase($v, $home);
+        }
+        $this->assertStringContainsString('Compressly Pro', $this->get('/llms.txt')->getContent());
+        $this->assertStringContainsString('Compressly Pro', $this->get('/about')->getContent());
+        $this->assertStringContainsString('"alternateName"', $this->get('/compress')->getContent());
+    }
 }
