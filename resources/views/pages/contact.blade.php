@@ -124,7 +124,7 @@
 
             <h3>I have a privacy or data concern</h3>
             <p>
-                We take privacy very seriously. All uploaded files are automatically deleted within 30 minutes and are never shared or analysed. For specific privacy questions, please review our <a href="/privacy-policy">Privacy Policy</a> or email <a href="mailto:privacy@compresslypro.com">privacy@compresslypro.com</a>.
+                We take privacy very seriously. Your files are processed entirely in your browser and are never uploaded, shared or analysed. For specific privacy questions, please review our <a href="/privacy-policy">Privacy Policy</a> or email <a href="mailto:privacy@compresslypro.com">privacy@compresslypro.com</a>.
             </p>
         </div>
     </div>
