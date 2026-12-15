@@ -50,4 +50,21 @@ class AnalyticsTest extends TestCase
         $this->postJson('/stats/event', ['events' => [$this->event(['action' => 'batch']), $this->event(['action' => 'batch'])], 'batch_id' => $id])->assertNoContent();
         $this->assertSame(2, CompressionReport::where('batch_id', $id)->count());
     }
+
+    public function test_admin_reports_hide_file_names_and_previews(): void
+    {
+        $admin = \App\Models\User::factory()->create(['is_admin' => true]);
+        $this->postJson('/stats/event', ['events' => [$this->event()]])->assertNoContent();
+
+        $this->actingAs($admin)->get('/admin/reports')->assertOk()->assertDontSee('Preview');
+
+        $row = $this->actingAs($admin)->getJson('/admin/api/reports?period=all')->assertOk()->json('recent.0');
+        $this->assertArrayNotHasKey('preview_url', $row);
+        $this->assertArrayNotHasKey('original_name', $row);
+        $this->assertSame('800×600', $row['dimensions']);
+
+        $csv = $this->actingAs($admin)->get('/admin/export')->streamedContent();
+        $this->assertStringNotContainsString('Original Name', $csv);
+        $this->assertStringNotContainsString('not-stored', $csv);
+    }
 }
