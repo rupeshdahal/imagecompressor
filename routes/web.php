@@ -91,6 +91,9 @@ Route::get('/sitemap.xml', function () use ($blogSlugs) {
     foreach ($blogSlugs as $slug) {
         $entries[] = ['/blog/' . $slug, '0.6', 'monthly', null];
     }
+    foreach (config('seo_guides') as $slug => $guide) {
+        $entries[] = ['/blog/' . $slug, '0.7', 'monthly', $guide['modified'] ?? $guide['published'] ?? '2026-12-15'];
+    }
     foreach (Post::published()->latest('published_at')->get(['slug', 'updated_at']) as $post) {
         $entries[] = ['/blog/' . $post->slug, '0.6', 'monthly', $post->updated_at?->toDateString()];
     }
