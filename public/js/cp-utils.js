@@ -75,5 +75,23 @@
         });
     }
 
-    window.CP = { crc32, makeZip, fmtBytes, download, baseName, stamp, uniqueNames };
+    /**
+     * Anonymous usage stats: numbers only (action, formats, sizes, quality, dimensions).
+     * Never sends file names, file contents or image data. Respects Do Not Track / GPC.
+     */
+    function track(events) {
+        try {
+            if (!events || !events.length) return;
+            if (navigator.doNotTrack === '1' || navigator.globalPrivacyControl) return;
+            const token = document.querySelector('meta[name="csrf-token"]');
+            const batch = events.length > 1 && crypto.randomUUID ? crypto.randomUUID() : null;
+            fetch('/stats/event', {
+                method: 'POST', keepalive: true, credentials: 'same-origin',
+                headers: { 'Content-Type': 'application/json', 'Accept': 'application/json', 'X-CSRF-TOKEN': token ? token.content : '' },
+                body: JSON.stringify({ events: events.slice(0, 100), batch_id: batch, page: location.pathname }),
+            }).catch(() => {});
+        } catch (_) { /* analytics must never break the tool */ }
+    }
+
+    window.CP = { track, crc32, makeZip, fmtBytes, download, baseName, stamp, uniqueNames };
 })();
