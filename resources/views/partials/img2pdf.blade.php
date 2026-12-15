@@ -4,7 +4,8 @@
     .cp-range::-webkit-slider-thumb { -webkit-appearance: none; width: 22px; height: 22px; border-radius: 50%; background: #fff; border: 3px solid #f59e0b; box-shadow: 0 2px 8px rgba(245,158,11,.4); }
     .cp-range::-moz-range-thumb { width: 18px; height: 18px; border-radius: 50%; background: #fff; border: 3px solid #f59e0b; }
 </style>
-<div x-data="imgToPdf()"
+@include('partials.tool-touch')
+<div class="cp-tool" x-data="imgToPdf()"
      x-on:dragover.prevent="dragging = true" x-on:dragleave.prevent="dragging = false" x-on:drop.prevent="onDrop($event)">
 
     <div class="flex items-center justify-center gap-2 text-xs text-gray-500 mb-3">
@@ -63,13 +64,13 @@
                         <span class="absolute left-1.5 top-1.5 text-[10px] font-bold bg-black/60 text-white rounded-full px-1.5 py-0.5" x-text="i + 1"></span>
                     </div>
                     <p class="mt-2 text-[11px] text-gray-500 truncate" x-text="it.name" :title="it.name"></p>
-                    <div class="flex items-center justify-between mt-1">
-                        <div class="flex gap-0.5">
-                            <button type="button" x-on:click="move(i, -1)" :disabled="i === 0" class="p-1.5 rounded-md hover:bg-gray-100 disabled:opacity-30" aria-label="Move earlier">◀</button>
-                            <button type="button" x-on:click="move(i, 1)" :disabled="i === items.length - 1" class="p-1.5 rounded-md hover:bg-gray-100 disabled:opacity-30" aria-label="Move later">▶</button>
-                            <button type="button" x-on:click="rotate(it)" class="p-1.5 rounded-md hover:bg-gray-100" aria-label="Rotate 90°" title="Rotate 90°">⟳</button>
+                    <div class="grid grid-cols-4 mt-1 place-items-center">
+                        <div class="contents">
+                            <button type="button" x-on:click="move(i, -1)" :disabled="i === 0" class="cp-icon-btn p-1.5 rounded-md hover:bg-gray-100 disabled:opacity-30" aria-label="Move earlier">◀</button>
+                            <button type="button" x-on:click="move(i, 1)" :disabled="i === items.length - 1" class="cp-icon-btn p-1.5 rounded-md hover:bg-gray-100 disabled:opacity-30" aria-label="Move later">▶</button>
+                            <button type="button" x-on:click="rotate(it)" class="cp-icon-btn p-1.5 rounded-md hover:bg-gray-100" aria-label="Rotate 90°" title="Rotate 90°">⟳</button>
                         </div>
-                        <button type="button" x-on:click="remove(i)" class="p-1.5 rounded-md text-gray-400 hover:text-red-500 hover:bg-red-50" aria-label="Remove">✕</button>
+                        <button type="button" x-on:click="remove(i)" class="cp-icon-btn p-1.5 rounded-md text-gray-400 hover:text-red-500 hover:bg-red-50" aria-label="Remove">✕</button>
                     </div>
                 </div>
             </template>
