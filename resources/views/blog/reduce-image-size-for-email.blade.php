@@ -147,7 +147,7 @@
                 </tbody>
             </table>
             <p>
-                Use our <a href="/#resize">Image Resizer</a> to resize images to specific dimensions or by percentage — for example, reducing a 4000px photo to 1600px can cut file size by 75% before any compression is applied.
+                Use our <a href="/resize">Image Resizer</a> to resize images to specific dimensions or by percentage — for example, reducing a 4000px photo to 1600px can cut file size by 75% before any compression is applied.
             </p>
 
             <h2>Step 2: Choose the Right Format</h2>
@@ -161,7 +161,7 @@
                 <li><strong>GIF:</strong> For simple animations in newsletters. Keep GIF file sizes small — under 200 KB — as many email clients don't autoplay animations or only show the first frame.</li>
             </ul>
             <p>
-                <strong>Recommendation:</strong> Default to JPEG for email. Use our <a href="/#convert">Image Converter</a> to convert from PNG, WebP, or other formats to JPEG if needed.
+                <strong>Recommendation:</strong> Default to JPEG for email. Use our <a href="/convert">Image Converter</a> to convert from PNG, WebP, or other formats to JPEG if needed.
             </p>
 
             <h2>Step 3: Compress Your Images</h2>
@@ -174,12 +174,12 @@
                 <li><strong>Email signature logos:</strong> Compress heavily (40–50%) and keep under 20 KB. These load on every email you send.</li>
             </ul>
             <p>
-                Use our <a href="/#compress">Image Compressor</a> — adjust the quality slider, use the before/after comparison to verify quality, then download the compressed version. No signup required.
+                Use our <a href="/compress">Image Compressor</a> — adjust the quality slider, use the before/after comparison to verify quality, then download the compressed version. No signup required.
             </p>
 
             <h2>Step 4: Batch Process Multiple Images</h2>
             <p>
-                Sending multiple photos? Don't compress them one by one. Our <a href="/#batch">Batch Compressor</a> lets you process up to 20 images at once. Drop all your photos in, set the quality level, and download them all as a ZIP file.
+                Sending multiple photos? Don't compress them one by one. Our <a href="/batch-compress">Batch Compressor</a> lets you process up to 100 images at once. Drop all your photos in, set the quality level, and download them all as a ZIP file.
             </p>
 
             <h2>Newsletter-Specific Best Practices</h2>
@@ -240,7 +240,7 @@
 
             <h2>Compress Your Images for Email Now</h2>
             <p>
-                Ready to shrink your images for email? Use our <a href="/#compress">Image Compressor</a> for individual images or the <a href="/#batch">Batch Compressor</a> for multiple files. Both tools are free, work entirely in your browser, and require no registration.
+                Ready to shrink your images for email? Use our <a href="/compress">Image Compressor</a> for individual images or the <a href="/batch-compress">Batch Compressor</a> for multiple files. Both tools are free, work entirely in your browser, and require no registration.
             </p>
         </div>
     </div>

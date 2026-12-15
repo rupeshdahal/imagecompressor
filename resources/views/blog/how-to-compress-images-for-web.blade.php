@@ -124,7 +124,7 @@
             </table>
 
             <blockquote>
-                <strong>Pro tip:</strong> If your audience uses modern browsers (2020+), default to WebP for everything. Use our <a href="/#convert">Image Converter</a> to batch convert existing JPEG/PNG assets to WebP instantly.
+                <strong>Pro tip:</strong> If your audience uses modern browsers (2020+), default to WebP for everything. Use our <a href="/convert">Image Converter</a> to batch convert existing JPEG/PNG assets to WebP instantly.
             </blockquote>
 
             <h2>Step 2: Resize Images to Display Dimensions</h2>
@@ -135,7 +135,7 @@
                 <strong>Rule of thumb:</strong> resize images to no more than 2× their display dimensions (for Retina/HiDPI screens). If an image displays at 800px wide, resize it to 1600px wide maximum. This alone can reduce file size by 75% or more.
             </p>
             <p>
-                Use our <a href="/#resize">Image Resizer</a> to quickly resize images by percentage, max width, max height, or exact pixel dimensions before compressing.
+                Use our <a href="/resize">Image Resizer</a> to quickly resize images by percentage, max width, max height, or exact pixel dimensions before compressing.
             </p>
 
             <h2>Step 3: Choose the Right Compression Quality</h2>
@@ -186,7 +186,7 @@
             </table>
 
             <p>
-                The sweet spot for most web images is <strong>60–70% quality</strong>. At this level, compression artifacts are virtually invisible to the human eye, but file sizes are typically 55–70% smaller than the original. Our <a href="/#compress">Image Compressor</a> includes a before/after comparison slider so you can verify quality before downloading.
+                The sweet spot for most web images is <strong>60–70% quality</strong>. At this level, compression artifacts are virtually invisible to the human eye, but file sizes are typically 55–70% smaller than the original. Our <a href="/compress">Image Compressor</a> includes a before/after comparison slider so you can verify quality before downloading.
             </p>
 
             <h2>Step 4: Implement Lazy Loading</h2>
@@ -237,7 +237,7 @@
 
             <h2>Start Compressing Your Images Now</h2>
             <p>
-                Ready to put this guide into practice? Head to our <a href="/#compress">Image Compressor</a> to compress individual images, or use the <a href="/#batch">Batch Compressor</a> to process up to 20 images at once. Both tools are completely free — no signup required.
+                Ready to put this guide into practice? Head to our <a href="/compress">Image Compressor</a> to compress individual images, or use the <a href="/batch-compress">Batch Compressor</a> to process up to 100 images at once. Both tools are completely free — no signup required.
             </p>
         </div>
     </div>

@@ -1,12 +1,12 @@
 @extends('layouts.page')
 
-@section('title', 'Image Converter Online Free — Convert JPG to PNG, PNG to WebP, WebP to JPG | CompresslyPro')
-@section('description', 'Free online image converter. Convert JPG to PNG, PNG to JPG, WebP to JPG, JPG to WebP instantly. No signup, no file size limits. High-quality image format conversion in seconds.')
+@section('title', config('seo_tools.convert.title'))
+@section('description', config('seo_tools.convert.meta'))
 @section('keywords', 'image converter online free, jpg to png, png to jpg, webp to jpg, jpg to webp, png to webp, webp to png, convert image format online, convert jpg to png free, convert png to jpg online, image format converter, jpg converter, png converter, webp converter, convert photo online, change image format')
 @section('canonical', route('tool.convert'))
 @section('og_type', 'website')
-@section('og_title', 'Image Converter — Convert JPG PNG WebP Online Free, No Signup')
-@section('og_description', 'Convert JPG to PNG, PNG to JPG, WebP to JPG and more online for free. No signup, instant results, high-quality image format conversion.')
+@section('og_title', config('seo_tools.convert.title'))
+@section('og_description', config('seo_tools.convert.meta'))
 
 @section('breadcrumb')
     <li class="flex items-center gap-1.5">
@@ -17,102 +17,7 @@
 @endsection
 
 @section('head')
-@verbatim
-<script type="application/ld+json">
-{
-    "@context": "https://schema.org",
-    "@graph": [
-        {
-            "@type": "SoftwareApplication",
-            "name": "CompresslyPro Image Converter",
-            "description": "Free online image converter. Convert between JPG, PNG and WebP formats instantly.",
-            "image": "https://compresslypro.com/og-image.png",
-            "url": "https://compresslypro.com/convert",
-            "applicationCategory": "MultimediaApplication",
-            "operatingSystem": "All",
-            "isAccessibleForFree": true,
-            "offers": {
-                "@type": "Offer",
-                "price": "0",
-                "priceCurrency": "USD",
-                "availability": "https://schema.org/InStock",
-                "priceValidUntil": "2030-12-31"
-            },
-            "aggregateRating": {
-                "@type": "AggregateRating",
-                "ratingValue": "4.8",
-                "reviewCount": "1,943",
-                "bestRating": "5",
-                "worstRating": "1"
-            }
-        },
-        {
-            "@type": "HowTo",
-            "name": "How to Convert Image Formats Online",
-            "description": "Convert between JPG, PNG and WebP image formats in three easy steps.",
-            "totalTime": "PT1M",
-            "tool": { "@type": "HowToTool", "name": "CompresslyPro Image Converter" },
-            "step": [
-                {
-                    "@type": "HowToStep",
-                    "position": 1,
-                    "name": "Upload your image",
-                    "text": "Drag and drop a JPG, PNG, or WebP file into the converter, or click to browse your files."
-                },
-                {
-                    "@type": "HowToStep",
-                    "position": 2,
-                    "name": "Choose the output format",
-                    "text": "Select your target format — JPG, PNG, or WebP. The converter automatically handles the conversion with optimal settings."
-                },
-                {
-                    "@type": "HowToStep",
-                    "position": 3,
-                    "name": "Download the converted image",
-                    "text": "Click Download to save your newly converted file. The original image remains unchanged."
-                }
-            ]
-        },
-        {
-            "@type": "FAQPage",
-            "mainEntity": [
-                {
-                    "@type": "Question",
-                    "name": "Does converting formats lose quality?",
-                    "acceptedAnswer": {
-                        "@type": "Answer",
-                        "text": "Converting to a lossless format (PNG, lossless WebP) preserves all quality. Converting to a lossy format (JPG, lossy WebP) may introduce minor compression artifacts, but our converter uses optimal settings to minimise any quality impact."
-                    }
-                },
-                {
-                    "@type": "Question",
-                    "name": "Can I convert multiple images at once?",
-                    "acceptedAnswer": {
-                        "@type": "Answer",
-                        "text": "The converter processes one image at a time. For batch operations, use our Batch Compressor which can handle up to 20 images simultaneously."
-                    }
-                },
-                {
-                    "@type": "Question",
-                    "name": "Is the conversion done on my device?",
-                    "acceptedAnswer": {
-                        "@type": "Answer",
-                        "text": "The conversion is processed on our secure servers for the best quality results. All files are automatically deleted within 30 minutes."
-                    }
-                }
-            ]
-        },
-        {
-            "@type": "BreadcrumbList",
-            "itemListElement": [
-                { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://compresslypro.com" },
-                { "@type": "ListItem", "position": 2, "name": "Image Converter", "item": "https://compresslypro.com/convert" }
-            ]
-        }
-    ]
-}
-</script>
-@endverbatim
+@include('partials.seo.tool-schema', ['tool' => 'convert'])
 @endsection
 
 @section('content')
@@ -126,9 +31,11 @@
             Convert Images <span class="gradient-text">Online Free</span>
         </h1>
         <p class="text-lg text-gray-500 max-w-2xl mx-auto leading-relaxed">
-            Convert between <strong class="text-gray-700">JPG, PNG, and WebP</strong> formats instantly. High-quality conversion with no file size limits and no registration required.
+            Convert between <strong class="text-gray-700">JPG, PNG, WebP and AVIF</strong> instantly. Private conversion in your browser, with no upload and no registration required.
         </p>
     </div>
+
+    @include('partials.seo.tool-answer', ['tool' => 'convert'])
 
     <div id="tool" class="max-w-2xl mx-auto mb-14 scroll-mt-24">
         @include('partials.studio', ['tab'=>'export','format'=>'webp'])
@@ -136,12 +43,7 @@
 
     <div class="bg-white rounded-2xl border border-gray-200/60 shadow-sm p-8 sm:p-10 mb-10">
         <div class="prose max-w-none">
-            <h2>How to Convert Image Formats Online</h2>
-            <ol>
-                <li><strong>Upload your image.</strong> Drag and drop a JPG, PNG, or WebP file into the converter, or click to browse your files.</li>
-                <li><strong>Choose the output format.</strong> Select your target format — JPG, PNG, or WebP. The converter automatically handles the conversion with optimal settings.</li>
-                <li><strong>Download the converted image.</strong> Click Download to save your newly converted file. The original image remains unchanged.</li>
-            </ol>
+            @include('partials.seo.tool-steps', ['tool' => 'convert'])
 
             <h2>Supported Conversions</h2>
             <table>
@@ -175,15 +77,7 @@
                 <li><strong>Transparency support</strong> — unlike JPEG, WebP handles alpha channels</li>
             </ul>
 
-            <h2>Frequently Asked Questions</h2>
-            <h3>Does converting formats lose quality?</h3>
-            <p>Converting to a lossless format (PNG, lossless WebP) preserves all quality. Converting to a lossy format (JPG, lossy WebP) may introduce minor compression artifacts, but our converter uses optimal settings to minimise any quality impact.</p>
-
-            <h3>Can I convert multiple images at once?</h3>
-            <p>The converter processes one image at a time. For batch operations, use our <a href="{{ route('tool.batch') }}">Batch Compressor</a> which can handle up to 20 images simultaneously.</p>
-
-            <h3>Is the conversion done on my device?</h3>
-            <p>The conversion is processed on our secure servers for the best quality results. All files are automatically deleted within 30 minutes.</p>
+            @include('partials.seo.tool-faq', ['tool' => 'convert'])
         </div>
     </div>
 

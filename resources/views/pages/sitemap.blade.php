@@ -16,7 +16,7 @@
             <h2 class="text-xl font-bold text-gray-900 mb-4">Core Pages</h2>
             <ul class="space-y-2 text-brand-700">
                 <li><a class="hover:underline" href="/">Home</a></li>
-                <li><a class="hover:underline" href="/about">About</a></li>
+                <li><a class="hover:underline" href="/about">About CompresslyPro</a></li>
                 <li><a class="hover:underline" href="/contact">Contact</a></li>
                 <li><a class="hover:underline" href="/blog">Blog</a></li>
                 <li><a class="hover:underline" href="/sitemap.xml">XML Sitemap</a></li>
@@ -24,28 +24,23 @@
         </article>
 
         <article class="bg-white border border-gray-200 rounded-2xl p-6 shadow-sm">
-            <h2 class="text-xl font-bold text-gray-900 mb-4">Image Tools</h2>
+            <h2 class="text-xl font-bold text-gray-900 mb-4">Image &amp; PDF Tools</h2>
             <ul class="space-y-2 text-brand-700">
-                <li><a class="hover:underline" href="{{ route('tool.compress') }}">All-in-One Image Compressor</a></li>
-                <li><a class="hover:underline" href="{{ route('tool.compress.jpg') }}">JPG Compressor</a></li>
-                <li><a class="hover:underline" href="{{ route('tool.compress.webp') }}">WebP Compressor</a></li>
-                <li><a class="hover:underline" href="{{ route('tool.compress.gif') }}">GIF Compressor</a></li>
-                <li><a class="hover:underline" href="{{ route('tool.convert') }}">Image Converter</a></li>
-                <li><a class="hover:underline" href="{{ route('tool.resize') }}">Image Resizer</a></li>
-                <li><a class="hover:underline" href="{{ route('tool.batch') }}">Batch Compressor</a></li>
-                <li><a class="hover:underline" href="{{ route('tool.watermark') }}">Watermark Tool</a></li>
-                <li><a class="hover:underline" href="{{ route('tool.img2pdf') }}">Image to PDF</a></li>
-                <li><a class="hover:underline" href="{{ route('tool.pdf2img') }}">PDF to Image</a></li>
+                @foreach($tools as $t)
+                <li><a class="hover:underline" href="{{ url($t['path']) }}">{{ $t['name'] }}</a></li>
+                @endforeach
             </ul>
         </article>
 
         <article class="bg-white border border-gray-200 rounded-2xl p-6 shadow-sm md:col-span-2">
-            <h2 class="text-xl font-bold text-gray-900 mb-4">Blog Posts</h2>
+            <h2 class="text-xl font-bold text-gray-900 mb-4">Guides &amp; Blog Posts</h2>
             <ul class="grid gap-2 sm:grid-cols-2 text-brand-700">
-                @foreach($blogSlugs as $slug)
-                <li>
-                    <a class="hover:underline" href="{{ url('/blog/' . $slug) }}">{{ ucwords(str_replace('-', ' ', $slug)) }}</a>
-                </li>
+                @foreach($guides as $slug => $title)
+                <li><a class="hover:underline" href="{{ url('/blog/' . $slug) }}">{{ $title }}</a></li>
+                @endforeach
+                @foreach($posts as $post)
+                @continue(isset($guides[$post->slug]))
+                <li><a class="hover:underline" href="{{ url('/blog/' . $post->slug) }}">{{ $post->title }}</a></li>
                 @endforeach
             </ul>
         </article>

@@ -1,12 +1,12 @@
 @extends('layouts.page')
 
-@section('title', 'JPG Compressor — Compress JPG Images Online Free, Reduce JPEG Size | CompresslyPro')
-@section('description', 'Free online JPG & JPEG image compressor. Compress JPG photos up to 90% smaller without visible quality loss. Fast, free, no signup, privacy-first.')
+@section('title', config('seo_tools.compress_jpg.title'))
+@section('description', config('seo_tools.compress_jpg.meta'))
 @section('keywords', 'jpg compressor, compress jpg online, reduce jpeg size, compress jpeg image, jpg size reducer, shrink jpg photo, compress jpg to 100kb, compress jpg to 200kb, online jpg optimizer')
 @section('canonical', route('tool.compress.jpg'))
 @section('og_type', 'website')
-@section('og_title', 'JPG Compressor — Compress JPG & JPEG Images Online Free')
-@section('og_description', 'Compress JPG and JPEG photos up to 90% smaller online for free. Adjustable quality control with real-time before/after comparison.')
+@section('og_title', config('seo_tools.compress_jpg.title'))
+@section('og_description', config('seo_tools.compress_jpg.meta'))
 
 @section('breadcrumb')
     <li class="flex items-center gap-1.5">
@@ -21,78 +21,7 @@
 @endsection
 
 @section('head')
-@verbatim
-<script type="application/ld+json">
-{
-    "@context": "https://schema.org",
-    "@graph": [
-        {
-            "@type": "SoftwareApplication",
-            "name": "CompresslyPro JPG Compressor",
-            "description": "Free online JPG and JPEG compressor that reduces photo file sizes by up to 90% without visible quality loss.",
-            "image": "https://compresslypro.com/og-image.png",
-            "url": "https://compresslypro.com/compress-jpg",
-            "applicationCategory": "MultimediaApplication",
-            "operatingSystem": "All",
-            "isAccessibleForFree": true,
-            "offers": {
-                "@type": "Offer",
-                "price": "0",
-                "priceCurrency": "USD",
-                "availability": "https://schema.org/InStock"
-            }
-        },
-        {
-            "@type": "HowTo",
-            "name": "How to Compress JPG Images Online",
-            "description": "Compress JPG and JPEG files online for free in three easy steps.",
-            "totalTime": "PT1M",
-            "step": [
-                {
-                    "@type": "HowToStep",
-                    "position": 1,
-                    "name": "Upload JPG photo",
-                    "text": "Drag and drop your JPG or JPEG image file into the compressor."
-                },
-                {
-                    "@type": "HowToStep",
-                    "position": 2,
-                    "name": "Adjust quality slider",
-                    "text": "Choose your desired compression quality level from 10% to 90%."
-                },
-                {
-                    "@type": "HowToStep",
-                    "position": 3,
-                    "name": "Download compressed JPG",
-                    "text": "Preview the compressed image and click Download to save."
-                }
-            ]
-        },
-        {
-            "@type": "FAQPage",
-            "mainEntity": [
-                {
-                    "@type": "Question",
-                    "name": "How do I compress a JPG file online for free?",
-                    "acceptedAnswer": {
-                        "@type": "Answer",
-                        "text": "Upload your JPG or JPEG image to CompresslyPro JPG Compressor, adjust the quality slider to your preferred setting (50-60% recommended), and click Download."
-                    }
-                },
-                {
-                    "@type": "Question",
-                    "name": "Can I compress a JPG image to 100KB or 200KB?",
-                    "acceptedAnswer": {
-                        "@type": "Answer",
-                        "text": "Yes, adjusting the quality slider allows you to reduce JPG file size to under 100KB or 200KB depending on initial image dimensions."
-                    }
-                }
-            ]
-        }
-    ]
-}
-</script>
-@endverbatim
+@include('partials.seo.tool-schema', ['tool' => 'compress_jpg'])
 @endsection
 
 @section('content')
@@ -112,6 +41,8 @@
     </div>
 
     {{-- Call to Action Card --}}
+    @include('partials.seo.tool-answer', ['tool' => 'compress_jpg'])
+
     <div id="tool" class="max-w-2xl mx-auto mb-14 scroll-mt-24">
         @include('partials.studio', ['tab'=>'export','format'=>'jpeg'])
     </div>
@@ -127,6 +58,9 @@
             <li><strong>50–60%:</strong> Standard web optimization. Achieves 60–80% size reduction.</li>
             <li><strong>30–45%:</strong> High compression for email newsletters and rapid mobile loading.</li>
         </ul>
+
+        @include('partials.seo.tool-steps', ['tool' => 'compress_jpg'])
+        @include('partials.seo.tool-faq', ['tool' => 'compress_jpg'])
     </div>
 
     {{-- Related Tools & Guides --}}

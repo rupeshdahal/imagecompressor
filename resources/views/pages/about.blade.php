@@ -52,6 +52,7 @@
     <div class="bg-white rounded-2xl border border-gray-200/60 shadow-sm p-8 sm:p-10 mb-10">
         <div class="prose max-w-none">
             <h2>Our Mission</h2>
+            <p><strong>CompresslyPro</strong> (also written <em>Compressly Pro</em>, at compresslypro.com) is a free set of image and PDF tools that run in your browser. Read <a href="/blog/compresslypro-free-image-compressor">what CompresslyPro is and how it works</a>.</p>
             <p>
                 Every day, millions of people need to compress an image for an email, optimise photos for a website, convert between formats, or resize for social media. Most tools online are either paid, require signups, add watermarks, or are cluttered with confusing ads. We wanted to change that.
             </p>
@@ -64,7 +65,7 @@
             <ol>
                 <li><strong>Image Compressor</strong> — Reduce JPG, PNG, WebP and GIF file sizes by up to 90% with adjustable quality and a real-time before/after comparison slider.</li>
                 <li><strong>Image Format Converter</strong> — Convert between JPG, PNG and WebP formats instantly with high-quality output.</li>
-                <li><strong>Batch Compressor</strong> — Upload up to 20 images at once, compress them in parallel, and download all results as a single ZIP file.</li>
+                <li><strong>Batch Compressor</strong> — Add up to 100 images at once, compress them in parallel in your browser, and download all results as a single ZIP file.</li>
                 <li><strong>Image Resizer</strong> — Resize by percentage, max width/height, or exact pixel dimensions with automatic aspect ratio preservation.</li>
                 <li><strong>Watermark Tool</strong> — Add custom text watermarks with adjustable position, font, opacity, rotation, and tile mode for professional image protection.</li>
                 <li><strong>Image to PDF Converter</strong> — Turn any JPG, PNG or WebP image into a PDF document with page size and orientation options.</li>
@@ -75,7 +76,7 @@
 
             <h3>🔒 Privacy First</h3>
             <p>
-                Your images are your business — not ours. Every file uploaded to CompresslyPro is <strong>automatically and permanently deleted within 30 minutes</strong>. We never store, analyse, share, or sell your images. All processing happens on our secure servers with HTTPS encryption, and we use isolated, access-controlled directories for every upload.
+                Your images are your business — not ours. Every CompresslyPro tool runs <strong>entirely in your browser, so your files are never uploaded</strong>. We never receive, store, analyse, share, or sell your images or PDFs. We only collect anonymous usage numbers (which tool, formats, file sizes) after a download.
             </p>
 
             <h3>💰 Always Free</h3>
@@ -85,7 +86,7 @@
 
             <h3>⚡ Fast & Reliable</h3>
             <p>
-                Speed matters. Our backend is optimised for rapid image processing. Most operations complete in under 3 seconds, even for large files. For files over 2MB, we use intelligent chunked uploading so you never lose progress on large uploads.
+                Speed matters. Because files are processed on your own device there is no upload or download wait. Most images finish in well under a second, and batches run in parallel across your CPU cores.
             </p>
 
             <h3>📱 Accessible Everywhere</h3>
@@ -111,7 +112,7 @@
                 CompresslyPro uses industry-leading image processing libraries to deliver optimal compression ratios without visible quality loss. Our smart compression algorithms analyse each image and apply the most effective compression strategy based on the content type — whether it's a photograph, screenshot, graphic, or illustration.
             </p>
             <p>
-                We support files up to 20MB and handle batch processing of up to 20 images simultaneously. Our chunked upload system ensures reliable transfers even on slower connections, and our auto-cleanup system guarantees your files are deleted within 30 minutes of processing.
+                We support files up to 100 MB each and batches of up to 100 images. Very large images need more memory, so the practical limit depends on your device. Nothing is uploaded, so there is nothing to delete from our servers.
             </p>
 
             <h2>Why We Built CompresslyPro</h2>

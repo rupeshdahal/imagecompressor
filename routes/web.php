@@ -2,6 +2,7 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AnalyticsController;
+use App\Http\Controllers\LlmsController;
 use App\Http\Controllers\ReportController;
 use App\Http\Controllers\AdminController;
 use App\Http\Controllers\AdminBlogController;
@@ -73,62 +74,66 @@ Route::get('/blog/feed.xml', [BlogController::class, 'feed'])->name('blog.feed')
 Route::get('/blog/category/{slug}', [BlogController::class, 'byCategory'])->name('blog.category');
 Route::get('/blog/tag/{slug}', [BlogController::class, 'byTag'])->name('blog.tag');
 Route::get('/blog/author/{name}', [BlogController::class, 'byAuthor'])->name('blog.author')->where('name', '[a-zA-Z0-9\-\s]+');
-Route::get('/sitemap', fn () => view('pages.sitemap', ['blogSlugs' => $blogSlugs]))->name('sitemap.html');
+Route::get('/sitemap', fn () => view('pages.sitemap', [
+    'guides' => \App\Http\Controllers\BlogController::guideIndex(),
+    'posts' => Post::published()->latest('published_at')->get(['slug', 'title']),
+    'tools' => config('seo_tools'),
+]))->name('sitemap.html');
 
 Route::get('/sitemap.xml', function () use ($blogSlugs) {
-    $baseUrl = config('app.url', 'https://compresslypro.com');
-    $staticUrls = [
-        '/',
-        '/compress',
-        '/compress-jpg',
-        '/compress-webp',
-        '/compress-gif',
-        '/convert',
-        '/resize',
-        '/batch-compress',
-        '/watermark',
-        '/image-to-pdf',
-        '/pdf-to-image',
-        '/about',
-        '/contact',
-        '/privacy-policy',
-        '/terms',
-        '/sitemap',
-        '/blog',
-    ];
+    $baseUrl = rtrim(config('app.url', 'https://compresslypro.com'), '/');
+    // lastmod reflects when the page's own files last changed, not "today".
+    $mod = fn (string ...$files) => date('Y-m-d', max(array_map(fn ($f) => @filemtime(base_path($f)) ?: time(), $files)));
 
-    $xml = '<?xml version="1.0" encoding="UTF-8"?>' . "\n";
-    $xml .= '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' . "\n";
-
-    foreach ($staticUrls as $url) {
-        $xml .= '  <url><loc>' . htmlspecialchars($baseUrl . $url) . '</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>' . "\n";
+    $entries = [['/', '1.0', 'weekly', $mod('resources/views/home.blade.php', 'config/seo_home.php'), true]];
+    foreach (config('seo_tools') as $key => $tool) {
+        $view = 'resources/views/tools/' . (['compress-from-url' => 'url-compress'][basename($tool['path'])] ?? basename($tool['path'])) . '.blade.php';
+        $entries[] = [$tool['path'], '0.9', 'weekly', $mod($view, 'config/seo_tools.php'), true];
     }
-
+    $entries[] = ['/blog', '0.7', 'weekly', $mod('resources/views/blog/index.blade.php'), false];
+    foreach (config('seo_guides') as $slug => $guide) {
+        $entries[] = ['/blog/' . $slug, '0.7', 'monthly', $guide['modified'] ?? $guide['published'] ?? $mod('config/seo_guides.php'), false];
+    }
     foreach ($blogSlugs as $slug) {
-        $xml .= '  <url><loc>' . htmlspecialchars($baseUrl . '/blog/' . $slug) . '</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>' . "\n";
+        $file = 'resources/views/blog/' . $slug . '.blade.php';
+        $entries[] = ['/blog/' . $slug, '0.6', 'monthly', file_exists(base_path($file)) ? $mod($file) : null, false];
     }
-
-    // Dynamic published posts
     foreach (Post::published()->latest('published_at')->get(['slug', 'updated_at']) as $post) {
-        $xml .= '  <url><loc>' . htmlspecialchars($baseUrl . '/blog/' . $post->slug) . '</loc>';
-        if ($post->updated_at) {
-            $xml .= '<lastmod>' . $post->updated_at->toDateString() . '</lastmod>';
-        }
-        $xml .= '<changefreq>monthly</changefreq><priority>0.6</priority></url>' . "\n";
+        $entries[] = ['/blog/' . $post->slug, '0.6', 'monthly', $post->updated_at?->toDateString(), false];
     }
-
-    // Blog category and tag pages
     foreach (\App\Models\Category::all(['slug']) as $cat) {
-        $xml .= '  <url><loc>' . htmlspecialchars($baseUrl . '/blog/category/' . $cat->slug) . '</loc><changefreq>weekly</changefreq><priority>0.4</priority></url>' . "\n";
+        $entries[] = ['/blog/category/' . $cat->slug, '0.4', 'weekly', null, false];
     }
     foreach (\App\Models\Topic::all(['slug']) as $topic) {
-        $xml .= '  <url><loc>' . htmlspecialchars($baseUrl . '/blog/tag/' . $topic->slug) . '</loc><changefreq>weekly</changefreq><priority>0.4</priority></url>' . "\n";
+        $entries[] = ['/blog/tag/' . $topic->slug, '0.4', 'weekly', null, false];
+    }
+    foreach (['/about' => ['0.5', 'resources/views/pages/about.blade.php'], '/contact' => ['0.4', 'resources/views/pages/contact.blade.php'],
+              '/privacy-policy' => ['0.3', 'resources/views/legal/privacy.blade.php'], '/terms' => ['0.3', 'resources/views/legal/terms.blade.php'],
+              '/sitemap' => ['0.2', 'resources/views/pages/sitemap.blade.php']] as $path => [$prio, $file]) {
+        $entries[] = [$path, $prio, 'monthly', $mod($file), false];
     }
 
-    $xml .= '</urlset>';
+    $xml = '<?xml version="1.0" encoding="UTF-8"?>' . "\n"
+        . '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">' . "\n";
+    $seen = [];
+    foreach ($entries as [$path, $priority, $freq, $lastmod, $image]) {
+        if (isset($seen[$path])) {
+            continue;
+        }
+        $seen[$path] = true;
+        $xml .= '  <url><loc>' . htmlspecialchars($baseUrl . $path) . '</loc>'
+            . ($lastmod ? '<lastmod>' . $lastmod . '</lastmod>' : '')
+            . '<changefreq>' . $freq . '</changefreq><priority>' . $priority . '</priority>'
+            . ($image ? '<image:image><image:loc>' . htmlspecialchars($baseUrl . '/og-image.png') . '</image:loc></image:image>' : '')
+            . '</url>' . "\n";
+    }
 
-    return response($xml, 200, ['Content-Type' => 'text/xml; charset=UTF-8']);
+    return response($xml . '</urlset>', 200, ['Content-Type' => 'application/xml; charset=UTF-8']);
 })->name('sitemap.xml');
+
+// Plain-text guides for AI assistants and answer engines (see https://llmstxt.org)
+Route::get('/llms.txt', [LlmsController::class, 'index'])->name('llms');
+Route::get('/llms-full.txt', [LlmsController::class, 'full'])->name('llms.full');
 
 Route::get('/blog/{slug}', [BlogController::class, 'show'])->name('blog.show')->where('slug', '[a-z0-9\-]+');
 

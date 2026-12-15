@@ -261,7 +261,7 @@
                 <div class="relative">
                     <h2 class="text-xl sm:text-2xl font-bold mb-3 text-white">Optimize Your Web Images Today</h2>
                     <p class="text-indigo-100/90 mb-6 max-w-lg mx-auto text-sm sm:text-base">Compress JPG, PNG &amp; WebP files up to 90% smaller online for free with CompresslyPro.</p>
-                    <a href="/#compress" class="inline-flex items-center gap-2 bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold px-6 sm:px-8 py-3 sm:py-3.5 rounded-xl sm:rounded-2xl shadow-lg transition-all text-sm sm:text-base hover:scale-105">
+                    <a href="/compress" class="inline-flex items-center gap-2 bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold px-6 sm:px-8 py-3 sm:py-3.5 rounded-xl sm:rounded-2xl shadow-lg transition-all text-sm sm:text-base hover:scale-105">
                         Compress Images Now
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
                     </a>

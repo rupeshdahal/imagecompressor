@@ -122,8 +122,8 @@
 
             <h3>How to Fix LCP</h3>
             <ul>
-                <li><strong>Compress the LCP image.</strong> Use our <a href="/#compress">Image Compressor</a> to reduce the hero image to under 200 KB while maintaining visual quality. Quality 70–80% is ideal for hero images.</li>
-                <li><strong>Use WebP format.</strong> Convert your hero image to WebP with our <a href="/#convert">Image Converter</a> for an additional 25–35% size reduction over JPEG.</li>
+                <li><strong>Compress the LCP image.</strong> Use our <a href="/compress">Image Compressor</a> to reduce the hero image to under 200 KB while maintaining visual quality. Quality 70–80% is ideal for hero images.</li>
+                <li><strong>Use WebP format.</strong> Convert your hero image to WebP with our <a href="/convert">Image Converter</a> for an additional 25–35% size reduction over JPEG.</li>
                 <li><strong>Resize to appropriate dimensions.</strong> Serve the hero image at 2× the display width maximum. If the hero displays at 1200px, resize to 2400px wide.</li>
                 <li><strong>Add <code>fetchpriority="high"</code></strong> to the LCP image tag. This tells the browser to prioritise downloading this image over other resources.</li>
                 <li><strong>Do NOT lazy-load the LCP image.</strong> Remove <code>loading="lazy"</code> from your hero image. It should load eagerly.</li>
@@ -182,8 +182,8 @@
             <h2>Complete CWV Image Optimisation Checklist</h2>
             <ol>
                 <li>✅ Identify your LCP element (usually a hero image) using PageSpeed Insights</li>
-                <li>✅ Compress the LCP image to under 200 KB with our <a href="/#compress">compressor</a></li>
-                <li>✅ Convert to WebP format with our <a href="/#convert">converter</a></li>
+                <li>✅ Compress the LCP image to under 200 KB with our <a href="/compress">compressor</a></li>
+                <li>✅ Convert to WebP format with our <a href="/convert">converter</a></li>
                 <li>✅ Add <code>fetchpriority="high"</code> to the LCP image</li>
                 <li>✅ Remove <code>loading="lazy"</code> from the LCP image</li>
                 <li>✅ Preload the LCP image in <code>&lt;head&gt;</code></li>
@@ -212,7 +212,7 @@
 
             <h2>Start Improving Your CWV Scores</h2>
             <p>
-                Begin with the highest-impact optimisation: compress and convert your hero image. Use our <a href="/#compress">Image Compressor</a> and <a href="/#convert">Image Converter</a> to get it under 200 KB in WebP format. Then work through the checklist above for all remaining images.
+                Begin with the highest-impact optimisation: compress and convert your hero image. Use our <a href="/compress">Image Compressor</a> and <a href="/convert">Image Converter</a> to get it under 200 KB in WebP format. Then work through the checklist above for all remaining images.
             </p>
         </div>
     </div>

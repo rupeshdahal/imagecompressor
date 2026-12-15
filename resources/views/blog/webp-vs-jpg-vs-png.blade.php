@@ -250,7 +250,7 @@
 
             <h2>How to Convert Between Formats</h2>
             <p>
-                Use our free <a href="/#convert">Image Converter</a> to convert between JPEG, PNG, WebP, and GIF instantly — right in your browser. No uploads to external servers, no file size limits, and no registration required. You can also <a href="/#batch">batch convert</a> up to 20 images at once.
+                Use our free <a href="/convert">Image Converter</a> to convert between JPEG, PNG, WebP, and GIF instantly — right in your browser. No uploads to external servers and no registration required. You can also <a href="/batch-compress">batch convert</a> up to 100 images at once.
             </p>
 
             <h2>Bottom Line</h2>

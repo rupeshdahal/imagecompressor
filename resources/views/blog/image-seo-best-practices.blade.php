@@ -133,9 +133,9 @@
                 Page speed is a confirmed Google ranking factor. Large, uncompressed images are the number one cause of slow pages. Follow these rules:
             </p>
             <ul>
-                <li><strong>Compress all images</strong> before uploading. Use our <a href="/#compress">Image Compressor</a> to reduce file sizes by 40–80% without visible quality loss.</li>
+                <li><strong>Compress all images</strong> before uploading. Use our <a href="/compress">Image Compressor</a> to reduce file sizes by 40–80% without visible quality loss.</li>
                 <li><strong>Use WebP format</strong> for the best size-to-quality ratio. WebP images are 25–35% smaller than JPEG at equivalent visual quality. See our <a href="/blog/webp-vs-jpg-vs-png">format comparison guide</a>.</li>
-                <li><strong>Resize to display dimensions.</strong> Don't serve a 4000px-wide image when it's displayed at 800px. Use our <a href="/#resize">Image Resizer</a> to match image dimensions to their display size (2× for Retina).</li>
+                <li><strong>Resize to display dimensions.</strong> Don't serve a 4000px-wide image when it's displayed at 800px. Use our <a href="/resize">Image Resizer</a> to match image dimensions to their display size (2× for Retina).</li>
                 <li><strong>Target under 200 KB</strong> for most web images. Hero images can be up to 300 KB. Thumbnails should be under 50 KB.</li>
             </ul>
 
@@ -197,7 +197,7 @@
             <ol>
                 <li>✅ Descriptive, keyword-rich alt text (under 125 characters)</li>
                 <li>✅ Descriptive file names with hyphens (not underscores)</li>
-                <li>✅ Compressed to under 200 KB (use our <a href="/#compress">compressor</a>)</li>
+                <li>✅ Compressed to under 200 KB (use our <a href="/compress">compressor</a>)</li>
                 <li>✅ WebP format for best performance</li>
                 <li>✅ Resized to display dimensions (2× for Retina)</li>
                 <li>✅ Responsive images with <code>srcset</code></li>
