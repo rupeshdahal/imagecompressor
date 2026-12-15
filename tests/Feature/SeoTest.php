@@ -91,4 +91,47 @@ class SeoTest extends TestCase
         }
         $this->assertStringContainsString('<lastmod>', $xml);
     }
+
+    #[DataProvider('toolPaths')]
+    public function test_title_and_description_lengths(string $path, string $key): void
+    {
+        $t = config("seo_tools.$key");
+        $this->assertLessThanOrEqual(62, mb_strlen($t['title']), "$key title too long");
+        $this->assertLessThanOrEqual(160, mb_strlen($t['meta']), "$key description too long");
+        $html = $this->get($path)->getContent();
+        $this->assertStringContainsString('<title>' . e($t['title']) . '</title>', $html);
+    }
+
+    public function test_titles_and_descriptions_are_unique(): void
+    {
+        $tools = collect(config('seo_tools'));
+        $this->assertSame($tools->count(), $tools->pluck('title')->unique()->count());
+        $this->assertSame($tools->count(), $tools->pluck('meta')->unique()->count());
+    }
+
+    public function test_built_in_guides_are_reachable_and_listed_links_resolve(): void
+    {
+        foreach (\App\Http\Controllers\BlogController::STATIC_GUIDES as $slug) {
+            $this->get('/blog/' . $slug)->assertOk();
+        }
+        $this->get('/blog/not-a-real-guide')->assertNotFound();
+        foreach (['/llms.txt', '/llms-full.txt'] as $file) {
+            preg_match_all('#\((http[^)]+)\)#', $this->get($file)->getContent(), $m);
+            foreach (array_unique($m[1]) as $url) {
+                $path = parse_url($url, PHP_URL_PATH);
+                if ($path && !str_ends_with($path, '.txt') && !str_ends_with($path, '.xml')) {
+                    $this->get($path)->assertOk();
+                }
+            }
+        }
+    }
+
+    public function test_blog_guides_have_no_stale_limits(): void
+    {
+        foreach (\App\Http\Controllers\BlogController::STATIC_GUIDES as $slug) {
+            $text = strip_tags($this->get('/blog/' . $slug)->getContent());
+            $this->assertStringNotContainsString('up to 20 images', $text, $slug);
+            $this->assertStringNotContainsString('not re-compressed', $text, $slug);
+        }
+    }
 }
