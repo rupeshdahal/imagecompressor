@@ -1,12 +1,12 @@
 @extends('layouts.page')
 
-@section('title', 'Image Converter Online Free — Convert JPG to PNG, PNG to WebP, WebP to JPG | CompresslyPro')
-@section('description', 'Free online image converter. Convert JPG to PNG, PNG to JPG, WebP to JPG, JPG to WebP instantly. No signup, no file size limits. High-quality image format conversion in seconds.')
+@section('title', config('seo_tools.convert.title'))
+@section('description', config('seo_tools.convert.meta'))
 @section('keywords', 'image converter online free, jpg to png, png to jpg, webp to jpg, jpg to webp, png to webp, webp to png, convert image format online, convert jpg to png free, convert png to jpg online, image format converter, jpg converter, png converter, webp converter, convert photo online, change image format')
 @section('canonical', route('tool.convert'))
 @section('og_type', 'website')
-@section('og_title', 'Image Converter — Convert JPG PNG WebP Online Free, No Signup')
-@section('og_description', 'Convert JPG to PNG, PNG to JPG, WebP to JPG and more online for free. No signup, instant results, high-quality image format conversion.')
+@section('og_title', config('seo_tools.convert.title'))
+@section('og_description', config('seo_tools.convert.meta'))
 
 @section('breadcrumb')
     <li class="flex items-center gap-1.5">
@@ -31,7 +31,7 @@
             Convert Images <span class="gradient-text">Online Free</span>
         </h1>
         <p class="text-lg text-gray-500 max-w-2xl mx-auto leading-relaxed">
-            Convert between <strong class="text-gray-700">JPG, PNG, and WebP</strong> formats instantly. High-quality conversion with no file size limits and no registration required.
+            Convert between <strong class="text-gray-700">JPG, PNG, WebP and AVIF</strong> instantly. Private conversion in your browser, with no upload and no registration required.
         </p>
     </div>
 
