@@ -252,6 +252,7 @@
                             <a href="{{ route('tool.watermark') }}" class="block px-4 py-2 text-xs font-medium text-indigo-200/80 hover:text-white hover:bg-indigo-600/30 transition-colors">Watermark Image</a>
                             <a href="{{ route('tool.img2pdf') }}" class="block px-4 py-2 text-xs font-medium text-indigo-200/80 hover:text-white hover:bg-indigo-600/30 transition-colors">Image to PDF</a>
                             <a href="{{ route('tool.pdf2img') }}" class="block px-4 py-2 text-xs font-medium text-indigo-200/80 hover:text-white hover:bg-indigo-600/30 transition-colors">PDF to Image</a>
+                            <a href="{{ route('tool.url') }}" class="block px-4 py-2 text-xs font-medium text-indigo-200/80 hover:text-white hover:bg-indigo-600/30 transition-colors">Compress from URL</a>
                         </div>
                     </div>
 
