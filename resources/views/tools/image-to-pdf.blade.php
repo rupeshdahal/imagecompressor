@@ -1,12 +1,12 @@
 @extends('layouts.page')
 
-@section('title', 'Image to PDF Converter Free Online — JPG PNG WebP to PDF | CompresslyPro')
-@section('description', 'Free image to PDF converter online. Convert JPG, PNG, WebP to PDF instantly. Merge multiple images into one PDF with custom page size (A4, Letter) and orientation. No signup.')
+@section('title', config('seo_tools.img2pdf.title'))
+@section('description', config('seo_tools.img2pdf.meta'))
 @section('keywords', 'image to pdf, jpg to pdf, png to pdf, convert image to pdf online free, jpg to pdf converter free, convert jpg to pdf, png to pdf online, merge images to pdf, photos to pdf, multiple images to pdf, image to pdf free online, jpg to pdf free, jpg to pdf without watermark, convert photos to pdf')
 @section('canonical', route('tool.img2pdf'))
 @section('og_type', 'website')
-@section('og_title', 'Free Image to PDF Converter — Merge Multiple Images into One PDF')
-@section('og_description', 'Convert JPG, PNG, WebP images to PDF. Merge multiple images into one document. Choose page size, orientation, and margins. Free online tool.')
+@section('og_title', config('seo_tools.img2pdf.title'))
+@section('og_description', config('seo_tools.img2pdf.meta'))
 
 @section('breadcrumb')
     <li class="flex items-center gap-1.5">
