@@ -2,7 +2,6 @@
 
 namespace App\Providers;
 
-use Illuminate\Support\Facades\File;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
@@ -20,8 +19,6 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        // Git doesn't track empty folders, so make sure the processing dirs exist.
-        File::ensureDirectoryExists(storage_path('app/public/uploads'));
-        File::ensureDirectoryExists(storage_path('app/temp-uploads'));
+        //
     }
 }
