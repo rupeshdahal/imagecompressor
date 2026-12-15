@@ -1,12 +1,12 @@
 @extends('layouts.page')
 
-@section('title', 'Add Watermark to Image Free Online — Text Watermark Generator | CompresslyPro')
-@section('description', 'Free online watermark tool. Add custom text watermarks to images — set position, opacity, font size, rotation, and color. Protect your photos. No signup, instant download.')
+@section('title', config('seo_tools.watermark.title'))
+@section('description', config('seo_tools.watermark.meta'))
 @section('keywords', 'add watermark to image free, watermark image online, watermark photo online free, text watermark generator, add watermark to photo, image watermark tool, photo watermark maker, add watermark online free, protect images with watermark, watermark pictures free, batch watermark images, watermark creator online')
 @section('canonical', route('tool.watermark'))
 @section('og_type', 'website')
-@section('og_title', 'Free Image Watermark Tool — Add Text Watermarks to Photos Online')
-@section('og_description', 'Add custom text watermarks to your images. Set position, opacity, font size and rotation. Free, no signup.')
+@section('og_title', config('seo_tools.watermark.title'))
+@section('og_description', config('seo_tools.watermark.meta'))
 
 @section('breadcrumb')
     <li class="flex items-center gap-1.5">
