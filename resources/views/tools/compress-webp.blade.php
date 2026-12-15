@@ -1,12 +1,12 @@
 @extends('layouts.page')
 
-@section('title', 'WebP Compressor — Compress WebP Images Online Free | CompresslyPro')
-@section('description', 'Free online WebP image compressor. Reduce WebP file sizes up to 90% smaller for superfast loading websites. Free, instant download, no registration.')
+@section('title', config('seo_tools.compress_webp.title'))
+@section('description', config('seo_tools.compress_webp.meta'))
 @section('keywords', 'webp compressor, compress webp online, reduce webp size, webp image optimizer, webp size reducer, shrink webp image, webp compressor online free')
 @section('canonical', route('tool.compress.webp'))
 @section('og_type', 'website')
-@section('og_title', 'WebP Compressor — Compress WebP Images Online Free')
-@section('og_description', 'Compress WebP images up to 90% smaller online for free. Boost your web page speed and Core Web Vitals.')
+@section('og_title', config('seo_tools.compress_webp.title'))
+@section('og_description', config('seo_tools.compress_webp.meta'))
 
 @section('breadcrumb')
     <li class="flex items-center gap-1.5">
