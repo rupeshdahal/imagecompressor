@@ -366,11 +366,12 @@ class T2Controller extends Controller
             'files.*.original_name'  => 'required|string|max:255',
             'quality'                => 'nullable|integer|min:10|max:90',
             'format'                 => 'nullable|string|in:original,jpg,png,webp',
+            'batch_id'               => 'nullable|uuid',
         ]);
 
         $quality      = (int) ($request->input('quality', 50));
         $outputFormat = $request->input('format', 'original');
-        $batchId      = Str::uuid()->toString();
+        $batchId      = $request->input('batch_id') ?: Str::uuid()->toString();
         $results      = [];
 
         foreach ($request->input('files') as $manifest) {
