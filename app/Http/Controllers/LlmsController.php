@@ -15,7 +15,7 @@ class LlmsController extends Controller
     public function index(): Response
     {
         $base = $this->base();
-        $out = "# CompresslyPro\n\n> " . self::ABOUT . "\n\n";
+        $out = "# CompresslyPro\n\n> " . self::ABOUT . "\n\nAlso known as: Compressly Pro, Compressly, CompresslyPro.com. Site: {$base}\n\n";
         $out .= "Key facts: up to 100 files per batch, up to 100 MB per file, output JPG / PNG / WebP / AVIF, live preview, target file size in KB, ZIP download, image to PDF and PDF to image.\n\n";
         $out .= "## Tools\n\n";
         foreach (config('seo_tools') as $t) {
@@ -33,7 +33,7 @@ class LlmsController extends Controller
     public function full(): Response
     {
         $base = $this->base();
-        $out = "# CompresslyPro: full reference\n\n> " . self::ABOUT . "\n\n";
+        $out = "# CompresslyPro: full reference\n\n> " . self::ABOUT . "\n\nAlso known as: Compressly Pro, Compressly, CompresslyPro.com.\n\n";
         $out .= "## Privacy model\n\nEvery tool runs in the browser using Web Workers, canvas and, for PDFs, pdf.js. Files never leave the device and are never stored by CompresslyPro. After a download the browser sends anonymous numbers only (tool, formats, sizes, quality, dimensions), never file names or contents, and Do Not Track / Global Privacy Control are honoured.\n\n";
         $out .= "## Supported formats\n\nInput: JPG, PNG, WebP, AVIF, GIF, BMP, HEIC (where the browser can decode it), PDF (PDF to Image). Output: JPG, PNG, WebP, AVIF (where the browser can encode it), PDF. Animated GIFs are kept unchanged unless another format is chosen.\n\n";
         $out .= "## Limits\n\nUp to 100 files per batch and 100 MB per file; very large images need more device memory.\n";
@@ -61,7 +61,9 @@ class LlmsController extends Controller
 
     private function guides(): array
     {
-        return [
+        $new = collect(config('seo_guides'))->map(fn ($g, $slug) => [$g['h1'], '/blog/' . $slug])->values()->all();
+
+        return array_merge($new, [
             ['How to compress images for the web', '/blog/how-to-compress-images-for-web'],
             ['WebP vs JPG vs PNG', '/blog/webp-vs-jpg-vs-png'],
             ['Reduce image size for email', '/blog/reduce-image-size-for-email'],
@@ -70,7 +72,7 @@ class LlmsController extends Controller
             ['Convert images to PDF guide', '/blog/convert-images-to-pdf-guide'],
             ['How to add a watermark to photos', '/blog/how-to-add-watermark-to-photos'],
             ['Batch image compression workflow', '/blog/batch-image-compression-workflow'],
-        ];
+        ]);
     }
 
     private function firstSentence(string $text): string
