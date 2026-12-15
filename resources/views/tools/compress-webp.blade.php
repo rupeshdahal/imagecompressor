@@ -21,52 +21,7 @@
 @endsection
 
 @section('head')
-@verbatim
-<script type="application/ld+json">
-{
-    "@context": "https://schema.org",
-    "@graph": [
-        {
-            "@type": "SoftwareApplication",
-            "name": "CompresslyPro WebP Compressor",
-            "description": "Free online WebP compressor that shrinks modern WebP image files for faster website loading.",
-            "image": "https://compresslypro.com/og-image.png",
-            "url": "https://compresslypro.com/compress-webp",
-            "applicationCategory": "MultimediaApplication",
-            "operatingSystem": "All",
-            "isAccessibleForFree": true,
-            "offers": {
-                "@type": "Offer",
-                "price": "0",
-                "priceCurrency": "USD",
-                "availability": "https://schema.org/InStock"
-            }
-        },
-        {
-            "@type": "FAQPage",
-            "mainEntity": [
-                {
-                    "@type": "Question",
-                    "name": "Why should I compress WebP images?",
-                    "acceptedAnswer": {
-                        "@type": "Answer",
-                        "text": "Compressing WebP images reduces page load time, saves server bandwidth, and improves Google Core Web Vitals (LCP scores)."
-                    }
-                },
-                {
-                    "@type": "Question",
-                    "name": "Does WebP compression reduce visual quality?",
-                    "acceptedAnswer": {
-                        "@type": "Answer",
-                        "text": "CompresslyPro optimizes WebP files using advanced lossy and lossless algorithms that maintain visual crispness while eliminating redundant data."
-                    }
-                }
-            ]
-        }
-    ]
-}
-</script>
-@endverbatim
+@include('partials.seo.tool-schema', ['tool' => 'compress_webp'])
 @endsection
 
 @section('content')
@@ -85,6 +40,8 @@
         </p>
     </div>
 
+    @include('partials.seo.tool-answer', ['tool' => 'compress_webp'])
+
     {{-- CTA Card --}}
     <div id="tool" class="max-w-2xl mx-auto mb-14 scroll-mt-24">
         @include('partials.studio', ['tab'=>'export','format'=>'webp'])
@@ -94,6 +51,9 @@
     <div class="bg-white rounded-2xl border border-gray-200/60 shadow-sm p-8 sm:p-10 mb-10 prose max-w-none">
         <h2>Why Use WebP Compression?</h2>
         <p>WebP developed by Google provides superior lossy and lossless compression for images on the web. Further compressing WebP files removes redundant internal data and optimizes palette quality for ultra-fast LCP (Largest Contentful Paint) benchmarks.</p>
+
+        @include('partials.seo.tool-steps', ['tool' => 'compress_webp'])
+        @include('partials.seo.tool-faq', ['tool' => 'compress_webp'])
     </div>
 
     {{-- Related Tools & Guides --}}
