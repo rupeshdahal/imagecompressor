@@ -1,12 +1,12 @@
 @extends('layouts.page')
 
-@section('title', 'JPG Compressor — Compress JPG Images Online Free, Reduce JPEG Size | CompresslyPro')
-@section('description', 'Free online JPG & JPEG image compressor. Compress JPG photos up to 90% smaller without visible quality loss. Fast, free, no signup, privacy-first.')
+@section('title', config('seo_tools.compress_jpg.title'))
+@section('description', config('seo_tools.compress_jpg.meta'))
 @section('keywords', 'jpg compressor, compress jpg online, reduce jpeg size, compress jpeg image, jpg size reducer, shrink jpg photo, compress jpg to 100kb, compress jpg to 200kb, online jpg optimizer')
 @section('canonical', route('tool.compress.jpg'))
 @section('og_type', 'website')
-@section('og_title', 'JPG Compressor — Compress JPG & JPEG Images Online Free')
-@section('og_description', 'Compress JPG and JPEG photos up to 90% smaller online for free. Adjustable quality control with real-time before/after comparison.')
+@section('og_title', config('seo_tools.compress_jpg.title'))
+@section('og_description', config('seo_tools.compress_jpg.meta'))
 
 @section('breadcrumb')
     <li class="flex items-center gap-1.5">
