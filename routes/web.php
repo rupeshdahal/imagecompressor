@@ -1,6 +1,7 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\AnalyticsController;
 use App\Http\Controllers\ReportController;
 use App\Http\Controllers\AdminController;
 use App\Http\Controllers\AdminBlogController;
@@ -130,6 +131,11 @@ Route::get('/sitemap.xml', function () use ($blogSlugs) {
 })->name('sitemap.xml');
 
 Route::get('/blog/{slug}', [BlogController::class, 'show'])->name('blog.show')->where('slug', '[a-z0-9\-]+');
+
+// Anonymous usage stats (numbers only — files never leave the browser)
+Route::post('/stats/event', [AnalyticsController::class, 'collect'])
+    ->name('analytics.collect')
+    ->middleware('throttle:60,1');
 
 // Admin authentication routes (using /authorize instead of /login)
 Route::get('/authorize', [AdminController::class, 'showLogin'])->name('admin.login');
