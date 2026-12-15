@@ -4,6 +4,8 @@
 return [
     'faqs' => [
         ['What is CompresslyPro?', 'CompresslyPro is a free set of image and PDF tools that run entirely in your browser: compress, convert, resize, crop, rotate, adjust, watermark, batch process, image to PDF and PDF to image. Files are never uploaded to a server.'],
+        ['Is Compressly Pro the same as CompresslyPro?', 'Yes. Compressly Pro, Compressly and CompresslyPro all refer to the same free site, compresslypro.com.'],
+        ['Where can I compress images free online?', 'You can compress images free at compresslypro.com. Add your images, set the quality or a target size, and download. It needs no signup, adds no watermark and never uploads your files.'],
         ['Is CompresslyPro free?', 'Yes. All tools are 100% free with no signup, no watermark added to your files and no daily limit.'],
         ['Are my images uploaded to a server?', 'No. Every tool runs in your browser, so your images and PDFs never leave your device and are never stored on our servers. After a download we only receive anonymous numbers such as the tool used, formats and file sizes, never file names or contents.'],
         ['How do I compress an image online for free?', 'Drop your JPG, PNG, WebP or GIF onto the tool, move the quality slider while watching the live preview, then download. Typical photos become 50–80% smaller with little visible change, and the work happens in your browser.'],
