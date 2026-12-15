@@ -195,7 +195,6 @@
                             <table class="w-full text-sm">
                                 <thead>
                                     <tr class="border-b" style="border-color: rgb(var(--border)); background-color: rgb(var(--muted) / 0.5);">
-                                        <th class="px-5 py-3 text-left text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Preview</th>
                                         <th class="px-5 py-3 text-left text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Action</th>
                                         <th class="px-5 py-3 text-left text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Format</th>
                                         <th class="px-5 py-3 text-left text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Original</th>
@@ -210,7 +209,7 @@
                                 <tbody class="divide-y" style="border-color: rgb(var(--border));">
                                     <template x-if="!data.recent || data.recent.length === 0">
                                         <tr>
-                                            <td colspan="10" class="px-5 py-12 text-center text-slate-500 dark:text-slate-400">
+                                            <td colspan="9" class="px-5 py-12 text-center text-slate-500 dark:text-slate-400">
                                                 <svg class="w-10 h-10 mx-auto mb-2 text-slate-300 dark:text-slate-700" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20.25 7.5l-.625 10.632a2.25 2.25 0 01-2.247 2.118H6.622a2.25 2.25 0 01-2.247-2.118L3.75 7.5M10 11.25h4M3.375 7.5h17.25c.621 0 1.125-.504 1.125-1.125v-1.5c0-.621-.504-1.125-1.125-1.125H3.375c-.621 0-1.125.504-1.125 1.125v1.5c0 .621.504 1.125 1.125 1.125z"/></svg>
                                                 <p>No reports for this period</p>
                                             </td>
@@ -218,35 +217,6 @@
                                     </template>
                                     <template x-for="r in (data.recent || [])" :key="r.id">
                                         <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/30 transition-colors">
-                                            <td class="px-5 py-3">
-                                                <div class="flex items-center gap-3 min-w-0">
-                                                    <template x-if="r.preview_url">
-                                                        <button type="button" x-on:click="openPreview(r.preview_url, r.original_name)" title="Open preview image" class="flex-shrink-0">
-                                                            <img :src="r.preview_url"
-                                                                 :alt="'Preview of ' + r.original_name"
-                                                                 class="w-16 h-16 rounded-lg object-cover border shadow-sm" style="border-color: rgb(var(--border));">
-                                                        </button>
-                                                    </template>
-                                                    <template x-if="!r.preview_url">
-                                                        <div class="w-16 h-16 rounded-lg bg-slate-100 dark:bg-slate-800 border flex items-center justify-center text-xs font-bold text-slate-500 dark:text-slate-400 flex-shrink-0"
-                                                             style="border-color: rgb(var(--border));"
-                                                             x-text="(r.original_format || '?').slice(0, 3)">
-                                                        </div>
-                                                    </template>
-                                                    <div class="min-w-0">
-                                                        <template x-if="r.preview_url">
-                                                            <button type="button" x-on:click="openPreview(r.preview_url, r.original_name)" class="hover:text-brand-600 dark:hover:text-brand-400 inline-flex items-center gap-1.5 group font-medium text-slate-900 dark:text-slate-100 max-w-[180px]" title="View Image">
-                                                                <span x-text="r.original_name" class="truncate"></span>
-                                                                <svg class="w-3.5 h-3.5 opacity-0 group-hover:opacity-100 transition-opacity flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
-                                                            </button>
-                                                        </template>
-                                                        <template x-if="!r.preview_url">
-                                                            <span class="font-medium text-slate-900 dark:text-slate-100 truncate block max-w-[180px]" x-text="r.original_name"></span>
-                                                        </template>
-                                                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5" x-text="r.dimensions"></p>
-                                                    </div>
-                                                </div>
-                                            </td>
                                             <td class="px-5 py-3">
                                                 <span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-semibold"
                                                       :class="{
@@ -267,6 +237,7 @@
                                                     <svg class="w-3 h-3 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
                                                     <span class="px-1.5 py-0.5 bg-accent-100 dark:bg-accent-900/30 text-accent-700 dark:text-accent-300 rounded text-xs font-medium" x-text="r.output_format"></span>
                                                 </span>
+                                                <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5" x-text="r.dimensions"></p>
                                             </td>
                                             <td class="px-5 py-3 text-slate-600 dark:text-slate-400" x-text="r.original_size"></td>
                                             <td class="px-5 py-3 text-slate-600 dark:text-slate-400" x-text="r.compressed_size"></td>
@@ -322,23 +293,6 @@
 
                 </div>
 
-    {{-- Image Preview Modal --}}
-    <div x-show="previewModalOpen" x-cloak x-on:keydown.escape.window="closePreview()" class="fixed inset-0 z-[70] flex items-center justify-center p-4 sm:p-6 bg-black/70 backdrop-blur-sm" x-transition.opacity>
-        <div class="relative w-full max-w-5xl max-h-[90vh] rounded-xl overflow-hidden shadow-2xl border animate-scale-in"
-             style="background-color: rgb(var(--card)); border-color: rgb(var(--border));"
-             @click.outside="closePreview()">
-            <div class="flex items-center justify-between px-4 sm:px-5 py-3 border-b" style="border-color: rgb(var(--border));">
-                <h4 class="text-sm sm:text-base font-semibold text-slate-900 dark:text-slate-100 truncate pr-4" x-text="previewImageName || 'Image Preview'"></h4>
-                <button type="button" x-on:click="closePreview()" class="p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500 dark:text-slate-400" aria-label="Close preview">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
-                </button>
-            </div>
-            <div class="p-3 sm:p-4 flex items-center justify-center bg-slate-50 dark:bg-slate-950 max-h-[calc(90vh-70px)] overflow-auto">
-                <img :src="previewImageUrl" :alt="previewImageName || 'Preview image'" class="max-w-full max-h-[calc(90vh-110px)] object-contain rounded-lg">
-            </div>
-        </div>
-    </div>
-
     <script>
         function reportsPage() {
             return {
@@ -349,9 +303,6 @@
                 currentPage: 1,
                 perPage: 15,
                 perPageOptions: [10, 15, 20, 30, 50],
-                previewModalOpen: false,
-                previewImageUrl: '',
-                previewImageName: '',
                 periodOptions: [
                     { value: '24h', label: '24 Hours' },
                     { value: '7d', label: '7 Days' },
@@ -456,19 +407,6 @@
                     });
 
                     return `/admin/export?${params.toString()}`;
-                },
-
-                openPreview(imageUrl, imageName = 'Image Preview') {
-                    if (!imageUrl) return;
-                    this.previewImageUrl = imageUrl;
-                    this.previewImageName = imageName;
-                    this.previewModalOpen = true;
-                },
-
-                closePreview() {
-                    this.previewModalOpen = false;
-                    this.previewImageUrl = '';
-                    this.previewImageName = '';
                 },
 
                 renderCharts() {
