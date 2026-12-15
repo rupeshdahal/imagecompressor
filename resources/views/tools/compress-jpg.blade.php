@@ -21,78 +21,7 @@
 @endsection
 
 @section('head')
-@verbatim
-<script type="application/ld+json">
-{
-    "@context": "https://schema.org",
-    "@graph": [
-        {
-            "@type": "SoftwareApplication",
-            "name": "CompresslyPro JPG Compressor",
-            "description": "Free online JPG and JPEG compressor that reduces photo file sizes by up to 90% without visible quality loss.",
-            "image": "https://compresslypro.com/og-image.png",
-            "url": "https://compresslypro.com/compress-jpg",
-            "applicationCategory": "MultimediaApplication",
-            "operatingSystem": "All",
-            "isAccessibleForFree": true,
-            "offers": {
-                "@type": "Offer",
-                "price": "0",
-                "priceCurrency": "USD",
-                "availability": "https://schema.org/InStock"
-            }
-        },
-        {
-            "@type": "HowTo",
-            "name": "How to Compress JPG Images Online",
-            "description": "Compress JPG and JPEG files online for free in three easy steps.",
-            "totalTime": "PT1M",
-            "step": [
-                {
-                    "@type": "HowToStep",
-                    "position": 1,
-                    "name": "Upload JPG photo",
-                    "text": "Drag and drop your JPG or JPEG image file into the compressor."
-                },
-                {
-                    "@type": "HowToStep",
-                    "position": 2,
-                    "name": "Adjust quality slider",
-                    "text": "Choose your desired compression quality level from 10% to 90%."
-                },
-                {
-                    "@type": "HowToStep",
-                    "position": 3,
-                    "name": "Download compressed JPG",
-                    "text": "Preview the compressed image and click Download to save."
-                }
-            ]
-        },
-        {
-            "@type": "FAQPage",
-            "mainEntity": [
-                {
-                    "@type": "Question",
-                    "name": "How do I compress a JPG file online for free?",
-                    "acceptedAnswer": {
-                        "@type": "Answer",
-                        "text": "Upload your JPG or JPEG image to CompresslyPro JPG Compressor, adjust the quality slider to your preferred setting (50-60% recommended), and click Download."
-                    }
-                },
-                {
-                    "@type": "Question",
-                    "name": "Can I compress a JPG image to 100KB or 200KB?",
-                    "acceptedAnswer": {
-                        "@type": "Answer",
-                        "text": "Yes, adjusting the quality slider allows you to reduce JPG file size to under 100KB or 200KB depending on initial image dimensions."
-                    }
-                }
-            ]
-        }
-    ]
-}
-</script>
-@endverbatim
+@include('partials.seo.tool-schema', ['tool' => 'compress_jpg'])
 @endsection
 
 @section('content')
@@ -112,6 +41,8 @@
     </div>
 
     {{-- Call to Action Card --}}
+    @include('partials.seo.tool-answer', ['tool' => 'compress_jpg'])
+
     <div id="tool" class="max-w-2xl mx-auto mb-14 scroll-mt-24">
         @include('partials.studio', ['tab'=>'export','format'=>'jpeg'])
     </div>
@@ -127,6 +58,9 @@
             <li><strong>50–60%:</strong> Standard web optimization. Achieves 60–80% size reduction.</li>
             <li><strong>30–45%:</strong> High compression for email newsletters and rapid mobile loading.</li>
         </ul>
+
+        @include('partials.seo.tool-steps', ['tool' => 'compress_jpg'])
+        @include('partials.seo.tool-faq', ['tool' => 'compress_jpg'])
     </div>
 
     {{-- Related Tools & Guides --}}
