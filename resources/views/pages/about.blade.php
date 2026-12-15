@@ -52,6 +52,7 @@
     <div class="bg-white rounded-2xl border border-gray-200/60 shadow-sm p-8 sm:p-10 mb-10">
         <div class="prose max-w-none">
             <h2>Our Mission</h2>
+            <p><strong>CompresslyPro</strong> (also written <em>Compressly Pro</em>, at compresslypro.com) is a free set of image and PDF tools that run in your browser. Read <a href="/blog/compresslypro-free-image-compressor">what CompresslyPro is and how it works</a>.</p>
             <p>
                 Every day, millions of people need to compress an image for an email, optimise photos for a website, convert between formats, or resize for social media. Most tools online are either paid, require signups, add watermarks, or are cluttered with confusing ads. We wanted to change that.
             </p>
