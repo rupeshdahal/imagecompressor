@@ -15,6 +15,10 @@
     </li>
 @endsection
 
+@section('head')
+@include('partials.seo.tool-schema', ['tool' => 'url'])
+@endsection
+
 @section('content')
 <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
     <div class="text-center mb-10">
@@ -27,8 +31,15 @@
         </p>
     </div>
 
+    @include('partials.seo.tool-answer', ['tool' => 'url'])
+
     <div id="tool" class="max-w-2xl mx-auto mb-14 scroll-mt-24">
         @include('partials.studio', ['tab'=>'export','url'=>true])
+    </div>
+
+    <div class="bg-white rounded-2xl border border-gray-200/60 shadow-sm p-8 sm:p-10 mb-10 prose max-w-none">
+        @include('partials.seo.tool-steps', ['tool' => 'url'])
+        @include('partials.seo.tool-faq', ['tool' => 'url'])
     </div>
 
     <div class="grid sm:grid-cols-3 gap-4 text-center">
