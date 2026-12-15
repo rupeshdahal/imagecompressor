@@ -130,7 +130,7 @@
             "No signup or registration required",
             "Free unlimited image compressions",
             "Fast processing under 5 seconds",
-            "Secure — files auto-deleted after 30 minutes",
+            "Private — images never leave your device",
             "Drag and drop image upload",
             "Paste from clipboard support",
             "Up to 20MB file size support",
@@ -375,7 +375,7 @@
                 "name": "Are my images stored on the server?",
                 "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "Uploaded images are automatically deleted from our servers within 30 minutes. We never store, share, sell or analyze your images. Your privacy is fully protected."
+                    "text": "Images are processed entirely in your browser and are never uploaded to our servers, so nothing is stored, shared, sold or analyzed."
                 }
             },
             {
@@ -658,10 +658,10 @@
     <div id="tools-section" class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 -mt-2 pb-12" x-data="toolTabs()"
          x-init="
             const hash = window.location.hash.replace('#','');
-            if (['batch','resize'].includes(hash)) activeTab = hash; else if (hash === 'tools') toolsOpen = true; else if (['studio','compress','convert'].includes(hash)) activeTab = 'studio';
+            if (['img2pdf','pdf2img'].includes(hash)) activeTab = hash; else if (hash === 'tools') toolsOpen = true; else if (['studio','compress','convert','batch','resize'].includes(hash)) activeTab = 'studio';
             window.addEventListener('hashchange', () => {
                 const h = window.location.hash.replace('#','');
-                if (h === 'tools') { toolsOpen = true; } else if (['studio','compress','convert','batch','resize'].includes(h)) { activeTab = ['compress','convert'].includes(h) ? 'studio' : h; $el.scrollIntoView({behavior:'smooth',block:'start'}); }
+                if (h === 'tools') { toolsOpen = true; } else if (['studio','compress','convert','batch','resize','img2pdf','pdf2img'].includes(h)) { activeTab = ['img2pdf','pdf2img'].includes(h) ? h : 'studio'; $el.scrollIntoView({behavior:'smooth',block:'start'}); }
             });
          ">
 
@@ -675,25 +675,21 @@
                 <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z"/></svg>
                 <span class="truncate">Instant</span>
             </button>
-            <button x-on:click="activeTab = 'batch'"
-                :class="activeTab === 'batch'
-                    ? 'bg-white text-blue-700 shadow-sm font-bold'
+            <button x-on:click="activeTab = 'img2pdf'"
+                :class="activeTab === 'img2pdf'
+                    ? 'bg-white text-amber-700 shadow-sm font-bold'
                     : 'text-gray-500 hover:text-gray-700 font-semibold'"
                 class="flex-1 flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl text-xs sm:text-sm transition-all duration-200 whitespace-nowrap min-w-0">
-                <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 9.776c.112-.017.227-.026.344-.026h15.812c.117 0 .232.009.344.026m-16.5 0a2.25 2.25 0 00-1.883 2.542l.857 6a2.25 2.25 0 002.227 1.932H19.05a2.25 2.25 0 002.227-1.932l.857-6a2.25 2.25 0 00-1.883-2.542m-16.5 0V6A2.25 2.25 0 016 3.75h3.879a1.5 1.5 0 011.06.44l2.122 2.12a1.5 1.5 0 001.06.44H18A2.25 2.25 0 0120.25 9v.776"/>
-                </svg>
-                <span class="truncate">Batch</span>
+                <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m2.25 0H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z"/></svg>
+                <span class="truncate">Image → PDF</span>
             </button>
-            <button x-on:click="activeTab = 'resize'"
-                :class="activeTab === 'resize'
-                    ? 'bg-white text-orange-700 shadow-sm font-bold'
+            <button x-on:click="activeTab = 'pdf2img'"
+                :class="activeTab === 'pdf2img'
+                    ? 'bg-white text-red-700 shadow-sm font-bold'
                     : 'text-gray-500 hover:text-gray-700 font-semibold'"
                 class="flex-1 flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl text-xs sm:text-sm transition-all duration-200 whitespace-nowrap min-w-0">
-                <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 3.75v4.5m0-4.5h4.5m-4.5 0L9 9M3.75 20.25v-4.5m0 4.5h4.5m-4.5 0L9 15M20.25 3.75h-4.5m4.5 0v4.5m0-4.5L15 9m5.25 11.25h-4.5m4.5 0v-4.5m0 4.5L15 15"/>
-                </svg>
-                <span class="truncate">Resize</span>
+                <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909M3.75 21h16.5A2.25 2.25 0 0022.5 18.75V5.25A2.25 2.25 0 0020.25 3H3.75A2.25 2.25 0 001.5 5.25v13.5A2.25 2.25 0 003.75 21z"/></svg>
+                <span class="truncate">PDF → Image</span>
             </button>
             <button x-on:click="toolsOpen = true" aria-haspopup="dialog" :aria-expanded="toolsOpen"
                 :class="toolsOpen
@@ -707,7 +703,17 @@
             </button>
         </div>
 
-        @include('partials.studio')
+        <div x-show="activeTab === 'studio'" x-transition.opacity.duration.200ms>
+            @include('partials.studio', ['tab' => 'export'])
+        </div>
+
+        <div x-show="activeTab === 'img2pdf'" x-cloak x-transition.opacity.duration.200ms>
+            @include('partials.img2pdf')
+        </div>
+
+        <div x-show="activeTab === 'pdf2img'" x-cloak x-transition.opacity.duration.200ms>
+            @include('partials.pdf2img')
+        </div>
 
 
         {{-- ======================== MORE TOOLS POPUP ======================== --}}
@@ -727,430 +733,60 @@
                     </button>
                 </div>
                 <div class="grid sm:grid-cols-2 gap-2.5 px-5 pb-5">
-                <a href="{{ route('tool.watermark') }}" class="group flex items-center gap-3 p-3.5 rounded-2xl border border-gray-200 hover:border-pink-300 hover:bg-pink-50/50 hover:shadow-md transition-all">
-                    <span class="w-11 h-11 rounded-xl bg-pink-100 text-pink-600 flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931z"/></svg>
-                    </span>
-                    <span class="min-w-0">
-                        <span class="block text-sm font-bold text-gray-900">Add Watermark</span>
-                        <span class="block text-xs text-gray-500 truncate">Protect photos with custom text</span>
-                    </span>
-                    <svg class="w-4 h-4 ml-auto text-gray-300 group-hover:text-pink-500 group-hover:translate-x-0.5 transition-all flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
-                </a>
-                <a href="{{ route('tool.img2pdf') }}" class="group flex items-center gap-3 p-3.5 rounded-2xl border border-gray-200 hover:border-amber-300 hover:bg-amber-50/50 hover:shadow-md transition-all">
-                    <span class="w-11 h-11 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m2.25 0H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z"/></svg>
-                    </span>
-                    <span class="min-w-0">
-                        <span class="block text-sm font-bold text-gray-900">Image → PDF</span>
-                        <span class="block text-xs text-gray-500 truncate">Combine images into one PDF</span>
-                    </span>
-                    <svg class="w-4 h-4 ml-auto text-gray-300 group-hover:text-amber-500 group-hover:translate-x-0.5 transition-all flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
-                </a>
-                <a href="{{ route('tool.pdf2img') }}" class="group flex items-center gap-3 p-3.5 rounded-2xl border border-gray-200 hover:border-red-300 hover:bg-red-50/50 hover:shadow-md transition-all">
-                    <span class="w-11 h-11 rounded-xl bg-red-100 text-red-600 flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909M3.75 21h16.5A2.25 2.25 0 0022.5 18.75V5.25A2.25 2.25 0 0020.25 3H3.75A2.25 2.25 0 001.5 5.25v13.5A2.25 2.25 0 003.75 21z"/></svg>
-                    </span>
-                    <span class="min-w-0">
-                        <span class="block text-sm font-bold text-gray-900">PDF → Image</span>
-                        <span class="block text-xs text-gray-500 truncate">Turn PDF pages into images</span>
-                    </span>
-                    <svg class="w-4 h-4 ml-auto text-gray-300 group-hover:text-red-500 group-hover:translate-x-0.5 transition-all flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
-                </a>
-                <a href="{{ route('tool.url') }}" class="group flex items-center gap-3 p-3.5 rounded-2xl border border-gray-200 hover:border-teal-300 hover:bg-teal-50/50 hover:shadow-md transition-all">
-                    <span class="w-11 h-11 rounded-xl bg-teal-100 text-teal-600 flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.19 8.688a4.5 4.5 0 011.242 7.244l-4.5 4.5a4.5 4.5 0 01-6.364-6.364l1.757-1.757m13.35-.622l1.757-1.757a4.5 4.5 0 00-6.364-6.364l-4.5 4.5a4.5 4.5 0 001.242 7.244"/></svg>
-                    </span>
-                    <span class="min-w-0">
-                        <span class="block text-sm font-bold text-gray-900">Compress from URL</span>
-                        <span class="block text-xs text-gray-500 truncate">Paste a link, get a smaller file</span>
-                    </span>
-                    <svg class="w-4 h-4 ml-auto text-gray-300 group-hover:text-teal-500 group-hover:translate-x-0.5 transition-all flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
-                </a>
-                <a href="{{ route('tool.compress.jpg') }}" class="group flex items-center gap-3 p-3.5 rounded-2xl border border-gray-200 hover:border-orange-300 hover:bg-orange-50/50 hover:shadow-md transition-all">
-                    <span class="w-11 h-11 rounded-xl bg-orange-100 text-orange-600 flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3"/></svg>
-                    </span>
-                    <span class="min-w-0">
-                        <span class="block text-sm font-bold text-gray-900">Compress JPG</span>
-                        <span class="block text-xs text-gray-500 truncate">Optimised for photos</span>
-                    </span>
-                    <svg class="w-4 h-4 ml-auto text-gray-300 group-hover:text-orange-500 group-hover:translate-x-0.5 transition-all flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
-                </a>
-                <a href="{{ route('tool.compress.webp') }}" class="group flex items-center gap-3 p-3.5 rounded-2xl border border-gray-200 hover:border-emerald-300 hover:bg-emerald-50/50 hover:shadow-md transition-all">
-                    <span class="w-11 h-11 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3"/></svg>
-                    </span>
-                    <span class="min-w-0">
-                        <span class="block text-sm font-bold text-gray-900">Compress WebP</span>
-                        <span class="block text-xs text-gray-500 truncate">Modern web format</span>
-                    </span>
-                    <svg class="w-4 h-4 ml-auto text-gray-300 group-hover:text-emerald-500 group-hover:translate-x-0.5 transition-all flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
-                </a>
-                <a href="{{ route('tool.compress.gif') }}" class="group flex items-center gap-3 p-3.5 rounded-2xl border border-gray-200 hover:border-purple-300 hover:bg-purple-50/50 hover:shadow-md transition-all">
-                    <span class="w-11 h-11 rounded-xl bg-purple-100 text-purple-600 flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3"/></svg>
-                    </span>
-                    <span class="min-w-0">
-                        <span class="block text-sm font-bold text-gray-900">Compress GIF</span>
-                        <span class="block text-xs text-gray-500 truncate">Shrink animated GIFs</span>
-                    </span>
-                    <svg class="w-4 h-4 ml-auto text-gray-300 group-hover:text-purple-500 group-hover:translate-x-0.5 transition-all flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
-                </a>
+                    <a href="{{ route('tool.resize') }}" class="group flex items-center gap-3 p-3.5 rounded-2xl border border-gray-200 hover:border-orange-300 hover:bg-orange-50/50 hover:shadow-md transition-all">
+                        <span class="w-11 h-11 rounded-xl bg-orange-100 text-orange-600 flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 3.75v4.5m0-4.5h4.5m-4.5 0L9 9M3.75 20.25v-4.5m0 4.5h4.5m-4.5 0L9 15M20.25 3.75h-4.5m4.5 0v4.5m0-4.5L15 9m5.25 11.25h-4.5m4.5 0v-4.5m0 4.5L15 15"/></svg></span>
+                        <span class="min-w-0"><span class="block text-sm font-bold text-gray-900">Resize Image</span><span class="block text-xs text-gray-500 truncate">Exact size, percent or fit in a box</span></span>
+                        <svg class="w-4 h-4 ml-auto text-gray-300 group-hover:text-orange-500 group-hover:translate-x-0.5 transition-all flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                    </a>
+                    <a href="{{ route('tool.batch') }}" class="group flex items-center gap-3 p-3.5 rounded-2xl border border-gray-200 hover:border-blue-300 hover:bg-blue-50/50 hover:shadow-md transition-all">
+                        <span class="w-11 h-11 rounded-xl bg-blue-100 text-blue-600 flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 9.776c.112-.017.227-.026.344-.026h15.812c.117 0 .232.009.344.026m-16.5 0a2.25 2.25 0 00-1.883 2.542l.857 6a2.25 2.25 0 002.227 1.932H19.05a2.25 2.25 0 002.227-1.932l.857-6a2.25 2.25 0 00-1.883-2.542m-16.5 0V6A2.25 2.25 0 016 3.75h3.879a1.5 1.5 0 011.06.44l2.122 2.12a1.5 1.5 0 001.06.44H18A2.25 2.25 0 0120.25 9v.776"/></svg></span>
+                        <span class="min-w-0"><span class="block text-sm font-bold text-gray-900">Batch Compress</span><span class="block text-xs text-gray-500 truncate">Many images, one ZIP</span></span>
+                        <svg class="w-4 h-4 ml-auto text-gray-300 group-hover:text-blue-500 group-hover:translate-x-0.5 transition-all flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                    </a>
+                    <a href="{{ route('tool.convert') }}" class="group flex items-center gap-3 p-3.5 rounded-2xl border border-gray-200 hover:border-purple-300 hover:bg-purple-50/50 hover:shadow-md transition-all">
+                        <span class="w-11 h-11 rounded-xl bg-purple-100 text-purple-600 flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7.5 21L3 16.5m0 0L7.5 12M3 16.5h13.5m0-13.5L21 7.5m0 0L16.5 12M21 7.5H7.5"/></svg></span>
+                        <span class="min-w-0"><span class="block text-sm font-bold text-gray-900">Convert Image</span><span class="block text-xs text-gray-500 truncate">JPG, PNG, WebP, AVIF</span></span>
+                        <svg class="w-4 h-4 ml-auto text-gray-300 group-hover:text-purple-500 group-hover:translate-x-0.5 transition-all flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                    </a>
+                    <a href="{{ route('tool.watermark') }}" class="group flex items-center gap-3 p-3.5 rounded-2xl border border-gray-200 hover:border-pink-300 hover:bg-pink-50/50 hover:shadow-md transition-all">
+                        <span class="w-11 h-11 rounded-xl bg-pink-100 text-pink-600 flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931z"/></svg></span>
+                        <span class="min-w-0"><span class="block text-sm font-bold text-gray-900">Add Watermark</span><span class="block text-xs text-gray-500 truncate">Text or logo, live preview</span></span>
+                        <svg class="w-4 h-4 ml-auto text-gray-300 group-hover:text-pink-500 group-hover:translate-x-0.5 transition-all flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                    </a>
+                    <a href="{{ route('tool.img2pdf') }}" class="group flex items-center gap-3 p-3.5 rounded-2xl border border-gray-200 hover:border-amber-300 hover:bg-amber-50/50 hover:shadow-md transition-all">
+                        <span class="w-11 h-11 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m2.25 0H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z"/></svg></span>
+                        <span class="min-w-0"><span class="block text-sm font-bold text-gray-900">Image → PDF</span><span class="block text-xs text-gray-500 truncate">Combine images into one PDF</span></span>
+                        <svg class="w-4 h-4 ml-auto text-gray-300 group-hover:text-amber-500 group-hover:translate-x-0.5 transition-all flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                    </a>
+                    <a href="{{ route('tool.pdf2img') }}" class="group flex items-center gap-3 p-3.5 rounded-2xl border border-gray-200 hover:border-red-300 hover:bg-red-50/50 hover:shadow-md transition-all">
+                        <span class="w-11 h-11 rounded-xl bg-red-100 text-red-600 flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909M3.75 21h16.5A2.25 2.25 0 0022.5 18.75V5.25A2.25 2.25 0 0020.25 3H3.75A2.25 2.25 0 001.5 5.25v13.5A2.25 2.25 0 003.75 21z"/></svg></span>
+                        <span class="min-w-0"><span class="block text-sm font-bold text-gray-900">PDF → Image</span><span class="block text-xs text-gray-500 truncate">Turn PDF pages into images</span></span>
+                        <svg class="w-4 h-4 ml-auto text-gray-300 group-hover:text-red-500 group-hover:translate-x-0.5 transition-all flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                    </a>
+                    <a href="{{ route('tool.url') }}" class="group flex items-center gap-3 p-3.5 rounded-2xl border border-gray-200 hover:border-teal-300 hover:bg-teal-50/50 hover:shadow-md transition-all">
+                        <span class="w-11 h-11 rounded-xl bg-teal-100 text-teal-600 flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.19 8.688a4.5 4.5 0 011.242 7.244l-4.5 4.5a4.5 4.5 0 01-6.364-6.364l1.757-1.757m13.35-.622l1.757-1.757a4.5 4.5 0 00-6.364-6.364l-4.5 4.5a4.5 4.5 0 001.242 7.244"/></svg></span>
+                        <span class="min-w-0"><span class="block text-sm font-bold text-gray-900">Compress from URL</span><span class="block text-xs text-gray-500 truncate">Paste a link, get a smaller file</span></span>
+                        <svg class="w-4 h-4 ml-auto text-gray-300 group-hover:text-teal-500 group-hover:translate-x-0.5 transition-all flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                    </a>
+                    <a href="{{ route('tool.compress.jpg') }}" class="group flex items-center gap-3 p-3.5 rounded-2xl border border-gray-200 hover:border-orange-300 hover:bg-orange-50/50 hover:shadow-md transition-all">
+                        <span class="w-11 h-11 rounded-xl bg-orange-100 text-orange-600 flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3"/></svg></span>
+                        <span class="min-w-0"><span class="block text-sm font-bold text-gray-900">Compress JPG</span><span class="block text-xs text-gray-500 truncate">Optimised for photos</span></span>
+                        <svg class="w-4 h-4 ml-auto text-gray-300 group-hover:text-orange-500 group-hover:translate-x-0.5 transition-all flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                    </a>
+                    <a href="{{ route('tool.compress.webp') }}" class="group flex items-center gap-3 p-3.5 rounded-2xl border border-gray-200 hover:border-emerald-300 hover:bg-emerald-50/50 hover:shadow-md transition-all">
+                        <span class="w-11 h-11 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3"/></svg></span>
+                        <span class="min-w-0"><span class="block text-sm font-bold text-gray-900">Compress WebP</span><span class="block text-xs text-gray-500 truncate">Modern web format</span></span>
+                        <svg class="w-4 h-4 ml-auto text-gray-300 group-hover:text-emerald-500 group-hover:translate-x-0.5 transition-all flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                    </a>
+                    <a href="{{ route('tool.compress.gif') }}" class="group flex items-center gap-3 p-3.5 rounded-2xl border border-gray-200 hover:border-purple-300 hover:bg-purple-50/50 hover:shadow-md transition-all">
+                        <span class="w-11 h-11 rounded-xl bg-purple-100 text-purple-600 flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3"/></svg></span>
+                        <span class="min-w-0"><span class="block text-sm font-bold text-gray-900">Compress GIF</span><span class="block text-xs text-gray-500 truncate">Safe for animated GIFs</span></span>
+                        <svg class="w-4 h-4 ml-auto text-gray-300 group-hover:text-purple-500 group-hover:translate-x-0.5 transition-all flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                    </a>
                 </div>
             </div>
         </div>
 
-        {{-- ======================== BATCH TAB ======================== --}}
-        <div x-show="activeTab === 'batch'" x-transition.opacity.duration.200ms
-             x-data="batchCompressor()" x-init="initBatch()">
-
-            {{-- IDLE --}}
-            <div x-show="bstate === 'idle' || bstate === 'error'" class="animate-slide-up">
-                <div x-on:dragover.prevent="bisDragging = true"
-                     x-on:dragleave.prevent="bisDragging = false"
-                     x-on:drop.prevent="bHandleDrop($event)"
-                     x-on:click="$refs.batchFileInput.click()"
-                     :class="{ 'drop-active ring-2 ring-blue-400': bisDragging }"
-                     class="relative bg-white border-2 border-dashed border-gray-300 rounded-3xl p-10 sm:p-14 text-center cursor-pointer transition-all duration-300 group shadow-sm hover:shadow-lg hover:border-blue-400">
-                    <input type="file" x-ref="batchFileInput" multiple accept=".jpg,.jpeg,.png,.webp,.gif" x-on:change="bHandleFileSelect($event)" class="hidden">
-                    <div class="relative mx-auto w-20 h-20 sm:w-24 sm:h-24 mb-6">
-                        <div class="absolute inset-0 bg-blue-100 rounded-3xl rotate-6 group-hover:rotate-12 transition-transform duration-300"></div>
-                        <div class="relative bg-gradient-to-br from-blue-500 to-blue-700 rounded-3xl w-full h-full flex items-center justify-center shadow-xl shadow-blue-500/25">
-                            <svg class="w-10 h-10 sm:w-12 sm:h-12 text-white" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 9.776c.112-.017.227-.026.344-.026h15.812c.117 0 .232.009.344.026m-16.5 0a2.25 2.25 0 00-1.883 2.542l.857 6a2.25 2.25 0 002.227 1.932H19.05a2.25 2.25 0 002.227-1.932l.857-6a2.25 2.25 0 00-1.883-2.542m-16.5 0V6A2.25 2.25 0 016 3.75h3.879a1.5 1.5 0 011.06.44l2.122 2.12a1.5 1.5 0 001.06.44H18A2.25 2.25 0 0120.25 9v.776"/></svg>
-                        </div>
-                    </div>
-                    <h2 class="text-xl sm:text-2xl font-bold mb-2">Batch compress up to 20 images</h2>
-                    <p class="text-gray-500 mb-5">Drop multiple files or <span class="text-blue-600 font-semibold underline decoration-blue-300 underline-offset-2">browse files</span></p>
-                    <div class="flex flex-wrap justify-center gap-2">
-                        <span class="inline-flex items-center gap-1 bg-gray-100 text-gray-500 text-xs font-semibold px-3 py-1.5 rounded-full">JPG</span>
-                        <span class="inline-flex items-center gap-1 bg-gray-100 text-gray-500 text-xs font-semibold px-3 py-1.5 rounded-full">PNG</span>
-                        <span class="inline-flex items-center gap-1 bg-gray-100 text-gray-500 text-xs font-semibold px-3 py-1.5 rounded-full">WEBP</span>
-                        <span class="inline-flex items-center gap-1 bg-blue-50 text-blue-600 text-xs font-semibold px-3 py-1.5 rounded-full">Max 20 files · 20MB each</span>
-                    </div>
-                </div>
-                <div x-show="berrorMessage" x-transition.duration.300ms class="mt-4 bg-red-50 border border-red-200 rounded-2xl p-4 flex items-start gap-3">
-                    <svg class="w-5 h-5 text-red-500 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-                    <p class="text-red-700 text-sm font-medium" x-text="berrorMessage"></p>
-                </div>
-            </div>
-
-            {{-- SETTINGS --}}
-            <div x-show="bstate === 'settings'" x-transition class="animate-slide-up">
-                <div class="bg-white rounded-3xl shadow-xl shadow-gray-200/50 border border-gray-200/60 overflow-hidden">
-                    <div class="px-6 sm:px-8 pt-6 sm:pt-8 pb-5 border-b border-gray-100 flex items-center justify-between">
-                        <div>
-                            <p class="font-bold text-base text-gray-900" x-text="bfiles.length + ' image' + (bfiles.length === 1 ? '' : 's') + ' selected'"></p>
-                            <p class="text-sm text-gray-500">Total: <span x-text="bFormatBytes(bTotalSize)"></span></p>
-                        </div>
-                        <button x-on:click="bReset()" class="p-2 rounded-xl text-gray-400 hover:text-red-500 hover:bg-red-50 transition-all" title="Clear all">
-                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
-                        </button>
-                    </div>
-                    {{-- File list --}}
-                    <div class="max-h-48 overflow-y-auto divide-y divide-gray-100">
-                        <template x-for="(f, i) in bfiles" :key="i">
-                            <div class="px-6 py-3 flex items-center gap-3 hover:bg-gray-50">
-                                <div class="w-8 h-8 bg-blue-100 rounded-lg flex items-center justify-center flex-shrink-0">
-                                    <svg class="w-4 h-4 text-blue-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909M3.75 21h16.5A2.25 2.25 0 0022.5 18.75V5.25A2.25 2.25 0 0020.25 3H3.75A2.25 2.25 0 001.5 5.25v13.5A2.25 2.25 0 003.75 21z"/></svg>
-                                </div>
-                                <span class="text-sm text-gray-700 truncate flex-1" x-text="f.name"></span>
-                                <span class="text-xs text-gray-400 flex-shrink-0" x-text="bFormatBytes(f.size)"></span>
-                            </div>
-                        </template>
-                    </div>
-                    <div class="px-6 sm:px-8 py-6 space-y-5">
-                        {{-- Quality Slider --}}
-                        <div>
-                            <div class="flex items-center justify-between mb-3">
-                                <label class="text-sm font-semibold text-gray-700">Compression Quality</label>
-                                <span class="text-sm font-bold bg-blue-100 text-blue-700 px-3 py-1 rounded-full" x-text="bquality + '%'"></span>
-                            </div>
-                            <input type="range" min="10" max="90" step="1" x-model.number="bquality"
-                                   class="w-full" :style="'background: linear-gradient(to right, #3b82f6 ' + ((bquality-10)/80*100) + '%, #e5e7eb ' + ((bquality-10)/80*100) + '%)'">
-                            <div class="flex gap-2 mt-3">
-                                <button x-on:click="bquality = 20" :class="bquality <= 30 ? 'bg-blue-100 text-blue-700 border-blue-200' : 'bg-gray-50 text-gray-600 border-gray-200'" class="flex-1 px-3 py-2 rounded-xl border text-xs font-semibold transition-all">Max Compress</button>
-                                <button x-on:click="bquality = 50" :class="bquality > 30 && bquality <= 65 ? 'bg-blue-100 text-blue-700 border-blue-200' : 'bg-gray-50 text-gray-600 border-gray-200'" class="flex-1 px-3 py-2 rounded-xl border text-xs font-semibold transition-all">Balanced</button>
-                                <button x-on:click="bquality = 80" :class="bquality > 65 ? 'bg-blue-100 text-blue-700 border-blue-200' : 'bg-gray-50 text-gray-600 border-gray-200'" class="flex-1 px-3 py-2 rounded-xl border text-xs font-semibold transition-all">High Quality</button>
-                            </div>
-                        </div>
-                        <button x-on:click="bCompress()"
-                            class="w-full bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white font-bold py-4 px-6 rounded-2xl transition-all flex items-center justify-center gap-2.5 text-lg shadow-xl shadow-blue-500/25 hover:scale-[1.02] active:scale-[0.98]">
-                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 9.776c.112-.017.227-.026.344-.026h15.812c.117 0 .232.009.344.026m-16.5 0a2.25 2.25 0 00-1.883 2.542l.857 6a2.25 2.25 0 002.227 1.932H19.05a2.25 2.25 0 002.227-1.932l.857-6a2.25 2.25 0 00-1.883-2.542m-16.5 0V6A2.25 2.25 0 016 3.75h3.879a1.5 1.5 0 011.06.44l2.122 2.12a1.5 1.5 0 001.06.44H18A2.25 2.25 0 0120.25 9v.776"/></svg>
-                            Compress All Images
-                        </button>
-                    </div>
-                </div>
-            </div>
-
-            {{-- PROCESSING --}}
-            <div x-show="bstate === 'processing'" x-transition class="animate-slide-up">
-                <div class="bg-white rounded-3xl shadow-xl border border-gray-200/60 p-10 text-center">
-                    <div class="relative w-20 h-20 mx-auto mb-6">
-                        <div class="absolute inset-0 rounded-full bg-blue-100 animate-ping opacity-40"></div>
-                        <div class="relative w-full h-full rounded-full bg-blue-50 flex items-center justify-center">
-                            <svg class="animate-spin w-10 h-10 text-blue-600" fill="none" viewBox="0 0 24 24">
-                                <circle class="opacity-20" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="3"/>
-                                <path class="opacity-80" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"/>
-                            </svg>
-                        </div>
-                    </div>
-                    <h3 class="text-2xl font-bold mb-2">Processing batch…</h3>
-                    <p class="text-gray-500 mb-4 truncate max-w-xs mx-auto text-sm" x-text="bCurrentFile || ('Uploading ' + bfiles.length + ' images…')"></p>
-                    {{-- Progress bar --}}
-                    <div class="w-full bg-gray-100 rounded-full h-2.5 overflow-hidden">
-                        <div class="bg-blue-600 h-2.5 rounded-full transition-all duration-300"
-                             :style="'width:' + buploadProgress + '%'"></div>
-                    </div>
-                    <p class="text-xs text-gray-400 mt-2" x-text="buploadProgress + '%'"></p>
-                </div>
-            </div>
-
-            {{-- RESULTS --}}
-            <div x-show="bstate === 'result'" x-transition class="animate-slide-up space-y-4">
-                {{-- Summary --}}
-                <div class="grid grid-cols-3 gap-3">
-                    <div class="bg-white rounded-2xl border border-gray-200/60 p-4 text-center shadow-sm">
-                        <p class="text-xs text-gray-400 mb-1">Processed</p>
-                        <p class="text-xl font-bold text-blue-600" x-text="bresults.succeeded + '/' + bresults.total"></p>
-                    </div>
-                    <div class="bg-white rounded-2xl border border-gray-200/60 p-4 text-center shadow-sm">
-                        <p class="text-xs text-gray-400 mb-1">Total Saved</p>
-                        <p class="text-xl font-bold text-green-600" x-text="bFormatBytes(bTotalSaved)"></p>
-                    </div>
-                    <div class="bg-white rounded-2xl border border-gray-200/60 p-4 text-center shadow-sm">
-                        <p class="text-xs text-gray-400 mb-1">Avg Reduction</p>
-                        <p class="text-xl font-bold text-amber-600" x-text="bAvgReduction + '%'"></p>
-                    </div>
-                </div>
-
-                {{-- File list --}}
-                <div class="bg-white rounded-2xl border border-gray-200/60 overflow-hidden shadow-sm">
-                    <div class="px-5 py-3 border-b border-gray-100 flex items-center justify-between">
-                        <h3 class="font-bold text-gray-900 text-sm">Results</h3>
-                        <div class="flex gap-2">
-                            <button x-on:click="bDownloadZip()" x-show="bresults.filenames && bresults.filenames.length > 0"
-                                class="flex items-center gap-2 px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold rounded-xl transition-all">
-                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
-                                Download ZIP
-                            </button>
-                            <button x-on:click="bReset()" class="px-4 py-2 bg-gray-100 hover:bg-gray-200 text-gray-700 text-sm font-semibold rounded-xl transition-all">New Batch</button>
-                        </div>
-                    </div>
-                    <div class="divide-y divide-gray-100 max-h-72 overflow-y-auto">
-                        <template x-for="r in (bresults.results || [])" :key="r.original_name">
-                            <div class="px-5 py-3 flex items-center gap-3">
-                                <div :class="r.success ? 'bg-green-100 text-green-600' : 'bg-red-100 text-red-500'" class="w-7 h-7 rounded-full flex items-center justify-center flex-shrink-0">
-                                    <svg x-show="r.success" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
-                                    <svg x-show="!r.success" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
-                                </div>
-                                <span class="text-sm text-gray-700 truncate flex-1" x-text="r.original_name"></span>
-                                <template x-if="r.success">
-                                    <div class="flex items-center gap-2 flex-shrink-0">
-                                        <span class="text-xs font-semibold" :class="r.reduction > 0 ? 'text-green-600' : 'text-gray-500'" x-text="r.reduction > 0 ? '-' + r.reduction + '%' : 'no gain'"></span>
-                                        <button x-on:click="downloadFromUrl(r.download_url, r.filename)" class="px-2 py-1 bg-blue-50 hover:bg-blue-100 text-blue-600 text-xs font-semibold rounded-lg transition-all">
-                                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3"/></svg>
-                                        </button>
-                                    </div>
-                                </template>
-                                <template x-if="!r.success">
-                                    <span class="text-xs text-red-500 flex-shrink-0" x-text="r.message || 'Failed'"></span>
-                                </template>
-                            </div>
-                        </template>
-                    </div>
-                </div>
-            </div>
-        </div>{{-- end batch tab --}}
-
-        {{-- ======================== RESIZE TAB ======================== --}}
-        <div x-show="activeTab === 'resize'" x-transition.opacity.duration.200ms
-             x-data="resizer()" x-init="initResize()">
-
-            {{-- IDLE --}}
-            <div x-show="rstate === 'idle' || rstate === 'error'" class="animate-slide-up">
-                <div x-on:dragover.prevent="risDragging = true"
-                     x-on:dragleave.prevent="risDragging = false"
-                     x-on:drop.prevent="rHandleDrop($event)"
-                     x-on:click="$refs.resizeFileInput.click()"
-                     :class="{ 'drop-active ring-2 ring-orange-400': risDragging }"
-                     class="relative bg-white border-2 border-dashed border-gray-300 rounded-3xl p-10 sm:p-14 text-center cursor-pointer transition-all duration-300 group shadow-sm hover:shadow-lg hover:border-orange-400">
-                    <input type="file" x-ref="resizeFileInput" accept=".jpg,.jpeg,.png,.webp,.gif" x-on:change="rHandleFileSelect($event)" class="hidden">
-                    <div class="relative mx-auto w-20 h-20 sm:w-24 sm:h-24 mb-6">
-                        <div class="absolute inset-0 bg-orange-100 rounded-3xl rotate-6 group-hover:rotate-12 transition-transform duration-300"></div>
-                        <div class="relative bg-gradient-to-br from-orange-500 to-orange-700 rounded-3xl w-full h-full flex items-center justify-center shadow-xl shadow-orange-500/25">
-                            <svg class="w-10 h-10 sm:w-12 sm:h-12 text-white" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 3.75v4.5m0-4.5h4.5m-4.5 0L9 9M3.75 20.25v-4.5m0 4.5h4.5m-4.5 0L9 15M20.25 3.75h-4.5m4.5 0v4.5m0-4.5L15 9m5.25 11.25h-4.5m4.5 0v-4.5m0 4.5L15 15"/></svg>
-                        </div>
-                    </div>
-                    <h2 class="text-xl sm:text-2xl font-bold mb-2">Resize your image</h2>
-                    <p class="text-gray-500 mb-5">or <span class="text-orange-600 font-semibold underline decoration-orange-300 underline-offset-2">browse files</span></p>
-                    <div class="flex flex-wrap justify-center gap-2">
-                        <span class="inline-flex items-center bg-orange-50 text-orange-600 text-xs font-semibold px-3 py-1.5 rounded-full">Exact size · Percentage · Fit width/height</span>
-                    </div>
-                </div>
-                <div x-show="rerrorMessage" x-transition.duration.300ms class="mt-4 bg-red-50 border border-red-200 rounded-2xl p-4 flex items-start gap-3">
-                    <svg class="w-5 h-5 text-red-500 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-                    <p class="text-red-700 text-sm font-medium" x-text="rerrorMessage"></p>
-                </div>
-            </div>
-
-            {{-- SETTINGS --}}
-            <div x-show="rstate === 'settings'" x-transition class="animate-slide-up">
-                <div class="bg-white rounded-3xl shadow-xl shadow-gray-200/50 border border-gray-200/60 overflow-hidden">
-                    <div class="px-6 sm:px-8 pt-6 pb-5 border-b border-gray-100 flex items-center gap-4">
-                        <div class="w-14 h-14 bg-orange-100 rounded-2xl flex items-center justify-center flex-shrink-0">
-                            <svg class="w-7 h-7 text-orange-600" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909M3.75 21h16.5A2.25 2.25 0 0022.5 18.75V5.25A2.25 2.25 0 0020.25 3H3.75A2.25 2.25 0 001.5 5.25v13.5A2.25 2.25 0 003.75 21z"/></svg>
-                        </div>
-                        <div class="min-w-0 flex-1">
-                            <p class="font-bold text-base truncate" x-text="rfileName"></p>
-                            <p class="text-sm text-gray-500">
-                                <span x-text="rformatBytes(rfileSize)"></span>
-                                <span x-show="rorigW && rorigH"> · <span x-text="rorigW + '×' + rorigH + ' px'"></span></span>
-                            </p>
-                        </div>
-                        <button x-on:click="rReset()" class="p-2 rounded-xl text-gray-400 hover:text-red-500 hover:bg-red-50 transition-all">
-                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
-                        </button>
-                    </div>
-                    <div class="px-6 sm:px-8 py-6 space-y-5">
-                        {{-- Preview --}}
-                        <div x-show="rpreviewUrl" class="rounded-2xl overflow-hidden bg-gray-100 max-h-48 flex items-center justify-center">
-                            <img :src="rpreviewUrl" class="max-h-48 object-contain w-full" loading="lazy">
-                        </div>
-
-                        {{-- Mode selection --}}
-                        <div>
-                            <label class="text-sm font-semibold text-gray-700 mb-3 block">Resize Mode</label>
-                            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
-                                <template x-for="m in [{v:'percentage',l:'Percentage'},{v:'max_width',l:'Max Width'},{v:'max_height',l:'Max Height'},{v:'exact',l:'Exact Size'}]" :key="m.v">
-                                    <button x-on:click="rmode = m.v"
-                                        :class="rmode === m.v ? 'bg-orange-600 text-white border-orange-600 shadow-md' : 'bg-white text-gray-600 border-gray-200 hover:border-orange-300'"
-                                        class="px-3 py-3 rounded-xl border text-xs font-bold transition-all text-center" x-text="m.l">
-                                    </button>
-                                </template>
-                            </div>
-                        </div>
-
-                        {{-- Percentage mode --}}
-                        <div x-show="rmode === 'percentage'" class="space-y-3">
-                            <div class="flex items-center justify-between">
-                                <label class="text-sm font-semibold text-gray-700">Scale</label>
-                                <span class="text-sm font-bold bg-orange-100 text-orange-700 px-3 py-1 rounded-full" x-text="rpercentage + '%'"></span>
-                            </div>
-                            <input type="range" min="10" max="200" step="5" x-model.number="rpercentage"
-                                class="w-full" :style="'background: linear-gradient(to right, #f97316 ' + ((rpercentage-10)/190*100) + '%, #e5e7eb ' + ((rpercentage-10)/190*100) + '%)'">
-                            <div class="flex gap-2 mt-2">
-                                <button x-on:click="rpercentage=25" :class="rpercentage===25?'bg-orange-100 text-orange-700 border-orange-200':'bg-gray-50 text-gray-600 border-gray-200'" class="flex-1 px-3 py-2 rounded-xl border text-xs font-semibold">25%</button>
-                                <button x-on:click="rpercentage=50" :class="rpercentage===50?'bg-orange-100 text-orange-700 border-orange-200':'bg-gray-50 text-gray-600 border-gray-200'" class="flex-1 px-3 py-2 rounded-xl border text-xs font-semibold">50%</button>
-                                <button x-on:click="rpercentage=75" :class="rpercentage===75?'bg-orange-100 text-orange-700 border-orange-200':'bg-gray-50 text-gray-600 border-gray-200'" class="flex-1 px-3 py-2 rounded-xl border text-xs font-semibold">75%</button>
-                                <button x-on:click="rpercentage=150" :class="rpercentage===150?'bg-orange-100 text-orange-700 border-orange-200':'bg-gray-50 text-gray-600 border-gray-200'" class="flex-1 px-3 py-2 rounded-xl border text-xs font-semibold">150%</button>
-                            </div>
-                            <div x-show="rorigW && rorigH" class="text-xs text-gray-400 text-center">
-                                Output: <span x-text="Math.round(rorigW * rpercentage / 100) + ' × ' + Math.round(rorigH * rpercentage / 100) + ' px'"></span>
-                            </div>
-                        </div>
-
-                        {{-- Max width mode --}}
-                        <div x-show="rmode === 'max_width'" class="space-y-3">
-                            <label class="text-sm font-semibold text-gray-700 block">Maximum Width (px)</label>
-                            <div class="flex items-center gap-3">
-                                <input type="number" x-model.number="rwidth" min="1" max="8000"
-                                    class="flex-1 border border-gray-300 rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-orange-400 focus:border-transparent outline-none" placeholder="e.g. 1920">
-                                <span class="text-sm text-gray-400">px</span>
-                            </div>
-                            <div class="flex gap-2">
-                                <button x-on:click="rwidth=320" :class="rwidth===320?'bg-orange-100 text-orange-700 border-orange-200':'bg-gray-50 text-gray-600 border-gray-200'" class="flex-1 px-3 py-2 rounded-xl border text-xs font-semibold">320</button>
-                                <button x-on:click="rwidth=640" :class="rwidth===640?'bg-orange-100 text-orange-700 border-orange-200':'bg-gray-50 text-gray-600 border-gray-200'" class="flex-1 px-3 py-2 rounded-xl border text-xs font-semibold">640</button>
-                                <button x-on:click="rwidth=1280" :class="rwidth===1280?'bg-orange-100 text-orange-700 border-orange-200':'bg-gray-50 text-gray-600 border-gray-200'" class="flex-1 px-3 py-2 rounded-xl border text-xs font-semibold">1280</button>
-                                <button x-on:click="rwidth=1920" :class="rwidth===1920?'bg-orange-100 text-orange-700 border-orange-200':'bg-gray-50 text-gray-600 border-gray-200'" class="flex-1 px-3 py-2 rounded-xl border text-xs font-semibold">1920</button>
-                            </div>
-                        </div>
-
-                        {{-- Max height mode --}}
-                        <div x-show="rmode === 'max_height'" class="space-y-3">
-                            <label class="text-sm font-semibold text-gray-700 block">Maximum Height (px)</label>
-                            <div class="flex items-center gap-3">
-                                <input type="number" x-model.number="rheight" min="1" max="8000"
-                                    class="flex-1 border border-gray-300 rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-orange-400 focus:border-transparent outline-none" placeholder="e.g. 1080">
-                                <span class="text-sm text-gray-400">px</span>
-                            </div>
-                            <div class="flex gap-2">
-                                <button x-on:click="rheight=480" :class="rheight===480?'bg-orange-100 text-orange-700 border-orange-200':'bg-gray-50 text-gray-600 border-gray-200'" class="flex-1 px-3 py-2 rounded-xl border text-xs font-semibold">480</button>
-                                <button x-on:click="rheight=720" :class="rheight===720?'bg-orange-100 text-orange-700 border-orange-200':'bg-gray-50 text-gray-600 border-gray-200'" class="flex-1 px-3 py-2 rounded-xl border text-xs font-semibold">720</button>
-                                <button x-on:click="rheight=1080" :class="rheight===1080?'bg-orange-100 text-orange-700 border-orange-200':'bg-gray-50 text-gray-600 border-gray-200'" class="flex-1 px-3 py-2 rounded-xl border text-xs font-semibold">1080</button>
-                                <button x-on:click="rheight=2160" :class="rheight===2160?'bg-orange-100 text-orange-700 border-orange-200':'bg-gray-50 text-gray-600 border-gray-200'" class="flex-1 px-3 py-2 rounded-xl border text-xs font-semibold">2160</button>
-                            </div>
-                        </div>
-
-                        {{-- Exact mode --}}
-                        <div x-show="rmode === 'exact'" class="space-y-3">
-                            <label class="text-sm font-semibold text-gray-700 block">Exact Dimensions</label>
-                            <div class="flex items-center gap-3">
-                                <input type="number" x-model.number="rwidth" min="1" max="8000"
-                                    class="flex-1 border border-gray-300 rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-orange-400 focus:border-transparent outline-none" placeholder="Width">
-                                <span class="text-gray-400 text-sm font-bold">×</span>
-                                <input type="number" x-model.number="rheight" min="1" max="8000"
-                                    class="flex-1 border border-gray-300 rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-orange-400 focus:border-transparent outline-none" placeholder="Height">
-                                <span class="text-sm text-gray-400">px</span>
-                            </div>
-                        </div>
-
-                        <button x-on:click="rResize()"
-                            class="w-full bg-gradient-to-r from-orange-600 to-orange-700 hover:from-orange-700 hover:to-orange-800 text-white font-bold py-4 px-6 rounded-2xl transition-all flex items-center justify-center gap-2.5 text-lg shadow-xl shadow-orange-500/25 hover:scale-[1.02] active:scale-[0.98]">
-                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 3.75v4.5m0-4.5h4.5m-4.5 0L9 9M3.75 20.25v-4.5m0 4.5h4.5m-4.5 0L9 15M20.25 3.75h-4.5m4.5 0v4.5m0-4.5L15 9m5.25 11.25h-4.5m4.5 0v-4.5m0 4.5L15 15"/></svg>
-                            Resize Image
-                        </button>
-                    </div>
-                </div>
-            </div>
-
-            {{-- PROCESSING --}}
-            <div x-show="rstate === 'processing'" x-transition class="animate-slide-up">
-                <div class="bg-white rounded-3xl shadow-xl border border-gray-200/60 p-10 text-center">
-                    <div class="relative w-20 h-20 mx-auto mb-6">
-                        <div class="absolute inset-0 rounded-full bg-orange-100 animate-ping opacity-40"></div>
-                        <div class="relative w-full h-full rounded-full bg-orange-50 flex items-center justify-center">
-                            <svg class="animate-spin w-10 h-10 text-orange-600" fill="none" viewBox="0 0 24 24">
-                                <circle class="opacity-20" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="3"/>
-                                <path class="opacity-80" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"/>
-                            </svg>
-                        </div>
-                    </div>
-                    <h3 class="text-2xl font-bold mb-2">Resizing your image...</h3>
-                </div>
-            </div>
-
-            {{-- RESULT --}}
-            <div x-show="rstate === 'result'" x-transition class="animate-slide-up space-y-5">
-                <div class="grid grid-cols-3 gap-3">
-                    <div class="bg-white rounded-2xl border border-gray-200/60 p-4 text-center shadow-sm">
-                        <p class="text-xs text-gray-400 mb-1">Original</p>
-                        <p class="text-lg font-bold text-gray-700" x-text="rresult.formatted_original"></p>
-                    </div>
-                    <div class="bg-white rounded-2xl border border-gray-200/60 p-4 text-center shadow-sm">
-                        <p class="text-xs text-gray-400 mb-1">Resized</p>
-                        <p class="text-lg font-bold text-orange-600" x-text="rresult.formatted_resized"></p>
-                    </div>
-                    <div class="bg-white rounded-2xl border border-gray-200/60 p-4 text-center shadow-sm">
-                        <p class="text-xs text-gray-400 mb-1">Dimensions</p>
-                        <p class="text-sm font-bold text-gray-700" x-text="(rresult.width || '—') + '×' + (rresult.height || '—')"></p>
-                    </div>
-                </div>
-                <div class="bg-white rounded-3xl shadow-xl border border-gray-200/60 p-6">
-                    <div class="flex flex-col sm:flex-row gap-3">
-                        <button x-on:click="downloadFromUrl(rresult.download_url, rresult.filename)"
-                           class="flex-1 bg-gradient-to-r from-orange-600 to-orange-700 hover:from-orange-700 hover:to-orange-800 text-white font-bold py-4 px-6 rounded-2xl flex items-center justify-center gap-2.5 text-lg shadow-xl shadow-orange-500/25 hover:scale-[1.02]">
-                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
-                            Download Resized
-                        </button>
-                        <button x-on:click="rReset()" class="bg-gray-100 hover:bg-gray-200 text-gray-700 font-bold py-4 px-5 rounded-2xl flex items-center justify-center gap-2 text-sm">
-                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
-                            New Image
-                        </button>
-                    </div>
-                </div>
-            </div>
-        </div>{{-- end resize tab --}}
 
 
     </div>{{-- end toolTabs wrapper --}}
@@ -1190,7 +826,7 @@
             </div>
             <p class="text-center text-xs text-gray-400 mt-5 font-medium">
                 ⭐ Rated <strong class="text-gray-600">4.8/5</strong> by over 4,200 users &nbsp;·&nbsp;
-                🔒 Files auto-deleted within 30 minutes &nbsp;·&nbsp;
+                🔒 Images never leave your device &nbsp;·&nbsp;
                 🌍 Used in <strong class="text-gray-600">180+ countries</strong>
             </p>
         </div>
@@ -1571,8 +1207,8 @@
                     ['Can I compress an image to a specific size like 100KB or 200KB?', 'Adjust the quality slider to control output file size. Start at 60% for typical photos (usually 100–300KB). The result shows the exact compressed size before you download.'],
                     ['How do I add a watermark?', 'Use the Watermark tool in the More Tools menu. Enter your watermark text, choose position (center or any corner) and set opacity. Download the protected image instantly — no signup required.'],
                     ['What is the best free image compressor online?', 'CompresslyPro is one of the top-rated free online image compressors. It supports JPG, PNG, WebP and GIF, offers up to 90% compression, includes a real-time before/after comparison, and provides 7 total tools — all free with no account needed.'],
-                    ['Can I compress an image from a URL?', 'Yes! Use the "Compress from URL" tool in More Tools (or at /compress-from-url). Paste any public image URL and it will be fetched and compressed on our servers instantly — no download/re-upload needed.'],
-                    ['Are my images stored on the server?', 'Your privacy is our priority. All uploaded files are automatically and permanently deleted within 30 minutes. We never store, share, sell or analyse your images.'],
+                    ['Can I compress an image from a URL?', 'Yes! Use the "Compress from URL" tool in More Tools (or at /compress-from-url). Paste a public image link and your browser fetches and compresses it locally. If the site blocks cross-origin downloads, save the image and drop it into the tool instead.'],
+                    ['Are my images stored on the server?', 'No. Every tool runs in your browser, so your images and PDFs are never uploaded to or stored on our servers.'],
                 ];
             @endphp
 
@@ -1730,352 +1366,14 @@
     <script defer src="https://cdn.jsdelivr.net/npm/@@alpinejs/intersect@3.x.x/dist/cdn.min.js"></script>
     <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
 
-    {{-- API endpoint config (base64-encoded to avoid plain-text scraping) --}}
-    <script>
-        (function(){
-            var _e = atob;
-            window.__cp = {
-                seg:  _e('{{ base64_encode(route("upload.chunk")) }}'),
-                done: _e('{{ base64_encode(route("upload.finalize")) }}'),
-                proc: _e('{{ base64_encode(route("image.compress")) }}'),
-                xfm:  _e('{{ base64_encode(route("image.convert")) }}'),
-                btch: _e('{{ base64_encode(route("batch.compress")) }}'),
-                bzip: _e('{{ base64_encode(route("batch.zip")) }}'),
-                btchf: _e('{{ base64_encode(route("batch.finalize")) }}'),
-                rsz:  _e('{{ base64_encode(route("image.resize")) }}'),
-                urlp: _e('{{ base64_encode(route("url.compress")) }}'),
-                i2p:  _e('{{ base64_encode(route("image.to.pdf")) }}'),
-                p2i:  _e('{{ base64_encode(route("pdf.to.image")) }}'),
-                wmk:  _e('{{ base64_encode(route("image.watermark")) }}'),
-                t2seg: _e('{{ base64_encode(route("t2.chunk")) }}'),
-                t2don: _e('{{ base64_encode(route("t2.finalize")) }}'),
-            };
-        })();
-    </script>
-
-    <script src="{{ asset('js/tools-core.js') }}?v={{ @filemtime(public_path('js/tools-core.js')) }}"></script>
+    <script src="{{ asset('js/cp-utils.js') }}?v={{ @filemtime(public_path('js/cp-utils.js')) }}"></script>
     <script src="{{ asset('js/studio.js') }}?v={{ @filemtime(public_path('js/studio.js')) }}"></script>
+    <script src="{{ asset('js/pdf-tools.js') }}?v={{ @filemtime(public_path('js/pdf-tools.js')) }}"></script>
     <script>
         /* ─── Tab controller ─────────────────────────────────────────── */
         function toolTabs() {
             return { activeTab: 'studio', toolsOpen: false };
         }
-
-        /* ─── COMPRESS component ─────────────────────────────────────── */
-        function batchCompressor() {
-            return {
-                bstate: 'idle',
-                bfiles: [],
-                bquality: 50,
-                bisDragging: false,
-                berrorMessage: '',
-                bresults: {},
-                buploadProgress: 0,     // 0-100 across all files
-                bCurrentFile: '',        // name of file being uploaded
-
-                initBatch() {},
-
-                get bTotalSize() {
-                    return this.bfiles.reduce((s, f) => s + f.size, 0);
-                },
-                get bTotalSaved() {
-                    if (!this.bresults.results) return 0;
-                    return this.bresults.results.reduce((s, r) => {
-                        if (r.success) return s + (r.original_size - r.compressed_size);
-                        return s;
-                    }, 0);
-                },
-                get bAvgReduction() {
-                    if (!this.bresults.results) return 0;
-                    const ok = this.bresults.results.filter(r => r.success);
-                    if (!ok.length) return 0;
-                    return Math.round(ok.reduce((s, r) => s + r.reduction, 0) / ok.length);
-                },
-
-                bHandleDrop(e) {
-                    this.bisDragging = false;
-                    const files = Array.from(e.dataTransfer.files || []);
-                    this.bAddFiles(files);
-                },
-                bHandleFileSelect(e) {
-                    const files = Array.from(e.target.files || []);
-                    this.bAddFiles(files);
-                    e.target.value = '';
-                },
-                bAddFiles(files) {
-                    const allowed = ['image/jpeg','image/png','image/webp','image/gif'];
-                    const valid = files.filter(f => allowed.includes(f.type) && f.size <= 20 * 1024 * 1024);
-                    if (!valid.length) { this.berrorMessage = 'No valid images found (JPG/PNG/WebP/GIF, max 20MB each).'; return; }
-                    const combined = [...this.bfiles, ...valid].slice(0, 20);
-                    if (this.bfiles.length + valid.length > 20) {
-                        this.berrorMessage = 'Maximum 20 files allowed. Only the first 20 were kept.';
-                    } else {
-                        this.berrorMessage = '';
-                    }
-                    this.bfiles = combined;
-                    this.bstate = 'settings';
-                },
-
-                async bCompress() {
-                    if (!this.bfiles.length) return;
-                    this.bstate = 'processing';
-                    this.berrorMessage = '';
-                    this.buploadProgress = 0;
-                    this.bCurrentFile = '';
-                    const csrf = document.querySelector('meta[name="csrf-token"]').content;
-                    const total = this.bfiles.length;
-                    const manifests = [];
-
-                    // Upload every file in chunks individually — no single POST ever holds file bytes
-                    for (let idx = 0; idx < total; idx++) {
-                        const file = this.bfiles[idx];
-                        this.bCurrentFile = file.name;
-                        try {
-                            const { uploadId, totalChunks } = await uploadInChunks(
-                                file,
-                                p => {
-                                    // Overall progress: each file gets an equal slice of 0-90%
-                                    this.buploadProgress = Math.round(
-                                        ((idx + p / 100) / total) * 90
-                                    );
-                                },
-                                window.__cp.t2seg
-                            );
-                            manifests.push({
-                                upload_id:     uploadId,
-                                total_chunks:  totalChunks,
-                                original_name: file.name,
-                            });
-                        } catch (err) {
-                            // Record a failed entry and keep going for remaining files
-                            manifests.push({ upload_id: '', total_chunks: 0, original_name: file.name, _failed: true });
-                        }
-                    }
-
-                    this.buploadProgress = 92;
-                    this.bCurrentFile = 'Compressing…';
-
-                    // Filter out locally-failed uploads before sending
-                    const valid = manifests.filter(m => !m._failed);
-                    if (!valid.length) {
-                        this.berrorMessage = 'All file uploads failed. Please try again.';
-                        this.bstate = 'error';
-                        return;
-                    }
-
-                    try {
-                        // Finalize ONE file per request: each gets its own memory budget and a
-                        // failure on one image can't take the whole batch down.
-                        const batchId = (crypto.randomUUID ? crypto.randomUUID() : null);
-                        const all = { success: true, batch_id: batchId, results: [], filenames: [] };
-                        for (let i = 0; i < valid.length; i++) {
-                            const m = valid[i];
-                            this.bCurrentFile = 'Compressing ' + m.original_name;
-                            const body = new URLSearchParams();
-                            body.append('quality', this.bquality);
-                            if (batchId) body.append('batch_id', batchId);
-                            body.append('files[0][upload_id]',     m.upload_id);
-                            body.append('files[0][total_chunks]',  m.total_chunks);
-                            body.append('files[0][original_name]', m.original_name);
-                            let r;
-                            try {
-                                const res = await fetch(window.__cp.btchf, {
-                                    method: 'POST',
-                                    headers: { 'X-CSRF-TOKEN': csrf, 'Accept': 'application/json', 'Content-Type': 'application/x-www-form-urlencoded' },
-                                    body: body.toString(),
-                                });
-                                const text = await res.text();
-                                let data = null;
-                                try { data = JSON.parse(text); } catch (_) { /* server returned HTML */ }
-                                if (!data) throw new Error(res.status === 419 ? 'Session expired — refresh the page.' : 'Server error (' + res.status + ').');
-                                if (!res.ok) throw new Error(data.message || 'Compression failed.');
-                                r = data.results && data.results[0] ? data.results[0] : { success: false, original_name: m.original_name, message: 'No result.' };
-                                if (!all.batch_id && data.batch_id) all.batch_id = data.batch_id;
-                            } catch (err) {
-                                r = { success: false, original_name: m.original_name, message: err.message || 'Processing failed.' };
-                            }
-                            all.results.push(r);
-                            if (r.success) all.filenames.push(r.filename);
-                            this.buploadProgress = 90 + Math.round(((i + 1) / valid.length) * 10);
-                        }
-                        // include files whose upload failed locally
-                        manifests.filter(m => m._failed).forEach(m => all.results.push({ success: false, original_name: m.original_name, message: 'Upload failed.' }));
-                        all.total = all.results.length;
-                        all.succeeded = all.results.filter(r => r.success).length;
-                        all.failed = all.total - all.succeeded;
-                        this.buploadProgress = 100;
-                        this.bresults = all;
-                        this.bstate = 'result';
-                    } catch (err) {
-                        this.berrorMessage = err.message || 'An error occurred.';
-                        this.bstate = 'error';
-                    }
-                },
-
-                async bDownloadZip() {
-                    if (!this.bresults.filenames || !this.bresults.filenames.length) return;
-                    const fd = new FormData();
-                    this.bresults.filenames.forEach(fn => fd.append('filenames[]', fn));
-                    fd.append('batch_id', this.bresults.batch_id || '');
-                    try {
-                        const res = await fetch(window.__cp.bzip, {
-                            method: 'POST',
-                            headers: { 'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content },
-                            body: fd,
-                        });
-                        if (!res.ok) { const d = await res.json(); throw new Error(d.message || 'ZIP error.'); }
-                        const blob = await res.blob();
-                        const url = URL.createObjectURL(blob);
-                        const a = document.createElement('a');
-                        a.href = url; a.download = 'compresslypro-batch.zip'; a.click();
-                        setTimeout(() => URL.revokeObjectURL(url), 5000);
-                    } catch (err) {
-                        this.berrorMessage = err.message || 'Could not download ZIP.';
-                    }
-                },
-
-                bReset() {
-                    this.bstate = 'idle'; this.bfiles = []; this.bresults = {};
-                    this.berrorMessage = ''; this.bquality = 50;
-                    this.buploadProgress = 0; this.bCurrentFile = '';
-                },
-
-                bFormatBytes(bytes, p = 1) {
-                    if (!bytes || bytes === 0) return '0 B';
-                    const u = ['B','KB','MB','GB']; let i = 0, s = bytes;
-                    while (s >= 1024 && i < u.length - 1) { s /= 1024; i++; }
-                    return s.toFixed(p) + ' ' + u[i];
-                },
-            };
-        }
-
-        /* ─── Resizer ────────────────────────────────────────────────── */
-        function resizer() {
-            return {
-                rstate: 'idle',
-                rfile: null,
-                rfileName: '',
-                rfileSize: 0,
-                rmode: 'max_width',
-                rwidth: 1920,
-                rheight: 1080,
-                rpercentage: 50,
-                rquality: 85,
-                rformat: 'original',
-                rresult: {},
-                rerrorMessage: '',
-                risDragging: false,
-                rpreviewUrl: null,
-                rorigW: 0,
-                rorigH: 0,
-                ruploadProgress: 0,
-
-                initResize() {},
-
-                rHandleDrop(e) {
-                    this.risDragging = false;
-                    const file = (e.dataTransfer.files || [])[0];
-                    if (file) this.rSetFile(file);
-                },
-                rHandleFileSelect(e) {
-                    const file = (e.target.files || [])[0];
-                    if (file) { this.rSetFile(file); e.target.value = ''; }
-                },
-                rSetFile(file) {
-                    const allowed = ['image/jpeg','image/png','image/webp','image/gif'];
-                    if (!allowed.includes(file.type)) { this.rerrorMessage = 'Only JPG, PNG, WebP, GIF supported.'; this.rstate = 'error'; return; }
-                    if (file.size > 20 * 1024 * 1024) { this.rerrorMessage = 'File too large (max 20MB).'; this.rstate = 'error'; return; }
-                    this.rerrorMessage = '';
-                    this.rfile = file;
-                    this.rfileName = file.name;
-                    this.rfileSize = file.size;
-                    if (this.rpreviewUrl) URL.revokeObjectURL(this.rpreviewUrl);
-                    this.rpreviewUrl = URL.createObjectURL(file);
-                    const img = new Image();
-                    img.onload = () => { this.rorigW = img.naturalWidth; this.rorigH = img.naturalHeight; };
-                    img.src = this.rpreviewUrl;
-                    this.rstate = 'settings';
-                },
-
-                async rResize() {
-                    if (!this.rfile) return;
-                    this.rstate = 'processing';
-                    this.rerrorMessage = '';
-                    this.ruploadProgress = 0;
-                    const csrf = document.querySelector('meta[name="csrf-token"]').content;
-                    try {
-                        let data;
-                        if (this.rfile.size <= 2 * 1024 * 1024) {
-                            // Small file: direct POST
-                            const fd = new FormData();
-                            fd.append('image', this.rfile);
-                            fd.append('mode', this.rmode);
-                            fd.append('quality', this.rquality);
-                            fd.append('format', this.rformat);
-                            if (this.rmode === 'percentage') { fd.append('percentage', this.rpercentage); }
-                            else if (this.rmode === 'max_width') { fd.append('width', this.rwidth); }
-                            else if (this.rmode === 'max_height') { fd.append('height', this.rheight); }
-                            else if (this.rmode === 'exact') { fd.append('width', this.rwidth); fd.append('height', this.rheight); }
-                            const res = await fetch(window.__cp.rsz, {
-                                method: 'POST',
-                                headers: { 'X-CSRF-TOKEN': csrf },
-                                body: fd,
-                            });
-                            data = await res.json();
-                            if (!res.ok) throw new Error(data.message || 'Resize failed.');
-                        } else {
-                            // Large file: chunked upload then finalize
-                            const { uploadId, totalChunks } = await uploadInChunks(
-                                this.rfile,
-                                p => { this.ruploadProgress = p; },
-                                window.__cp.t2seg
-                            );
-                            this.ruploadProgress = 85;
-                            const fd = new FormData();
-                            fd.append('upload_id', uploadId);
-                            fd.append('total_chunks', totalChunks);
-                            fd.append('original_name', this.rfile.name);
-                            fd.append('action', 'resize');
-                            fd.append('mode', this.rmode);
-                            fd.append('quality', this.rquality);
-                            fd.append('format', this.rformat);
-                            if (this.rmode === 'percentage') { fd.append('percentage', this.rpercentage); }
-                            else if (this.rmode === 'max_width') { fd.append('width', this.rwidth); }
-                            else if (this.rmode === 'max_height') { fd.append('height', this.rheight); }
-                            else if (this.rmode === 'exact') { fd.append('width', this.rwidth); fd.append('height', this.rheight); }
-                            const res = await fetch(window.__cp.t2don, {
-                                method: 'POST',
-                                headers: { 'X-CSRF-TOKEN': csrf },
-                                body: fd,
-                            });
-                            data = await res.json();
-                            if (!res.ok) throw new Error(data.message || 'Resize failed.');
-                            this.ruploadProgress = 100;
-                        }
-                        this.rresult = data;
-                        this.rstate = 'result';
-                    } catch (err) {
-                        this.rerrorMessage = err.message || 'An error occurred.';
-                        this.rstate = 'error';
-                    }
-                },
-
-                rReset() {
-                    this.rstate = 'idle'; this.rfile = null; this.rfileName = '';
-                    this.rfileSize = 0; this.rresult = {}; this.rerrorMessage = '';
-                    this.rorigW = 0; this.rorigH = 0; this.ruploadProgress = 0;
-                    if (this.rpreviewUrl) { URL.revokeObjectURL(this.rpreviewUrl); this.rpreviewUrl = null; }
-                },
-
-                rformatBytes(bytes, p = 1) {
-                    if (!bytes || bytes === 0) return '0 B';
-                    const u = ['B','KB','MB','GB']; let i = 0, s = bytes;
-                    while (s >= 1024 && i < u.length - 1) { s /= 1024; i++; }
-                    return s.toFixed(p) + ' ' + u[i];
-                },
-            };
-        }
-
     </script>
 
     {{-- Scroll to Top Button --}}
