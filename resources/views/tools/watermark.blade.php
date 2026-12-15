@@ -17,100 +17,7 @@
 @endsection
 
 @section('head')
-@verbatim
-<script type="application/ld+json">
-{
-    "@context": "https://schema.org",
-    "@graph": [
-        {
-            "@type": "SoftwareApplication",
-            "name": "CompresslyPro Watermark Tool",
-            "description": "Add custom text watermarks to images online for free.",
-            "image": "https://compresslypro.com/og-image.png",
-            "url": "https://compresslypro.com/watermark",
-            "applicationCategory": "MultimediaApplication",
-            "operatingSystem": "All",
-            "isAccessibleForFree": true,
-            "offers": {
-                "@type": "Offer",
-                "price": "0",
-                "priceCurrency": "USD",
-                "availability": "https://schema.org/InStock",
-                "priceValidUntil": "2030-12-31"
-            },
-            "aggregateRating": {
-                "@type": "AggregateRating",
-                "ratingValue": "4.7",
-                "reviewCount": "743",
-                "bestRating": "5",
-                "worstRating": "1"
-            }
-        },
-        {
-            "@type": "HowTo",
-            "name": "How to Add a Watermark to an Image Online",
-            "description": "Add custom text watermarks to images in four easy steps.",
-            "totalTime": "PT2M",
-            "tool": { "@type": "HowToTool", "name": "CompresslyPro Watermark Tool" },
-            "step": [
-                {
-                    "@type": "HowToStep",
-                    "position": 1,
-                    "name": "Upload your image",
-                    "text": "Drag and drop a JPG, PNG, or WebP file into the watermark tool."
-                },
-                {
-                    "@type": "HowToStep",
-                    "position": 2,
-                    "name": "Enter watermark text",
-                    "text": "Type your desired watermark — your name, brand, copyright notice, or any custom text."
-                },
-                {
-                    "@type": "HowToStep",
-                    "position": 3,
-                    "name": "Customise settings",
-                    "text": "Choose position (center, top-left, top-right, bottom-left, bottom-right), opacity, font size, font family, and rotation angle."
-                },
-                {
-                    "@type": "HowToStep",
-                    "position": 4,
-                    "name": "Download the watermarked image",
-                    "text": "Click Apply Watermark, then download the protected image."
-                }
-            ]
-        },
-        {
-            "@type": "FAQPage",
-            "mainEntity": [
-                {
-                    "@type": "Question",
-                    "name": "Can I add a logo watermark?",
-                    "acceptedAnswer": {
-                        "@type": "Answer",
-                        "text": "Currently, the tool supports text-based watermarks only. You can enter your brand name, copyright notice, or website URL as the watermark text."
-                    }
-                },
-                {
-                    "@type": "Question",
-                    "name": "Does the watermark modify my original image?",
-                    "acceptedAnswer": {
-                        "@type": "Answer",
-                        "text": "No. The tool creates a new copy with the watermark applied. Your original image remains untouched."
-                    }
-                }
-            ]
-        },
-        {
-            "@type": "BreadcrumbList",
-            "itemListElement": [
-                { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://compresslypro.com" },
-                { "@type": "ListItem", "position": 2, "name": "Watermark Tool", "item": "https://compresslypro.com/watermark" }
-            ]
-        }
-    ]
-}
-</script>
-@endverbatim
+@include('partials.seo.tool-schema', ['tool' => 'watermark'])
 @endsection
 
 @section('content')
@@ -128,19 +35,15 @@
         </p>
     </div>
 
+    @include('partials.seo.tool-answer', ['tool' => 'watermark'])
+
     <div id="tool" class="max-w-2xl mx-auto mb-14 scroll-mt-24">
         @include('partials.studio', ['tab'=>'watermark','wm'=>'text'])
     </div>
 
     <div class="bg-white rounded-2xl border border-gray-200/60 shadow-sm p-8 sm:p-10 mb-10">
         <div class="prose max-w-none">
-            <h2>How to Add a Watermark to Your Image</h2>
-            <ol>
-                <li><strong>Upload your image.</strong> Drag and drop a JPG, PNG, or WebP file into the watermark tool.</li>
-                <li><strong>Enter watermark text.</strong> Type your desired watermark — your name, brand, copyright notice, or any custom text.</li>
-                <li><strong>Customise settings.</strong> Choose position (center, top-left, top-right, bottom-left, bottom-right), opacity (10–100%), font size, font family, and rotation angle.</li>
-                <li><strong>Download.</strong> Click Apply Watermark, then download the protected image.</li>
-            </ol>
+            @include('partials.seo.tool-steps', ['tool' => 'watermark'])
 
             <h2>Watermark Options</h2>
             <table>
@@ -169,12 +72,7 @@
                 <li><strong>Consider placement carefully.</strong> Bottom-right is conventional and less intrusive. Centre is harder to crop out.</li>
             </ul>
 
-            <h2>Frequently Asked Questions</h2>
-            <h3>Can I add a logo watermark?</h3>
-            <p>Currently, the tool supports text-based watermarks only. You can enter your brand name, copyright notice, or website URL as the watermark text.</p>
-
-            <h3>Does the watermark modify my original image?</h3>
-            <p>No. The tool creates a new copy with the watermark applied. Your original image remains untouched.</p>
+            @include('partials.seo.tool-faq', ['tool' => 'watermark'])
         </div>
     </div>
 
