@@ -15,6 +15,28 @@ class BlogController extends Controller
         return array_merge(self::STATIC_GUIDES, array_keys(config('seo_guides', [])));
     }
 
+    /** Readable titles for the legacy Blade guides (used by the HTML sitemap and related-article lists). */
+    public const LEGACY_TITLES = [
+        'how-to-compress-images-for-web' => 'How to Compress Images for the Web',
+        'webp-vs-jpg-vs-png' => 'WebP vs JPG vs PNG: Format Comparison',
+        'image-seo-best-practices' => 'Image SEO Best Practices',
+        'reduce-image-size-for-email' => 'How to Reduce Image Size for Email',
+        'core-web-vitals-image-optimization' => 'Core Web Vitals and Image Optimisation',
+        'batch-image-compression-workflow' => 'How to Set Up a Batch Image Compression Workflow',
+        'best-image-formats-for-social-media' => 'Best Image Formats for Social Media',
+        'how-to-add-watermark-to-photos' => 'How to Add a Watermark to Photos',
+        'optimize-images-for-wordpress' => 'How to Optimise Images for WordPress',
+        'convert-images-to-pdf-guide' => 'How to Convert Images to PDF',
+    ];
+
+    /** slug => title for every built-in guide, new guides first. */
+    public static function guideIndex(): array
+    {
+        $new = collect(config('seo_guides', []))->map(fn ($g) => $g['h1'])->all();
+
+        return $new + self::LEGACY_TITLES;
+    }
+
     public const STATIC_GUIDES = [
         'how-to-compress-images-for-web', 'webp-vs-jpg-vs-png', 'image-seo-best-practices', 'reduce-image-size-for-email',
         'core-web-vitals-image-optimization', 'batch-image-compression-workflow', 'best-image-formats-for-social-media',
