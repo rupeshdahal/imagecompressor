@@ -9,6 +9,12 @@ use Illuminate\Http\Request;
 
 class BlogController extends Controller
 {
+    public const STATIC_GUIDES = [
+        'how-to-compress-images-for-web', 'webp-vs-jpg-vs-png', 'image-seo-best-practices', 'reduce-image-size-for-email',
+        'core-web-vitals-image-optimization', 'batch-image-compression-workflow', 'best-image-formats-for-social-media',
+        'how-to-add-watermark-to-photos', 'optimize-images-for-wordpress', 'convert-images-to-pdf-guide',
+    ];
+
     public function index(Request $request)
     {
         $query = Post::published()->latest('published_at');
@@ -36,7 +42,14 @@ class BlogController extends Controller
 
     public function show(string $slug)
     {
-        $post = Post::where('slug', $slug)->firstOrFail();
+        $post = Post::where('slug', $slug)->first();
+
+        // Built-in guides ship as Blade views; a database post with the same slug takes precedence.
+        if (!$post) {
+            abort_unless(in_array($slug, self::STATIC_GUIDES, true) && view()->exists("blog.$slug"), 404);
+
+            return view("blog.$slug");
+        }
 
         if (!$post->is_published && (!auth()->check() || !auth()->user()->isAdmin())) {
             abort(404);
