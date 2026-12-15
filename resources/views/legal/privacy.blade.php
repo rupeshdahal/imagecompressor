@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Privacy Policy — CompresslyPro</title>
-    <meta name="description" content="Privacy Policy for CompresslyPro — Free Online Image Tools. Learn how we handle your data and uploaded images.">
+    <meta name="description" content="Privacy Policy for CompresslyPro — Free Online Image Tools. Learn how we handle your data. Your images never leave your device.">
     <meta name="robots" content="index, follow">
     <link rel="canonical" href="{{ url('/privacy-policy') }}">
     <meta property="og:type" content="website">
@@ -62,7 +62,8 @@
             <h2>1. Information We Collect</h2>
             <p>We collect minimal information to provide and improve our Service:</p>
             <ul>
-                <li><strong>Uploaded Files:</strong> Images and PDF files you upload to our tools. These are used solely to process your request and are <strong>automatically and permanently deleted within 30 minutes</strong>.</li>
+                <li><strong>Your Files:</strong> Images and PDFs you open in our tools are processed <strong>entirely in your browser and are never uploaded</strong> to our servers.</li>
+                <li><strong>Anonymous Usage Statistics:</strong> After you download a result, your browser sends only numbers: the tool used, file formats, file sizes before and after, quality setting and image dimensions, plus a shortened IP address (last part removed) and browser type. We never receive file names, file contents or image data, and we honour Do Not Track and Global Privacy Control.</li>
                 <li><strong>Usage Data:</strong> Anonymous, aggregated statistics such as the number of compressions, file formats used, and compression ratios. No personally identifiable information is collected.</li>
                 <li><strong>Log Data:</strong> Standard web server logs (IP address, browser type, pages visited, timestamps). These are used for security and performance monitoring and are not shared with third parties.</li>
                 <li><strong>Cookies:</strong> We use minimal cookies required for the Service to function (e.g., CSRF security tokens). We do not use tracking cookies for advertising purposes beyond the Google AdSense service described below.</li>
@@ -77,7 +78,7 @@
             </ul>
 
             <h2>3. File Storage &amp; Deletion</h2>
-            <p>Files uploaded to CompresslyPro are stored temporarily on our servers solely to complete your requested processing. <strong>All uploaded files and processed outputs are automatically deleted within 30 minutes.</strong> We do not back up, share, sell, or analyse the content of your uploaded files.</p>
+            <p>Files you open in CompresslyPro stay on your device. They are processed locally in your browser, so we do not store, back up, share, sell or analyse their content.</p>
 
             <h2>4. Google AdSense &amp; Advertising</h2>
             <p>We use Google AdSense to display advertisements. Google uses cookies to serve ads based on your prior visits to this website or other websites. You may opt out of personalised advertising by visiting <a href="https://www.google.com/settings/ads" target="_blank" rel="noopener noreferrer">Google Ads Settings</a>.</p>
@@ -91,7 +92,7 @@
             <p>We do not sell, trade, or rent your personal information to third parties. We may share anonymised, aggregate data for analytical purposes. We may disclose information if required by law or to protect the rights and safety of our users.</p>
 
             <h2>7. Data Security</h2>
-            <p>We implement industry-standard security measures including HTTPS encryption for all data in transit. Uploaded files are stored in isolated, access-controlled server directories and are deleted automatically within 30 minutes.</p>
+            <p>We implement industry-standard security measures including HTTPS encryption for all data in transit. Because files are processed locally in your browser, they are never transmitted to or stored on our servers.</p>
 
             <h2>8. Children's Privacy</h2>
             <p>CompresslyPro is not directed at children under the age of 13. We do not knowingly collect personal information from children under 13. If you believe a child has provided us with personal information, please contact us so we can delete it.</p>
@@ -104,7 +105,7 @@
                 <li>Object to the processing of your data</li>
                 <li>Data portability</li>
             </ul>
-            <p>Since we collect minimal personal data and uploaded files are auto-deleted within 30 minutes, most requests are automatically fulfilled by our data retention policies. To exercise your rights, contact us at the address below.</p>
+            <p>Since we collect minimal personal data and never receive your files, most requests are already fulfilled by design. To exercise your rights, contact us at the address below.</p>
 
             <h2>10. Third-Party Links</h2>
             <p>Our Service may contain links to third-party websites. We are not responsible for the privacy practices of those sites and encourage you to review their privacy policies.</p>
