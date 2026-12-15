@@ -171,7 +171,12 @@
                 } catch (e) { this.notice = 'Could not build the PDF: ' + (e.message || e); }
                 finally { this.busy = false; }
             },
-            download() { if (this.result) CP.download(this.result, `compressly-${CP.stamp()}.pdf`); },
+            download() {
+                if (!this.result) return;
+                CP.download(this.result, `compressly-${CP.stamp()}.pdf`);
+                const orig = this.items.reduce((n, it) => n + (FILES.get(it.id) ? FILES.get(it.id).size : 0), 0);
+                CP.track([{ action: 'img_to_pdf', original_format: 'image', output_format: 'pdf', original_size: orig, compressed_size: this.result.size, quality: this.opts.quality, width: 0, height: 0 }]);
+            },
         };
     };
 
@@ -281,10 +286,14 @@
                 } catch (e) { this.notice = 'Conversion failed: ' + (e.message || e); }
                 finally { this.busy = false; }
             },
-            dl(r) { CP.download(r.blob, r.name); },
+            dl(r) { CP.download(r.blob, r.name); this.report([r]); },
+            report(list) {
+                const o = this.opts, per = this.file ? Math.round(this.file.size / Math.max(1, doc ? doc.numPages : 1)) : 0;
+                CP.track(list.map((r) => ({ action: 'pdf_to_img', original_format: 'pdf', output_format: o.format, original_size: per, compressed_size: r.size, quality: o.quality, width: 0, height: 0 })));
+            },
             async zip() {
                 this.zipping = true;
-                try { CP.download(await CP.makeZip(this.results.map((r) => ({ name: r.name, blob: r.blob }))), `${CP.baseName(this.name)}-images-${CP.stamp()}.zip`); }
+                try { CP.download(await CP.makeZip(this.results.map((r) => ({ name: r.name, blob: r.blob }))), `${CP.baseName(this.name)}-images-${CP.stamp()}.zip`); this.report(this.results); }
                 finally { this.zipping = false; }
             },
             reset() {
