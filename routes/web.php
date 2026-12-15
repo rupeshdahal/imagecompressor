@@ -2,6 +2,7 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AnalyticsController;
+use App\Http\Controllers\LlmsController;
 use App\Http\Controllers\ReportController;
 use App\Http\Controllers\AdminController;
 use App\Http\Controllers\AdminBlogController;
@@ -76,59 +77,48 @@ Route::get('/blog/author/{name}', [BlogController::class, 'byAuthor'])->name('bl
 Route::get('/sitemap', fn () => view('pages.sitemap', ['blogSlugs' => $blogSlugs]))->name('sitemap.html');
 
 Route::get('/sitemap.xml', function () use ($blogSlugs) {
-    $baseUrl = config('app.url', 'https://compresslypro.com');
-    $staticUrls = [
-        '/',
-        '/compress',
-        '/compress-jpg',
-        '/compress-webp',
-        '/compress-gif',
-        '/convert',
-        '/resize',
-        '/batch-compress',
-        '/watermark',
-        '/image-to-pdf',
-        '/pdf-to-image',
-        '/about',
-        '/contact',
-        '/privacy-policy',
-        '/terms',
-        '/sitemap',
-        '/blog',
-    ];
+    $baseUrl = rtrim(config('app.url', 'https://compresslypro.com'), '/');
+    $today = now()->toDateString();
+    $toolPaths = collect(config('seo_tools'))->pluck('path')->all();
 
-    $xml = '<?xml version="1.0" encoding="UTF-8"?>' . "\n";
-    $xml .= '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' . "\n";
-
-    foreach ($staticUrls as $url) {
-        $xml .= '  <url><loc>' . htmlspecialchars($baseUrl . $url) . '</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>' . "\n";
+    $entries = [['/', '1.0', 'weekly', $today]];
+    foreach ($toolPaths as $path) {
+        $entries[] = [$path, '0.9', 'weekly', $today];
     }
-
+    foreach (['/blog' => '0.7', '/about' => '0.5', '/contact' => '0.4', '/privacy-policy' => '0.3', '/terms' => '0.3', '/sitemap' => '0.2'] as $path => $prio) {
+        $entries[] = [$path, $prio, 'monthly', $today];
+    }
     foreach ($blogSlugs as $slug) {
-        $xml .= '  <url><loc>' . htmlspecialchars($baseUrl . '/blog/' . $slug) . '</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>' . "\n";
+        $entries[] = ['/blog/' . $slug, '0.6', 'monthly', null];
     }
-
-    // Dynamic published posts
     foreach (Post::published()->latest('published_at')->get(['slug', 'updated_at']) as $post) {
-        $xml .= '  <url><loc>' . htmlspecialchars($baseUrl . '/blog/' . $post->slug) . '</loc>';
-        if ($post->updated_at) {
-            $xml .= '<lastmod>' . $post->updated_at->toDateString() . '</lastmod>';
-        }
-        $xml .= '<changefreq>monthly</changefreq><priority>0.6</priority></url>' . "\n";
+        $entries[] = ['/blog/' . $post->slug, '0.6', 'monthly', $post->updated_at?->toDateString()];
     }
-
-    // Blog category and tag pages
     foreach (\App\Models\Category::all(['slug']) as $cat) {
-        $xml .= '  <url><loc>' . htmlspecialchars($baseUrl . '/blog/category/' . $cat->slug) . '</loc><changefreq>weekly</changefreq><priority>0.4</priority></url>' . "\n";
+        $entries[] = ['/blog/category/' . $cat->slug, '0.4', 'weekly', null];
     }
     foreach (\App\Models\Topic::all(['slug']) as $topic) {
-        $xml .= '  <url><loc>' . htmlspecialchars($baseUrl . '/blog/tag/' . $topic->slug) . '</loc><changefreq>weekly</changefreq><priority>0.4</priority></url>' . "\n";
+        $entries[] = ['/blog/tag/' . $topic->slug, '0.4', 'weekly', null];
     }
 
-    $xml .= '</urlset>';
+    $xml = '<?xml version="1.0" encoding="UTF-8"?>' . "\n" . '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' . "\n";
+    $seen = [];
+    foreach ($entries as [$path, $priority, $freq, $lastmod]) {
+        if (isset($seen[$path])) {
+            continue;
+        }
+        $seen[$path] = true;
+        $xml .= '  <url><loc>' . htmlspecialchars($baseUrl . $path) . '</loc>'
+            . ($lastmod ? '<lastmod>' . $lastmod . '</lastmod>' : '')
+            . '<changefreq>' . $freq . '</changefreq><priority>' . $priority . '</priority></url>' . "\n";
+    }
 
-    return response($xml, 200, ['Content-Type' => 'text/xml; charset=UTF-8']);
+    return response($xml . '</urlset>', 200, ['Content-Type' => 'application/xml; charset=UTF-8']);
 })->name('sitemap.xml');
+
+// Plain-text guides for AI assistants and answer engines (see https://llmstxt.org)
+Route::get('/llms.txt', [LlmsController::class, 'index'])->name('llms');
+Route::get('/llms-full.txt', [LlmsController::class, 'full'])->name('llms.full');
 
 Route::get('/blog/{slug}', [BlogController::class, 'show'])->name('blog.show')->where('slug', '[a-z0-9\-]+');
 
