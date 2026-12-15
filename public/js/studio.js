@@ -108,6 +108,7 @@
             notice: '',
             support: { jpeg: true, png: true, webp: true, avif: false, blur: true },
             settings: DEFAULTS(),
+            _sent: new Set(),
             preset: 'balanced',
             tab: cfg.tab || 'export',
             showUrl: !!cfg.url,
@@ -362,7 +363,23 @@
 
             /* ---------- actions ---------- */
             saved(it) { return it.origSize ? Math.round((1 - it.outSize / it.origSize) * 100) : 0; },
-            dl(it) { const b = OUTS.get(it.id); if (b) CP.download(b, it.outName); },
+            dl(it) { const b = OUTS.get(it.id); if (b) { CP.download(b, it.outName); this.report([it]); } },
+
+            /* Anonymous numbers only; once per distinct result. */
+            report(list) {
+                const s = this.settings, many = list.length > 1, ev = [];
+                for (const it of list) {
+                    const key = `${it.id}:${it.outSize}:${it.outFmt}`;
+                    if (this._sent.has(key)) continue;
+                    this._sent.add(key);
+                    const from = (it.origType.split('/')[1] || it.name.split('.').pop() || 'unknown').toLowerCase().replace('jpeg', 'jpg').replace(/[^a-z0-9]/g, '').slice(0, 10) || 'unknown';
+                    const to = (it.kept ? from : (it.outFmt || from)).replace('jpeg', 'jpg').replace(/[^a-z0-9]/g, '').slice(0, 10) || from;
+                    const action = cfg.url ? 'url_compress' : many ? 'batch' : s.watermark.type !== 'none' ? 'watermark'
+                        : s.resize.mode !== 'none' ? 'resize' : to !== from ? 'convert' : 'compress';
+                    ev.push({ action, original_format: from, output_format: to, original_size: it.origSize, compressed_size: it.outSize, quality: Math.round(s.quality), width: it.width, height: it.height });
+                }
+                CP.track(ev);
+            },
             remove(it) {
                 if (it.outUrl) URL.revokeObjectURL(it.outUrl);
                 if (it.thumb) URL.revokeObjectURL(it.thumb);
@@ -398,6 +415,7 @@
                     const names = CP.uniqueNames(list.map((it) => it.outName));
                     const zip = await CP.makeZip(list.map((it, i) => ({ name: names[i], blob: OUTS.get(it.id) })));
                     CP.download(zip, `compressly-${CP.stamp()}.zip`);
+                    this.report(list);
                 } finally { this.zipping = false; }
             },
         };
