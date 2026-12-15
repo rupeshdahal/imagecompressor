@@ -140,7 +140,7 @@
 
             <h2>Frequently Asked Questions</h2>
             <h3>Will the image quality be reduced when converting to PDF?</h3>
-            <p>No. Our tool embeds images at their original quality into the PDF. The images are not re-compressed during conversion.</p>
+            <p>No. Our tool embeds each image as high-quality JPEG data in the PDF. JPEG images are embedded at the quality you choose (85% by default), so you control the trade-off between quality and PDF size.</p>
 
             <h3>Can I convert HEIC (iPhone) images to PDF?</h3>
             <p>HEIC is not directly supported. First <a href="{{ route('tool.convert') }}">convert your HEIC images to JPG</a>, then use the Image to PDF tool to create your document.</p>
