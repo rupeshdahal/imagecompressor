@@ -9,6 +9,12 @@ use Illuminate\Http\Request;
 
 class BlogController extends Controller
 {
+    /** Slugs of every built-in guide: legacy Blade views plus data-driven guides from config/seo_guides.php. */
+    public static function guideSlugs(): array
+    {
+        return array_merge(self::STATIC_GUIDES, array_keys(config('seo_guides', [])));
+    }
+
     public const STATIC_GUIDES = [
         'how-to-compress-images-for-web', 'webp-vs-jpg-vs-png', 'image-seo-best-practices', 'reduce-image-size-for-email',
         'core-web-vitals-image-optimization', 'batch-image-compression-workflow', 'best-image-formats-for-social-media',
@@ -46,6 +52,9 @@ class BlogController extends Controller
 
         // Built-in guides ship as Blade views; a database post with the same slug takes precedence.
         if (!$post) {
+            if ($guide = config("seo_guides.$slug")) {
+                return view('blog.guide', ['g' => $guide, 'slug' => $slug]);
+            }
             abort_unless(in_array($slug, self::STATIC_GUIDES, true) && view()->exists("blog.$slug"), 404);
 
             return view("blog.$slug");
