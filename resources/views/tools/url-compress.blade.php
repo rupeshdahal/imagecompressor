@@ -1,11 +1,11 @@
 @extends('layouts.page')
 
-@section('title', 'Compress Image from URL Free Online | CompresslyPro')
-@section('description', 'Paste an image link and compress it instantly. Free online URL image compressor — no signup, no software.')
+@section('title', config('seo_tools.url.title'))
+@section('description', config('seo_tools.url.meta'))
 @section('canonical', route('tool.url'))
 @section('og_type', 'website')
-@section('og_title', 'Compress Any Image from a URL — Free Online Tool')
-@section('og_description', 'Paste an image URL, pick a quality, and download the compressed file. Free, no signup.')
+@section('og_title', config('seo_tools.url.title'))
+@section('og_description', config('seo_tools.url.meta'))
 
 @section('breadcrumb')
     <li class="flex items-center gap-1.5">
