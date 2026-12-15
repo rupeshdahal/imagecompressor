@@ -7,8 +7,6 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Storage;
-use Illuminate\Support\Str;
 use Carbon\Carbon;
 
 class ReportController extends Controller
@@ -255,15 +253,9 @@ class ReportController extends Controller
 
         $recentCompressions = collect($recentPaginator->items())
             ->map(function ($r) {
-                $nameWithoutExt = pathinfo($r->original_name, PATHINFO_FILENAME);
-                $safeName = Str::slug(Str::limit($nameWithoutExt, 50, '')) ?: 'image';
-                $filename = "compresslypro-{$safeName}.{$r->output_format}";
-                $exists = Storage::disk('public')->exists("uploads/{$filename}");
 
                 return [
                     'id'              => $r->id,
-                    'original_name'   => $r->original_name,
-                    'preview_url'     => $exists ? Storage::url("uploads/{$filename}") : null,
                     'original_format' => strtoupper($r->original_format),
                     'output_format'   => strtoupper($r->output_format),
                     'original_size'   => $this->formatBytes($r->original_size),
@@ -289,7 +281,6 @@ class ReportController extends Controller
             ->map(function ($r) {
                 $saved = max(0, $r->original_size - $r->compressed_size);
                 return [
-                    'original_name' => $r->original_name,
                     'saved'         => $this->formatBytes($saved),
                     'reduction'     => $r->reduction_percent . '%',
                 ];
@@ -376,7 +367,7 @@ class ReportController extends Controller
         $callback = function () use ($startDate, $action, $format) {
             $handle = fopen('php://output', 'w');
             fputcsv($handle, [
-                'ID', 'Action', 'Original Name', 'Original Format', 'Output Format',
+                'ID', 'Action', 'Original Format', 'Output Format',
                 'Original Size (bytes)', 'Compressed Size (bytes)', 'Reduction (%)',
                 'Quality', 'Width', 'Height', 'Batch ID', 'IP Address', 'Country', 'Date',
             ]);
@@ -388,7 +379,6 @@ class ReportController extends Controller
                         fputcsv($handle, [
                             $r->id,
                             $r->action ?? 'compress',
-                            $r->original_name,
                             $r->original_format,
                             $r->output_format,
                             $r->original_size,
