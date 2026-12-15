@@ -172,6 +172,7 @@
                 "@@type": "Organization",
                 "@@id": "{{ rtrim($schemaUrl, '/') }}/#organization",
                 "name": "{{ $siteName }}",
+                "alternateName": ["Compressly Pro", "Compressly", "CompresslyPro.com"],
                 "url": "{{ rtrim($schemaUrl, '/') }}",
                 "logo": {
                     "@@type": "ImageObject",
@@ -185,6 +186,7 @@
             {
                 "@@type": "WebSite",
                 "@@id": "{{ rtrim($schemaUrl, '/') }}/#website",
+                "alternateName": ["Compressly Pro", "Compressly", "CompresslyPro.com"],
                 "url": "{{ rtrim($schemaUrl, '/') }}",
                 "name": "{{ $siteName }}",
                 "description": "{{ $siteTagline }}",
