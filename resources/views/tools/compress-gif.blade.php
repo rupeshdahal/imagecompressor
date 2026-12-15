@@ -21,52 +21,7 @@
 @endsection
 
 @section('head')
-@verbatim
-<script type="application/ld+json">
-{
-    "@context": "https://schema.org",
-    "@graph": [
-        {
-            "@type": "SoftwareApplication",
-            "name": "CompresslyPro GIF Compressor",
-            "description": "Free online GIF compressor that reduces static and animated GIF file sizes.",
-            "image": "https://compresslypro.com/og-image.png",
-            "url": "https://compresslypro.com/compress-gif",
-            "applicationCategory": "MultimediaApplication",
-            "operatingSystem": "All",
-            "isAccessibleForFree": true,
-            "offers": {
-                "@type": "Offer",
-                "price": "0",
-                "priceCurrency": "USD",
-                "availability": "https://schema.org/InStock"
-            }
-        },
-        {
-            "@type": "FAQPage",
-            "mainEntity": [
-                {
-                    "@type": "Question",
-                    "name": "How do I reduce GIF file size online?",
-                    "acceptedAnswer": {
-                        "@type": "Answer",
-                        "text": "Upload your GIF file to CompresslyPro GIF Compressor, choose your preferred compression level, and click Download."
-                    }
-                },
-                {
-                    "@type": "Question",
-                    "name": "Does GIF compression preserve animation?",
-                    "acceptedAnswer": {
-                        "@type": "Answer",
-                        "text": "Yes, CompresslyPro preserves animation frame sequences while optimizing color palettes and reducing file weight."
-                    }
-                }
-            ]
-        }
-    ]
-}
-</script>
-@endverbatim
+@include('partials.seo.tool-schema', ['tool' => 'compress_gif'])
 @endsection
 
 @section('content')
@@ -85,6 +40,8 @@
         </p>
     </div>
 
+    @include('partials.seo.tool-answer', ['tool' => 'compress_gif'])
+
     {{-- CTA Card --}}
     <div id="tool" class="max-w-2xl mx-auto mb-14 scroll-mt-24">
         @include('partials.studio', ['tab'=>'export'])
@@ -94,6 +51,9 @@
     <div class="bg-white rounded-2xl border border-gray-200/60 shadow-sm p-8 sm:p-10 mb-10 prose max-w-none">
         <h2>How GIF Compression Works</h2>
         <p>GIF animations often contain large amounts of redundant color data across frames. By re-encoding color tables and optimizing frame diffs, GIF file size can be reduced dramatically while retaining full animation flow.</p>
+
+        @include('partials.seo.tool-steps', ['tool' => 'compress_gif'])
+        @include('partials.seo.tool-faq', ['tool' => 'compress_gif'])
     </div>
 
     {{-- Related Tools & Guides --}}
