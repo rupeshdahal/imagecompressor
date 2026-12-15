@@ -13,6 +13,7 @@ $limits = 'Each file can be up to 100 MB and you can add up to 100 files at once
 return [
 
     'compress' => [
+        'title' => 'Compress Image Online Free — Image Compressor | CompresslyPro', 'meta' => 'Compress JPG, PNG, WebP and GIF online for free. Live preview, target size in KB and batch ZIP. Runs in your browser, so nothing is uploaded.',
         'route' => 'tool.compress', 'path' => '/compress', 'name' => 'Image Compressor',
         'app' => 'CompresslyPro Image Compressor', 'category' => 'MultimediaApplication',
         'question' => 'How do I compress an image online for free?',
@@ -36,6 +37,7 @@ return [
     ],
 
     'compress_jpg' => [
+        'title' => 'JPG Compressor — Reduce JPEG Size Online | CompresslyPro', 'meta' => 'Reduce JPG and JPEG file size online with a live quality preview. Free, no signup, and your photos never leave your browser.',
         'route' => 'tool.compress.jpg', 'path' => '/compress-jpg', 'name' => 'JPG Compressor',
         'app' => 'CompresslyPro JPG Compressor', 'category' => 'MultimediaApplication',
         'question' => 'How do I reduce the size of a JPG or JPEG file?',
@@ -58,6 +60,7 @@ return [
     ],
 
     'compress_webp' => [
+        'title' => 'WebP Compressor — Reduce WebP Size Online | CompresslyPro', 'meta' => 'Compress WebP images or convert JPG and PNG to WebP online. Live preview, free, and processed privately in your browser.',
         'route' => 'tool.compress.webp', 'path' => '/compress-webp', 'name' => 'WebP Compressor',
         'app' => 'CompresslyPro WebP Compressor', 'category' => 'MultimediaApplication',
         'question' => 'How do I compress WebP images online?',
@@ -80,6 +83,7 @@ return [
     ],
 
     'compress_gif' => [
+        'title' => 'GIF Compressor — Shrink GIFs Online | CompresslyPro', 'meta' => 'Convert still GIFs to smaller WebP or PNG, with animated GIFs kept intact. Free and private: everything runs in your browser.',
         'route' => 'tool.compress.gif', 'path' => '/compress-gif', 'name' => 'GIF Compressor',
         'app' => 'CompresslyPro GIF Compressor', 'category' => 'MultimediaApplication',
         'question' => 'How do I compress a GIF without breaking the animation?',
@@ -101,6 +105,7 @@ return [
     ],
 
     'convert' => [
+        'title' => 'Image Converter — JPG, PNG, WebP, AVIF Online | CompresslyPro', 'meta' => 'Convert images between JPG, PNG, WebP and AVIF online for free. Batch convert with a ZIP download. Nothing is uploaded.',
         'route' => 'tool.convert', 'path' => '/convert', 'name' => 'Image Converter',
         'app' => 'CompresslyPro Image Converter', 'category' => 'MultimediaApplication',
         'question' => 'How do I convert an image from one format to another?',
@@ -124,6 +129,7 @@ return [
     ],
 
     'resize' => [
+        'title' => 'Image Resizer — Resize Photos Online Free | CompresslyPro', 'meta' => 'Resize images by percent, max size or exact pixels with a live preview. Crop to fill or pad to fit. Free and private in your browser.',
         'route' => 'tool.resize', 'path' => '/resize', 'name' => 'Image Resizer',
         'app' => 'CompresslyPro Image Resizer', 'category' => 'MultimediaApplication',
         'question' => 'How do I resize an image to exact dimensions online?',
@@ -146,6 +152,7 @@ return [
     ],
 
     'batch' => [
+        'title' => 'Bulk Image Compressor — Batch Compress to ZIP | CompresslyPro', 'meta' => 'Compress up to 100 images at once and download a ZIP. One quality and format for the whole batch. Free, and nothing is uploaded.',
         'route' => 'tool.batch', 'path' => '/batch-compress', 'name' => 'Batch Image Compressor',
         'app' => 'CompresslyPro Batch Image Compressor', 'category' => 'MultimediaApplication',
         'question' => 'How do I compress many images at once?',
@@ -167,6 +174,7 @@ return [
     ],
 
     'watermark' => [
+        'title' => 'Add Watermark to Photos Online Free | CompresslyPro', 'meta' => 'Add a text or logo watermark to photos with live preview, tiling and batch support. Free, no signup, processed in your browser.',
         'route' => 'tool.watermark', 'path' => '/watermark', 'name' => 'Watermark Tool',
         'app' => 'CompresslyPro Watermark Tool', 'category' => 'MultimediaApplication',
         'question' => 'How do I add a watermark to a photo online?',
@@ -188,6 +196,7 @@ return [
     ],
 
     'url' => [
+        'title' => 'Compress Image from URL — Free Online | CompresslyPro', 'meta' => 'Paste an image link and compress it in your browser. Works with sites that allow cross-origin downloads. Free, no signup.',
         'route' => 'tool.url', 'path' => '/compress-from-url', 'name' => 'Compress Image from URL',
         'app' => 'CompresslyPro Compress Image from URL', 'category' => 'MultimediaApplication',
         'question' => 'How do I compress an image from a link?',
@@ -208,6 +217,7 @@ return [
     ],
 
     'img2pdf' => [
+        'title' => 'Image to PDF Converter — JPG, PNG to PDF | CompresslyPro', 'meta' => 'Combine JPG, PNG and WebP images into one PDF. Reorder, rotate, choose A4 or Letter. Free and built in your browser.',
         'route' => 'tool.img2pdf', 'path' => '/image-to-pdf', 'name' => 'Image to PDF Converter',
         'app' => 'CompresslyPro Image to PDF Converter', 'category' => 'UtilitiesApplication',
         'question' => 'How do I convert images to a PDF?',
@@ -230,6 +240,7 @@ return [
     ],
 
     'pdf2img' => [
+        'title' => 'PDF to Image Converter — PDF to JPG, PNG | CompresslyPro', 'meta' => 'Convert PDF pages to JPG, PNG or WebP at up to 300 DPI. Pick pages and download a ZIP. Free, and your PDF is never uploaded.',
         'route' => 'tool.pdf2img', 'path' => '/pdf-to-image', 'name' => 'PDF to Image Converter',
         'app' => 'CompresslyPro PDF to Image Converter', 'category' => 'UtilitiesApplication',
         'question' => 'How do I convert a PDF to JPG or PNG?',
