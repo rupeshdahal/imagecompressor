@@ -18,8 +18,7 @@ return Application::configure(basePath: dirname(__DIR__))
 
         // Register named middleware aliases
         $middleware->alias([
-            'admin.auth'   => \App\Http\Middleware\AdminAuth::class,
-            'memory.guard' => \App\Http\Middleware\MemoryGuard::class,
+            'admin.auth' => \App\Http\Middleware\AdminAuth::class,
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
