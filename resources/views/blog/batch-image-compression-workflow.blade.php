@@ -80,12 +80,12 @@
                 <li><strong>Marketing assets:</strong> Social media, email newsletters, presentations — each requires images in specific sizes and quality levels.</li>
             </ul>
             <p>
-                Batch processing solves three problems: it saves time (process 20 images in the time it takes to do one), it ensures consistency (every image gets the same quality settings), and it reduces human error (no forgetting to compress an image).
+                Batch processing solves three problems: it saves time (process a whole folder in the time it takes to do one), it ensures consistency (every image gets the same quality settings), and it reduces human error (no forgetting to compress an image).
             </p>
 
             <h2>Setting Up Your Workflow with CompresslyPro</h2>
             <p>
-                Our <a href="/#batch">Batch Compressor</a> processes up to 20 images simultaneously, right in your browser. Here's how to use it effectively:
+                Our <a href="/batch-compress">Batch Compressor</a> processes up to 100 images in parallel, right in your browser. Here's how to use it effectively:
             </p>
 
             <h3>Step 1: Organise Your Source Images</h3>
@@ -148,15 +148,15 @@
 
             <h3>Step 3: Batch Compress</h3>
             <ol>
-                <li>Navigate to the <a href="/#batch">Batch Compressor</a>.</li>
-                <li>Drag and drop up to 20 images (or click to browse and select files).</li>
+                <li>Navigate to the <a href="/batch-compress">Batch Compressor</a>.</li>
+                <li>Drag and drop up to 100 images (or click to browse and select files).</li>
                 <li>Adjust the quality slider to your chosen setting for this batch.</li>
                 <li>Click "Compress All" to process all images simultaneously.</li>
                 <li>Review the before/after file sizes shown for each image.</li>
                 <li>Download individual images or all images as a ZIP file.</li>
             </ol>
             <p>
-                <strong>Processing happens entirely in your browser</strong> — your images are never uploaded to our servers. This means there are no file size limits, no bandwidth concerns, and complete privacy.
+                <strong>Processing happens entirely in your browser</strong> — your images are never uploaded to our servers. This means there is no upload wait, no bandwidth cost, and complete privacy. Each file can be up to 100 MB, depending on your device's memory.
             </p>
 
             <h3>Step 4: Verify Quality</h3>
@@ -176,7 +176,7 @@
 
             <h3>Combine Resizing and Compression</h3>
             <p>
-                For the biggest file size savings, resize images before compressing them. Use our <a href="/#resize">Image Resizer</a> first:
+                For the biggest file size savings, resize images before compressing them. Use our <a href="/resize">Image Resizer</a> first:
             </p>
             <ol>
                 <li>Resize all images to their maximum display width (2× for Retina)</li>
@@ -188,7 +188,7 @@
 
             <h3>Convert Formats in Batch</h3>
             <p>
-                If your source images are PNG and you need WebP for the web, use our <a href="/#convert">Image Converter</a> to batch convert formats before or instead of compressing. Converting PNG to WebP alone typically provides a 60–70% file size reduction without any quality loss.
+                If your source images are PNG and you need WebP for the web, use our <a href="/convert">Image Converter</a> to batch convert formats before or instead of compressing. Converting PNG to WebP alone typically provides a 60–70% file size reduction without any quality loss.
             </p>
 
             <h3>Maintain a Naming Convention</h3>
@@ -217,7 +217,7 @@
 
             <h2>Start Batch Compressing Now</h2>
             <p>
-                Ready to streamline your image workflow? Head to our <a href="/#batch">Batch Compressor</a> and drop in your images. Process up to 20 at a time, completely free, with no registration required. All processing happens in your browser — your images stay private.
+                Ready to streamline your image workflow? Head to our <a href="/batch-compress">Batch Compressor</a> and drop in your images. Process up to 100 at a time, completely free, with no registration required. All processing happens in your browser — your images stay private.
             </p>
         </div>
     </div>
