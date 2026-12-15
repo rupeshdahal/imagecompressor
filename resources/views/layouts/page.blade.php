@@ -46,6 +46,8 @@
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
     <meta name="author" content="{{ $siteName }}">
     <link rel="canonical" href="{{ $canonicalUrl }}">
+    <link rel="sitemap" type="application/xml" href="{{ url('/sitemap.xml') }}">
+    <link rel="alternate" type="text/plain" href="{{ url('/llms.txt') }}" title="LLM-readable site guide">
 
     {{-- Resource Hints (LCP performance) --}}
     @php($logoUrl = settings('logo_url'))
