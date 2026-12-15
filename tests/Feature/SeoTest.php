@@ -178,4 +178,37 @@ class SeoTest extends TestCase
         $this->assertStringContainsString('Compressly Pro', $this->get('/about')->getContent());
         $this->assertStringContainsString('"alternateName"', $this->get('/compress')->getContent());
     }
+
+    public function test_no_stale_static_sitemap_file_shadows_the_dynamic_one(): void
+    {
+        $this->assertFileDoesNotExist(public_path('sitemap.xml'));
+    }
+
+    public function test_every_sitemap_url_resolves_and_lastmod_is_real(): void
+    {
+        $xml = $this->get('/sitemap.xml')->assertOk()->getContent();
+        $this->assertNotFalse(simplexml_load_string($xml), 'sitemap is not valid XML');
+        preg_match_all('#<loc>(.*?)</loc>#', $xml, $m);
+        $this->assertGreaterThan(25, count($m[1]));
+        foreach ($m[1] as $loc) {
+            $this->get(parse_url(html_entity_decode($loc), PHP_URL_PATH))->assertOk();
+        }
+        preg_match_all('#<lastmod>(.*?)</lastmod>#', $xml, $d);
+        foreach ($d[1] as $date) {
+            $this->assertMatchesRegularExpression('/^\d{4}-\d{2}-\d{2}$/', $date);
+        }
+        $this->assertStringContainsString('compress-from-url</loc>', $xml);
+        $this->assertStringContainsString('/blog/compress-image-to-100kb</loc>', $xml);
+    }
+
+    public function test_html_sitemap_lists_every_tool_and_guide(): void
+    {
+        $html = $this->get('/sitemap')->assertOk()->getContent();
+        foreach (config('seo_tools') as $t) {
+            $this->assertStringContainsString('href="' . url($t['path']) . '"', $html);
+        }
+        foreach (\App\Http\Controllers\BlogController::guideIndex() as $slug => $title) {
+            $this->assertStringContainsString('/blog/' . $slug, $html);
+        }
+    }
 }
