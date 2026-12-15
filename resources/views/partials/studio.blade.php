@@ -12,8 +12,9 @@
     .cp-range::-moz-range-thumb { width: 18px; height: 18px; border-radius: 50%; background: #fff; border: 3px solid #6366f1; }
     .cp-checker { background-color: #f3f4f6; background-image: conic-gradient(#e5e7eb 25%, transparent 0 50%, #e5e7eb 0 75%, transparent 0); background-size: 18px 18px; }
 </style>
+@include('partials.tool-touch')
 
-<div x-data="studio({{ Illuminate\Support\Js::from($studioCfg) }})" x-init="initStudio()"
+<div class="cp-tool" x-data="studio({{ Illuminate\Support\Js::from($studioCfg) }})" x-init="initStudio()"
      x-on:dragover.window.prevent="if (isActive()) dragging = true"
      x-on:dragleave.window.prevent="if (!$event.relatedTarget) dragging = false"
      x-on:drop.window.prevent="if (isActive()) onDrop($event); dragging = false"
@@ -51,10 +52,10 @@
     <p x-show="notice" x-text="notice" class="mt-2 text-xs text-amber-700 bg-amber-50 border border-amber-200 rounded-xl px-3 py-2" role="status"></p>
 
     {{-- Live preview --}}
-    <div x-show="selected" x-cloak class="mt-4 bg-white rounded-2xl border border-gray-200/70 shadow-sm overflow-hidden">
-        <div class="relative cp-checker flex items-center justify-center min-h-[220px] max-h-[460px] overflow-hidden select-none">
+    <div x-show="selected" x-cloak class="mt-4 bg-white rounded-2xl border border-gray-200/70 shadow-sm overflow-hidden max-sm:sticky max-sm:top-[60px] z-20">
+        <div class="relative cp-checker flex items-center justify-center min-h-[140px] sm:min-h-[220px] max-h-[27vh] sm:max-h-[460px] overflow-hidden select-none">
             <img :src="preview.showOriginal ? preview.origUrl : preview.url" x-show="preview.url || preview.showOriginal" alt="Live preview"
-                 class="max-w-full max-h-[460px] object-contain transition-opacity duration-150" :class="preview.busy && 'opacity-70'" draggable="false">
+                 class="max-w-full max-h-[27vh] sm:max-h-[460px] object-contain transition-opacity duration-150" :class="preview.busy && 'opacity-70'" draggable="false">
             <div x-show="!preview.url && !preview.showOriginal" class="text-sm text-gray-400 py-16">Rendering preview…</div>
             <div x-show="preview.busy" class="absolute top-3 right-3 bg-white/90 rounded-full px-2.5 py-1 text-[11px] font-semibold text-brand-700 flex items-center gap-1.5 shadow">
                 <svg class="w-3.5 h-3.5 animate-spin" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="3" opacity=".25"/><path d="M22 12a10 10 0 00-10-10" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>
@@ -63,12 +64,12 @@
             <span class="absolute left-3 top-3 text-[11px] font-bold rounded-full px-2.5 py-1 text-white" :class="preview.showOriginal ? 'bg-black/60' : 'bg-brand-600/90'" x-text="preview.showOriginal ? 'Original' : 'Live preview'"></span>
         </div>
         <div class="flex items-center justify-between gap-2 px-3 py-2.5 border-t border-gray-100 text-xs">
-            <div class="min-w-0 text-gray-500 truncate">
+            <div class="min-w-0 flex-1 text-gray-500 max-sm:hidden sm:truncate">
                 <span class="font-semibold text-gray-700" x-text="selected && selected.name"></span>
                 <span x-show="selected && selected.origW"> · <span x-text="selected?.origW + '×' + selected?.origH"></span> → <strong class="text-gray-800" x-text="preview.w + '×' + preview.h"></strong></span>
                 <span x-show="selected && selected.status === 'done'"> · <span x-text="fmt(selected?.origSize)"></span> → <strong class="text-gray-800" x-text="fmt(selected?.outSize)"></strong></span>
             </div>
-            <div class="flex gap-1.5 flex-shrink-0">
+            <div class="flex gap-1.5 flex-shrink-0 max-sm:w-full max-sm:[&>button]:flex-1">
                 <button type="button" x-on:pointerdown="toggleOriginal(true)" x-on:pointerup="toggleOriginal(false)" x-on:pointerleave="toggleOriginal(false)"
                         class="px-2.5 py-1.5 rounded-lg bg-gray-100 hover:bg-gray-200 font-semibold text-gray-700 touch-none">Hold: original</button>
                 <button type="button" x-on:click="selected && selected.status === 'done' && openCompare(selected)" :disabled="!selected || selected.status !== 'done'"
@@ -80,14 +81,14 @@
     {{-- Advanced controls --}}
     <div class="mt-4 bg-white rounded-2xl border border-gray-200/70 shadow-sm overflow-hidden">
         <div class="flex items-center border-b border-gray-100">
-            <div class="flex overflow-x-auto flex-1" role="tablist">
+            <div class="flex overflow-x-auto flex-1 cp-tabs" role="tablist">
                 <template x-for="t in [['export','Export'],['resize','Resize'],['crop','Crop & rotate'],['adjust','Adjust'],['watermark','Watermark']]" :key="t[0]">
-                    <button type="button" role="tab" :aria-selected="tab === t[0]" x-on:click="tab = t[0]"
+                    <button type="button" role="tab" :aria-selected="tab === t[0]" x-on:click="tab = t[0]; $el.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' })"
                             :class="tab === t[0] ? 'text-brand-700 border-brand-600' : 'text-gray-500 border-transparent hover:text-gray-700'"
                             class="px-3.5 py-3 text-xs sm:text-sm font-bold border-b-2 whitespace-nowrap transition-colors" x-text="t[1]"></button>
                 </template>
             </div>
-            <button type="button" x-show="editCount > 0" x-on:click="resetAll()" class="mx-2 text-[11px] font-semibold text-gray-400 hover:text-red-500 whitespace-nowrap">Reset edits (<span x-text="editCount"></span>)</button>
+            <button type="button" x-show="editCount > 0" x-on:click="resetAll()" class="mx-2 px-2 text-[11px] font-semibold text-gray-500 hover:text-red-500 whitespace-nowrap">Reset edits (<span x-text="editCount"></span>)</button>
         </div>
 
         <div class="p-4 sm:p-5">
