@@ -1,12 +1,12 @@
 @extends('layouts.page')
 
-@section('title', 'Image Compressor — Compress Image Online Free, Reduce JPG PNG WebP Size | CompresslyPro')
-@section('description', 'Free image compressor online. Compress JPG, PNG, WebP and GIF files up to 90% smaller — reduce image size without losing quality. No signup, no watermarks, instant download.')
+@section('title', config('seo_tools.compress.title'))
+@section('description', config('seo_tools.compress.meta'))
 @section('keywords', 'image compressor, compress image online free, reduce image size, compress jpg online, compress png online, compress webp, reduce photo size, compress image without losing quality, image size reducer, online image optimizer, compress image to 100kb, compress image to 200kb, compress image for website, compress image for email, image file size reducer, photo compressor online')
 @section('canonical', route('tool.compress'))
 @section('og_type', 'website')
-@section('og_title', 'Image Compressor — Compress JPG PNG WebP Online Free, No Signup')
-@section('og_description', 'Compress JPG, PNG, WebP images up to 90% smaller online for free. Reduce image size without losing quality. Adjustable quality slider + before/after comparison.')
+@section('og_title', config('seo_tools.compress.title'))
+@section('og_description', config('seo_tools.compress.meta'))
 
 @section('breadcrumb')
     <li class="flex items-center gap-1.5">
