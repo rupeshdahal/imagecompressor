@@ -5,7 +5,8 @@
     .cp-range::-moz-range-thumb { width: 18px; height: 18px; border-radius: 50%; background: #fff; border: 3px solid #ef4444; }
     .cp-checker { background-color: #f3f4f6; background-image: conic-gradient(#e5e7eb 25%, transparent 0 50%, #e5e7eb 0 75%, transparent 0); background-size: 18px 18px; }
 </style>
-<div x-data="pdfToImg()" x-on:dragover.prevent="dragging = true" x-on:dragleave.prevent="dragging = false" x-on:drop.prevent="onDrop($event)">
+@include('partials.tool-touch')
+<div class="cp-tool" x-data="pdfToImg()" x-on:dragover.prevent="dragging = true" x-on:dragleave.prevent="dragging = false" x-on:drop.prevent="onDrop($event)">
 
     <div class="flex items-center justify-center gap-2 text-xs text-gray-500 mb-3">
         <svg class="w-4 h-4 text-accent-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z"/></svg>
@@ -34,7 +35,7 @@
             </div>
             <div class="flex items-center justify-between px-3 py-2.5 border-t border-gray-100 text-xs text-gray-500 gap-2">
                 <span class="truncate"><span class="font-semibold text-gray-700" x-text="name"></span> · <span x-text="previewDims"></span> · ≈ <strong class="text-gray-800" x-text="fmt(previewSize)"></strong> per page</span>
-                <button type="button" x-on:click="reset()" class="font-semibold text-gray-400 hover:text-red-500 flex-shrink-0">Change PDF</button>
+                <button type="button" x-on:click="reset()" class="px-2 font-semibold text-gray-500 hover:text-red-500 flex-shrink-0">Change PDF</button>
             </div>
         </div>
 
@@ -62,7 +63,7 @@
         <div class="bg-white rounded-2xl border border-gray-200/70 shadow-sm p-4">
             <div class="flex items-center justify-between mb-3">
                 <span class="text-xs font-bold uppercase tracking-wide text-gray-500">Pages <span class="text-gray-400 normal-case font-semibold" x-text="'(' + selectedCount + ' selected)'"></span></span>
-                <span class="text-xs font-semibold"><button type="button" x-on:click="selectAll(true)" class="text-red-600 hover:underline">All</button> · <button type="button" x-on:click="selectAll(false)" class="text-gray-500 hover:underline">None</button></span>
+                <span class="text-xs font-semibold"><button type="button" x-on:click="selectAll(true)" class="px-3 text-red-600 hover:underline">All</button> · <button type="button" x-on:click="selectAll(false)" class="px-3 text-gray-500 hover:underline">None</button></span>
             </div>
             <div class="grid grid-cols-3 sm:grid-cols-5 gap-2.5 max-h-72 overflow-y-auto pr-1">
                 <template x-for="p in pages" :key="p.n">
