@@ -27,8 +27,8 @@
         </p>
     </div>
 
-    <div id="tool" class="max-w-xl mx-auto mb-14 scroll-mt-24">
-        @include('partials.tools.url-compress')
+    <div id="tool" class="max-w-2xl mx-auto mb-14 scroll-mt-24">
+        @include('partials.studio', ['tab'=>'export','url'=>true])
     </div>
 
     <div class="grid sm:grid-cols-3 gap-4 text-center">
@@ -37,5 +37,5 @@
         <a href="{{ route('tool.watermark') }}" class="bg-white rounded-2xl border border-gray-200/60 p-5 hover:shadow-lg transition-shadow font-semibold text-sm">🖊️ Add Watermark</a>
     </div>
 </div>
-@include('partials.tools-runtime')
+@include('partials.studio-runtime')
 @endsection
