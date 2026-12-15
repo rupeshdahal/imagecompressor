@@ -17,108 +17,7 @@
 @endsection
 
 @section('head')
-@verbatim
-<script type="application/ld+json">
-{
-    "@context": "https://schema.org",
-    "@graph": [
-        {
-            "@type": "SoftwareApplication",
-            "name": "CompresslyPro Image to PDF Converter",
-            "description": "Convert JPG, PNG, and WebP images to PDF documents online for free.",
-            "image": "https://compresslypro.com/og-image.png",
-            "url": "https://compresslypro.com/image-to-pdf",
-            "applicationCategory": "MultimediaApplication",
-            "operatingSystem": "All",
-            "isAccessibleForFree": true,
-            "offers": {
-                "@type": "Offer",
-                "price": "0",
-                "priceCurrency": "USD",
-                "availability": "https://schema.org/InStock",
-                "priceValidUntil": "2030-12-31"
-            },
-            "aggregateRating": {
-                "@type": "AggregateRating",
-                "ratingValue": "4.8",
-                "reviewCount": "1,102",
-                "bestRating": "5",
-                "worstRating": "1"
-            }
-        },
-        {
-            "@type": "HowTo",
-            "name": "How to Convert Images to PDF Online",
-            "description": "Convert JPG, PNG, WebP images into a PDF document in four easy steps.",
-            "totalTime": "PT2M",
-            "tool": { "@type": "HowToTool", "name": "CompresslyPro Image to PDF Converter" },
-            "step": [
-                {
-                    "@type": "HowToStep",
-                    "position": 1,
-                    "name": "Upload images",
-                    "text": "Drag and drop or select one or more JPG, PNG, or WebP files."
-                },
-                {
-                    "@type": "HowToStep",
-                    "position": 2,
-                    "name": "Arrange image order",
-                    "text": "Reorder images as needed. They will appear in the PDF in the order shown."
-                },
-                {
-                    "@type": "HowToStep",
-                    "position": 3,
-                    "name": "Choose page settings",
-                    "text": "Select page size (A4, Letter, A3, Legal), orientation (Portrait or Landscape), and margin."
-                },
-                {
-                    "@type": "HowToStep",
-                    "position": 4,
-                    "name": "Convert and download",
-                    "text": "Click Convert to PDF and download your merged PDF document."
-                }
-            ]
-        },
-        {
-            "@type": "FAQPage",
-            "mainEntity": [
-                {
-                    "@type": "Question",
-                    "name": "How many images can I convert to PDF at once?",
-                    "acceptedAnswer": {
-                        "@type": "Answer",
-                        "text": "You can upload multiple images at once. All images are embedded into the PDF in the order you specify."
-                    }
-                },
-                {
-                    "@type": "Question",
-                    "name": "Will the image quality be reduced when converting to PDF?",
-                    "acceptedAnswer": {
-                        "@type": "Answer",
-                        "text": "No. Images are embedded into the PDF at their original quality. The tool does not re-compress your images."
-                    }
-                },
-                {
-                    "@type": "Question",
-                    "name": "Is the Image to PDF converter free to use?",
-                    "acceptedAnswer": {
-                        "@type": "Answer",
-                        "text": "Yes, completely free with no signup, no usage limits, and no watermarks on your PDFs."
-                    }
-                }
-            ]
-        },
-        {
-            "@type": "BreadcrumbList",
-            "itemListElement": [
-                { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://compresslypro.com" },
-                { "@type": "ListItem", "position": 2, "name": "Image to PDF", "item": "https://compresslypro.com/image-to-pdf" }
-            ]
-        }
-    ]
-}
-</script>
-@endverbatim
+@include('partials.seo.tool-schema', ['tool' => 'img2pdf'])
 @endsection
 
 @section('content')
@@ -136,19 +35,15 @@
         </p>
     </div>
 
+    @include('partials.seo.tool-answer', ['tool' => 'img2pdf'])
+
     <div id="tool" class="max-w-2xl mx-auto mb-14 scroll-mt-24">
         @include('partials.img2pdf')
     </div>
 
     <div class="bg-white rounded-2xl border border-gray-200/60 shadow-sm p-8 sm:p-10 mb-10">
         <div class="prose max-w-none">
-            <h2>How to Convert Images to PDF</h2>
-            <ol>
-                <li><strong>Upload images.</strong> Drag and drop or select one or more JPG, PNG, or WebP files.</li>
-                <li><strong>Arrange order.</strong> Reorder images as needed — they will appear in the PDF in the order shown.</li>
-                <li><strong>Choose page settings.</strong> Select page size (A4, Letter, A3, Legal), orientation (Portrait or Landscape), and margin.</li>
-                <li><strong>Convert &amp; download.</strong> Click "Convert to PDF" and download your merged PDF document.</li>
-            </ol>
+            @include('partials.seo.tool-steps', ['tool' => 'img2pdf'])
 
             <h2>Supported Image Formats</h2>
             <table>
@@ -180,18 +75,7 @@
                 <li><strong>Print preparation.</strong> Arrange images on standard paper sizes for consistent printing.</li>
             </ul>
 
-            <h2>Frequently Asked Questions</h2>
-            <h3>How many images can I convert at once?</h3>
-            <p>You can upload multiple images at once. All images are processed locally in your browser, so there's no server upload limit.</p>
-
-            <h3>Will the image quality be reduced?</h3>
-            <p>No. Images are embedded into the PDF at their original quality. The tool doesn't re-compress your images.</p>
-
-            <h3>Can I choose the page orientation?</h3>
-            <p>Yes. You can choose Portrait (tall) or Landscape (wide) orientation. Choose the orientation that best matches your image aspect ratios.</p>
-
-            <h3>Is this tool free to use?</h3>
-            <p>Yes, completely free with no signup, no usage limits, and no watermarks on your PDFs.</p>
+            @include('partials.seo.tool-faq', ['tool' => 'img2pdf'])
         </div>
     </div>
 
