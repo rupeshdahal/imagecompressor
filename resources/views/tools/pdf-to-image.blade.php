@@ -17,116 +17,7 @@
 @endsection
 
 @section('head')
-@verbatim
-<script type="application/ld+json">
-{
-    "@context": "https://schema.org",
-    "@graph": [
-        {
-            "@type": "SoftwareApplication",
-            "name": "CompresslyPro PDF to Image Converter",
-            "description": "Convert PDF pages to JPG, PNG, or WebP images online for free.",
-            "image": "https://compresslypro.com/og-image.png",
-            "url": "https://compresslypro.com/pdf-to-image",
-            "applicationCategory": "MultimediaApplication",
-            "operatingSystem": "All",
-            "isAccessibleForFree": true,
-            "offers": {
-                "@type": "Offer",
-                "price": "0",
-                "priceCurrency": "USD",
-                "availability": "https://schema.org/InStock",
-                "priceValidUntil": "2030-12-31"
-            },
-            "aggregateRating": {
-                "@type": "AggregateRating",
-                "ratingValue": "4.7",
-                "reviewCount": "836",
-                "bestRating": "5",
-                "worstRating": "1"
-            }
-        },
-        {
-            "@type": "HowTo",
-            "name": "How to Convert PDF to Images Online",
-            "description": "Extract every PDF page as a high-quality JPG, PNG, or WebP image.",
-            "totalTime": "PT2M",
-            "tool": { "@type": "HowToTool", "name": "CompresslyPro PDF to Image Converter" },
-            "step": [
-                {
-                    "@type": "HowToStep",
-                    "position": 1,
-                    "name": "Upload your PDF",
-                    "text": "Drag and drop or select a PDF file from your device."
-                },
-                {
-                    "@type": "HowToStep",
-                    "position": 2,
-                    "name": "Choose output format",
-                    "text": "Select JPG, PNG, or WebP as the output image format."
-                },
-                {
-                    "@type": "HowToStep",
-                    "position": 3,
-                    "name": "Set quality or DPI",
-                    "text": "Adjust the output quality or resolution to balance file size and image clarity."
-                },
-                {
-                    "@type": "HowToStep",
-                    "position": 4,
-                    "name": "Convert and download",
-                    "text": "Click Convert and download individual page images or all pages at once."
-                }
-            ]
-        },
-        {
-            "@type": "FAQPage",
-            "mainEntity": [
-                {
-                    "@type": "Question",
-                    "name": "Can I convert multi-page PDFs?",
-                    "acceptedAnswer": {
-                        "@type": "Answer",
-                        "text": "Yes. Every page in your PDF will be converted to a separate image file. You can download them all individually."
-                    }
-                },
-                {
-                    "@type": "Question",
-                    "name": "Is there a file size limit for PDF to image conversion?",
-                    "acceptedAnswer": {
-                        "@type": "Answer",
-                        "text": "Since all processing happens in your browser, there is no server-side file size limit. Performance depends on your device capabilities."
-                    }
-                },
-                {
-                    "@type": "Question",
-                    "name": "What about password-protected PDFs?",
-                    "acceptedAnswer": {
-                        "@type": "Answer",
-                        "text": "Password-protected or encrypted PDFs cannot be processed. You will need to remove the password first using a PDF editor."
-                    }
-                },
-                {
-                    "@type": "Question",
-                    "name": "Will my PDF data be uploaded to a server?",
-                    "acceptedAnswer": {
-                        "@type": "Answer",
-                        "text": "No. All processing happens 100% locally in your browser. Your files never leave your device, ensuring complete privacy."
-                    }
-                }
-            ]
-        },
-        {
-            "@type": "BreadcrumbList",
-            "itemListElement": [
-                { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://compresslypro.com" },
-                { "@type": "ListItem", "position": 2, "name": "PDF to Image", "item": "https://compresslypro.com/pdf-to-image" }
-            ]
-        }
-    ]
-}
-</script>
-@endverbatim
+@include('partials.seo.tool-schema', ['tool' => 'pdf2img'])
 @endsection
 
 @section('content')
@@ -144,19 +35,15 @@
         </p>
     </div>
 
+    @include('partials.seo.tool-answer', ['tool' => 'pdf2img'])
+
     <div id="tool" class="max-w-2xl mx-auto mb-14 scroll-mt-24">
         @include('partials.pdf2img')
     </div>
 
     <div class="bg-white rounded-2xl border border-gray-200/60 shadow-sm p-8 sm:p-10 mb-10">
         <div class="prose max-w-none">
-            <h2>How to Convert PDF to Images</h2>
-            <ol>
-                <li><strong>Upload your PDF.</strong> Drag and drop or select a PDF file from your device.</li>
-                <li><strong>Choose output format.</strong> Select JPG, PNG, or WebP as the output image format.</li>
-                <li><strong>Set quality / DPI.</strong> Adjust the output quality or resolution to balance file size and image clarity.</li>
-                <li><strong>Convert and download.</strong> Click "Convert" and download individual page images or all pages at once.</li>
-            </ol>
+            @include('partials.seo.tool-steps', ['tool' => 'pdf2img'])
 
             <h2>Output Format Comparison</h2>
             <table>
@@ -188,18 +75,7 @@
                 </tbody>
             </table>
 
-            <h2>Frequently Asked Questions</h2>
-            <h3>Can I convert multi-page PDFs?</h3>
-            <p>Yes. Every page in your PDF will be converted to a separate image file. You can download them all individually.</p>
-
-            <h3>Is there a file size limit?</h3>
-            <p>Since all processing happens in your browser, there's no server-side file size limit. Performance depends on your device's capabilities — most modern devices handle PDFs up to 50+ pages easily.</p>
-
-            <h3>What about password-protected PDFs?</h3>
-            <p>Password-protected or encrypted PDFs cannot be processed. You'll need to remove the password first using a PDF editor.</p>
-
-            <h3>Will my PDF data be uploaded to a server?</h3>
-            <p>No. All processing happens 100% locally in your browser. Your files never leave your device, ensuring complete privacy.</p>
+            @include('partials.seo.tool-faq', ['tool' => 'pdf2img'])
         </div>
     </div>
 
