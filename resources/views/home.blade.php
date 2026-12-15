@@ -17,8 +17,8 @@
     <link rel="manifest" href="{{ asset('manifest.json') }}">
 
     {{-- SEO Meta --}}
-    <title>Compress Images Online Free — Image Compressor, Converter, Resizer & PDF | CompresslyPro</title>
-    <meta name="description" content="Free online image tools: compress JPG, PNG & WebP up to 90% smaller, convert formats, resize images, add watermarks, batch compress, convert images to PDF and PDF to images. No signup. Privacy-first. Up to 20MB.">
+    <title>Compress, Convert &amp; Resize Images Online Free | CompresslyPro</title>
+    <meta name="description" content="Free image compressor, converter, resizer and PDF tools that run in your browser. Files never upload. Live preview, batch ZIP, no signup.">
     <meta name="keywords" content="compress image online free, image compressor, reduce image size, compress jpg online, compress png online, compress webp online, reduce image file size, image optimizer, image converter online, resize image online free, image to pdf converter free, pdf to image online, add watermark to image free, batch image compressor, compress image for email, compress image for website, compress photo online, reduce photo size, online image tool, free image compressor, image resizer online, compress image without losing quality, jpg to pdf online free, png to jpg converter, webp converter, compress image 50kb, compress image 100kb, compress image to 200kb">
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
     <meta name="author" content="CompresslyPro">
@@ -46,8 +46,8 @@
 
     {{-- Open Graph --}}
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Compress Images Online Free — Image Compressor, Converter & Resizer | CompresslyPro">
-    <meta property="og:description" content="Compress JPG, PNG & WebP up to 90% smaller, convert formats, resize images, batch compress, add watermarks, and convert to/from PDF. Free, no signup required.">
+    <meta property="og:title" content="Compress, Convert &amp; Resize Images Online Free | CompresslyPro">
+    <meta property="og:description" content="Free image compressor, converter, resizer and PDF tools that run in your browser. Files never upload. Live preview, batch ZIP, no signup.">
     <meta property="og:url" content="{{ url('/') }}">
     <meta property="og:site_name" content="CompresslyPro">
     <meta property="og:locale" content="en_US">
@@ -59,8 +59,8 @@
 
     {{-- Twitter Card --}}
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Compress Images Online Free — Image Compressor, Converter & Resizer | CompresslyPro">
-    <meta name="twitter:description" content="Compress JPG, PNG & WebP up to 90% smaller. Convert, resize, watermark, batch compress & PDF tools — all free, no signup.">
+    <meta name="twitter:title" content="Compress, Convert &amp; Resize Images Online Free | CompresslyPro">
+    <meta name="twitter:description" content="Free image compressor, converter, resizer and PDF tools that run in your browser. Files never upload. Live preview, batch ZIP, no signup.">
     <meta name="twitter:image" content="{{ asset('og-image.png') }}">
     <meta name="twitter:image:alt" content="CompresslyPro — Free Online Image Compressor and Converter">
     <meta name="twitter:creator" content="@compresslypro">
