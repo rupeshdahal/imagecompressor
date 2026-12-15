@@ -59,6 +59,33 @@ trait ImageSafetyGuard
                 "Maximum allowed is {$mpLimit} MP. Please resize it before uploading."
             );
         }
+
+        $this->raiseMemoryForPixels($pixels);
+    }
+
+    /**
+     * Chunked-upload "finalize" requests carry almost no body, so MemoryGuard can only
+     * give them its minimum. Once we know the real pixel count, raise the limit to fit
+     * (decoded RGBA ×~3 for decode + working copy + encode buffer) and free leftovers
+     * from earlier images in the same request. Never lowers an existing limit.
+     */
+    protected function raiseMemoryForPixels(int $pixels): void
+    {
+        gc_collect_cycles();
+        $ceilingMb = (int) env('MEMORY_GUARD_MAX_MB', 256);
+        $neededMb  = 48 + (int) ceil(($pixels * 4 * 3) / 1048576);
+        $current   = $this->memoryLimitMb();
+        if ($current !== null && $neededMb > $current) {
+            ini_set('memory_limit', min($neededMb, max($ceilingMb, $current)) . 'M');
+        }
+    }
+
+    private function memoryLimitMb(): ?int
+    {
+        $v = trim((string) ini_get('memory_limit'));
+        if ($v === '' || $v === '-1') return null;           // unlimited
+        $n = (int) $v;
+        return match (strtolower(substr($v, -1))) { 'g' => $n * 1024, 'k' => intdiv($n, 1024), 'm' => $n, default => intdiv($n, 1048576) };
     }
 
     /**
