@@ -86,16 +86,8 @@
     </div>
 
     {{-- CTA Card --}}
-    <div class="bg-white rounded-3xl border-2 border-dashed border-brand-300 p-10 text-center mb-14 hover:border-brand-500 hover:shadow-lg transition-all">
-        <div class="mx-auto w-20 h-20 bg-gradient-to-br from-brand-500 to-brand-700 rounded-3xl flex items-center justify-center mb-5 shadow-xl shadow-brand-500/25">
-            <svg class="w-10 h-10 text-white" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z"/></svg>
-        </div>
-        <h2 class="text-xl font-bold mb-2">Compress WebP Image Now</h2>
-        <p class="text-gray-500 mb-6 max-w-md mx-auto">Upload WebP files up to 20 MB for rapid compression and instant download.</p>
-        <a href="/#compress" class="inline-flex items-center gap-2 bg-gradient-to-r from-brand-600 to-brand-700 text-white font-bold px-8 py-3.5 rounded-2xl shadow-lg shadow-brand-500/25 hover:shadow-xl hover:from-brand-500 hover:to-brand-600 transition-all text-base">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
-            Open WebP Compressor
-        </a>
+    <div id="tool" class="max-w-2xl mx-auto mb-14 scroll-mt-24">
+        @include('partials.studio', ['tab'=>'export','format'=>'webp'])
     </div>
 
     {{-- Content --}}
@@ -118,4 +110,5 @@
     </div>
 
 </div>
+@include('partials.studio-runtime')
 @endsection

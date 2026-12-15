@@ -1,7 +1,7 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\ImageController;
+use App\Http\Controllers\AnalyticsController;
 use App\Http\Controllers\ReportController;
 use App\Http\Controllers\AdminController;
 use App\Http\Controllers\AdminBlogController;
@@ -10,7 +10,6 @@ use App\Http\Controllers\AdminTopicController;
 use App\Http\Controllers\AdminMediaController;
 use App\Http\Controllers\AdminSettingController;
 use App\Http\Controllers\BlogController;
-use App\Http\Controllers\T2Controller;
 use App\Models\Post;
 
 /*
@@ -20,7 +19,7 @@ use App\Models\Post;
 */
 
 // Public routes
-Route::get('/', [ImageController::class, 'index'])->name('home');
+Route::view('/', 'home')->name('home');
 
 // Legacy auth URLs redirected to current admin auth entry.
 Route::redirect('/login', '/authorize', 301);
@@ -41,6 +40,7 @@ Route::get('/compress-gif', fn () => view('tools.compress-gif'))->name('tool.com
 Route::get('/convert', fn () => view('tools.convert'))->name('tool.convert');
 Route::get('/resize', fn () => view('tools.resize'))->name('tool.resize');
 Route::get('/batch-compress', fn () => view('tools.batch-compress'))->name('tool.batch');
+Route::get('/compress-from-url', fn () => view('tools.url-compress'))->name('tool.url');
 Route::get('/watermark', fn () => view('tools.watermark'))->name('tool.watermark');
 Route::get('/image-to-pdf', fn () => view('tools.image-to-pdf'))->name('tool.img2pdf');
 Route::get('/pdf-to-image', fn () => view('tools.pdf-to-image'))->name('tool.pdf2img');
@@ -132,87 +132,10 @@ Route::get('/sitemap.xml', function () use ($blogSlugs) {
 
 Route::get('/blog/{slug}', [BlogController::class, 'show'])->name('blog.show')->where('slug', '[a-z0-9\-]+');
 
-// ── All image-processing routes get the MemoryGuard middleware ──────────────
-Route::middleware('memory.guard')->group(function () {
-
-    Route::post('/api/' . config('api_routes.compress'), [ImageController::class, 'compress'])
-        ->name('image.compress')
-        ->middleware('throttle:30,1');
-
-    Route::post('/api/' . config('api_routes.convert'), [ImageController::class, 'convert'])
-        ->name('image.convert')
-        ->middleware('throttle:30,1');
-
-    Route::post('/api/' . config('api_routes.chunk'), [ImageController::class, 'uploadChunk'])
-        ->name('upload.chunk')
-        ->middleware('throttle:300,1');
-
-    Route::post('/api/' . config('api_routes.finalize'), [ImageController::class, 'finalizeUpload'])
-        ->name('upload.finalize')
-        ->middleware('throttle:60,1');
-
-    // T2 Routes
-    Route::post('/api/' . config('api_routes.batch'), [T2Controller::class, 'compressBatch'])
-        ->name('batch.compress')
-        ->middleware('throttle:30,1');
-
-    Route::post('/api/' . config('api_routes.batch_zip'), [T2Controller::class, 'downloadBatchZip'])
-        ->name('batch.zip')
-        ->middleware('throttle:30,1');
-
-    Route::post('/api/' . config('api_routes.resize'), [T2Controller::class, 'resize'])
-        ->name('image.resize')
-        ->middleware('throttle:30,1');
-
-    Route::post('/api/' . config('api_routes.img_to_pdf'), [T2Controller::class, 'imageToPdf'])
-        ->name('image.to.pdf')
-        ->middleware('throttle:30,1');
-
-    Route::post('/api/' . config('api_routes.pdf_to_img'), [T2Controller::class, 'pdfToImage'])
-        ->name('pdf.to.image')
-        ->middleware('throttle:30,1');
-
-    Route::post('/api/' . config('api_routes.watermark'), [T2Controller::class, 'watermark'])
-        ->name('image.watermark')
-        ->middleware('throttle:30,1');
-
-    Route::post('/api/' . config('api_routes.url_press'), [T2Controller::class, 'compressFromUrl'])
-        ->name('url.compress')
-        ->middleware('throttle:30,1');
-
-    // T2 Chunked upload routes
-    Route::post('/api/' . config('api_routes.t2_chunk'), [T2Controller::class, 'uploadChunk'])
-        ->name('t2.chunk')
-        ->middleware('throttle:300,1');
-
-    Route::post('/api/' . config('api_routes.t2_finalize'), [T2Controller::class, 'finalizeChunked'])
-        ->name('t2.finalize')
-        ->middleware('throttle:60,1');
-
-    Route::post('/api/' . config('api_routes.batch_finalize'), [T2Controller::class, 'finalizeBatch'])
-        ->name('batch.finalize')
-        ->middleware('throttle:60,1');
-});
-
-// Download routes
-Route::get('/dl/{filename}', [ImageController::class, 'download'])
-    ->name('image.download');
-
-Route::get('/pdf/{filename}', [T2Controller::class, 'downloadPdf'])
-    ->name('pdf.download');
-
-// Graceful GET fallback for POST-only API routes (prevents MethodNotAllowedHttpException)
-Route::get('/api/' . config('api_routes.batch_zip'), fn () => response()->json([
-    'success' => false,
-    'message' => 'This endpoint only accepts POST requests.',
-], 405))->name('batch.zip.get');
-
-Route::get('/api/{any}', fn () => response()->json([
-    'success' => false,
-    'message' => 'API endpoints only accept POST requests.',
-], 405, ['X-Robots-Tag' => 'noindex, nofollow, noarchive']))
-    ->where('any', '.*')
-    ->name('api.get.fallback');
+// Anonymous usage stats (numbers only — files never leave the browser)
+Route::post('/stats/event', [AnalyticsController::class, 'collect'])
+    ->name('analytics.collect')
+    ->middleware('throttle:60,1');
 
 // Admin authentication routes (using /authorize instead of /login)
 Route::get('/authorize', [AdminController::class, 'showLogin'])->name('admin.login');

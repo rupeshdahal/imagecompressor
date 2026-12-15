@@ -64,12 +64,10 @@ class SeoCheck extends Command
         }
 
         if (! $this->option('public-only')) {
-            $apiSlug = (string) config('api_routes.compress');
             $utilityPaths = [
                 '/authorize',
                 '/login',
                 '/admin/login',
-                '/api/' . $apiSlug,
                 '/dl/does-not-exist.jpg',
                 '/pdf/does-not-exist.pdf',
                 '/this-page-should-404',

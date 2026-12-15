@@ -140,16 +140,8 @@
     </div>
 
     {{-- CTA Card --}}
-    <div class="bg-white/80 backdrop-blur-xl rounded-3xl border-2 border-dashed border-indigo-200 p-8 sm:p-12 text-center mb-14 hover:border-brand-500 hover:shadow-2xl hover:shadow-brand-500/10 transition-all duration-300">
-        <div class="mx-auto w-20 h-20 bg-gradient-to-br from-brand-500 via-purple-600 to-indigo-700 rounded-3xl flex items-center justify-center mb-5 shadow-xl shadow-brand-500/30">
-            <svg class="w-10 h-10 text-white" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5"/></svg>
-        </div>
-        <h2 class="text-xl sm:text-2xl font-bold mb-2">Ready to Compress Your Images?</h2>
-        <p class="text-gray-500 mb-6 max-w-md mx-auto">Drag & drop your image, or click the button below. Supports JPG, PNG, WebP, and GIF up to 20 MB.</p>
-        <a href="/#compress" class="inline-flex items-center gap-2.5 bg-gradient-to-r from-brand-600 via-indigo-600 to-purple-600 text-white font-bold px-8 py-4 rounded-2xl shadow-xl shadow-brand-500/30 hover:shadow-2xl hover:shadow-brand-500/40 hover:scale-[1.02] active:scale-[0.98] transition-all text-base">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
-            Open Image Compressor
-        </a>
+    <div id="tool" class="max-w-2xl mx-auto mb-14 scroll-mt-24">
+        @include('partials.studio', ['tab'=>'export'])
     </div>
 
     {{-- SEO Content --}}
@@ -249,4 +241,5 @@
         </div>
     </div>
 </div>
+@include('partials.studio-runtime')
 @endsection
