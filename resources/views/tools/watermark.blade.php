@@ -128,8 +128,8 @@
         </p>
     </div>
 
-    <div id="tool" class="max-w-xl mx-auto mb-14 scroll-mt-24">
-        @include('partials.tools.watermark')
+    <div id="tool" class="max-w-2xl mx-auto mb-14 scroll-mt-24">
+        @include('partials.studio', ['tab'=>'watermark','wm'=>'text'])
     </div>
 
     <div class="bg-white rounded-2xl border border-gray-200/60 shadow-sm p-8 sm:p-10 mb-10">
@@ -199,5 +199,5 @@
         </div>
     </div>
 </div>
-@include('partials.tools-runtime')
+@include('partials.studio-runtime')
 @endsection
