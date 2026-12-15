@@ -8,6 +8,7 @@
             '@type' => 'WebApplication',
             '@id' => $url . '#app',
             'name' => $t['app'],
+            'alternateName' => [str_replace('CompresslyPro', 'Compressly Pro', $t['app'])],
             'url' => $url,
             'description' => $t['answer'],
             'applicationCategory' => $t['category'],
