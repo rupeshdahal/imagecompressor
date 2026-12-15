@@ -41,6 +41,7 @@ Route::get('/compress-gif', fn () => view('tools.compress-gif'))->name('tool.com
 Route::get('/convert', fn () => view('tools.convert'))->name('tool.convert');
 Route::get('/resize', fn () => view('tools.resize'))->name('tool.resize');
 Route::get('/batch-compress', fn () => view('tools.batch-compress'))->name('tool.batch');
+Route::get('/compress-from-url', fn () => view('tools.url-compress'))->name('tool.url');
 Route::get('/watermark', fn () => view('tools.watermark'))->name('tool.watermark');
 Route::get('/image-to-pdf', fn () => view('tools.image-to-pdf'))->name('tool.img2pdf');
 Route::get('/pdf-to-image', fn () => view('tools.pdf-to-image'))->name('tool.pdf2img');
