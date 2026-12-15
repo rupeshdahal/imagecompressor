@@ -1,12 +1,12 @@
 @extends('layouts.page')
 
 @section('title', 'Batch Image Compressor — Compress Multiple Images at Once, Download as ZIP | CompresslyPro')
-@section('description', 'Free batch image compressor. Compress up to 20 JPG, PNG, WebP images simultaneously and download all files as a single ZIP. Bulk image compression online — no signup required.')
+@section('description', 'Free batch image compressor. Compress up to 100 JPG, PNG, WebP images at once in your browser — no upload — and download all files as a single ZIP. Bulk image compression online — no signup required.')
 @section('keywords', 'batch image compressor, compress multiple images at once, bulk image compression, batch compress images, batch image optimizer, compress multiple photos free, bulk photo compressor, batch resize images, compress images bulk download zip, multiple image compressor online')
 @section('canonical', route('tool.batch'))
 @section('og_type', 'website')
-@section('og_title', 'Free Batch Image Compressor — Compress 20 Images at Once')
-@section('og_description', 'Upload up to 20 images, compress them all in parallel, and download a ZIP file. Free, no signup.')
+@section('og_title', 'Free Batch Image Compressor — Compress 100 Images at Once')
+@section('og_description', 'Add up to 100 images, compress them all in parallel in your browser, and download a ZIP file. Free, no signup, no upload.')
 
 @section('breadcrumb')
     <li class="flex items-center gap-1.5">
@@ -17,102 +17,7 @@
 @endsection
 
 @section('head')
-@verbatim
-<script type="application/ld+json">
-{
-    "@context": "https://schema.org",
-    "@graph": [
-        {
-            "@type": "SoftwareApplication",
-            "name": "CompresslyPro Batch Image Compressor",
-            "description": "Compress up to 20 images simultaneously and download all results as a single ZIP file.",
-            "image": "https://compresslypro.com/og-image.png",
-            "url": "https://compresslypro.com/batch-compress",
-            "applicationCategory": "MultimediaApplication",
-            "operatingSystem": "All",
-            "isAccessibleForFree": true,
-            "offers": {
-                "@type": "Offer",
-                "price": "0",
-                "priceCurrency": "USD",
-                "availability": "https://schema.org/InStock",
-                "priceValidUntil": "2030-12-31"
-            },
-            "aggregateRating": {
-                "@type": "AggregateRating",
-                "ratingValue": "4.8",
-                "reviewCount": "987",
-                "bestRating": "5",
-                "worstRating": "1"
-            }
-        },
-        {
-            "@type": "HowTo",
-            "name": "How to Batch Compress Images Online",
-            "description": "Compress up to 20 images simultaneously and download all as a ZIP file.",
-            "totalTime": "PT2M",
-            "tool": { "@type": "HowToTool", "name": "CompresslyPro Batch Compressor" },
-            "step": [
-                {
-                    "@type": "HowToStep",
-                    "position": 1,
-                    "name": "Select multiple images",
-                    "text": "Drag and drop up to 20 JPG, PNG, or WebP files into the batch compressor, or click to browse and select multiple files at once."
-                },
-                {
-                    "@type": "HowToStep",
-                    "position": 2,
-                    "name": "Set compression quality",
-                    "text": "Adjust the quality slider to your preferred level. The same quality setting applies to all images in the batch for consistency."
-                },
-                {
-                    "@type": "HowToStep",
-                    "position": 3,
-                    "name": "Compress and download",
-                    "text": "Click Compress All to process every image simultaneously. Download individual results or get everything as a single ZIP archive."
-                }
-            ]
-        },
-        {
-            "@type": "FAQPage",
-            "mainEntity": [
-                {
-                    "@type": "Question",
-                    "name": "What is the maximum number of images per batch?",
-                    "acceptedAnswer": {
-                        "@type": "Answer",
-                        "text": "You can process up to 20 images per batch. For larger sets, simply run multiple batches."
-                    }
-                },
-                {
-                    "@type": "Question",
-                    "name": "What is the maximum file size per image in batch mode?",
-                    "acceptedAnswer": {
-                        "@type": "Answer",
-                        "text": "Each individual image can be up to 20 MB. Large files use chunked uploading for reliable transfers."
-                    }
-                },
-                {
-                    "@type": "Question",
-                    "name": "Can I set different quality levels for different images in a batch?",
-                    "acceptedAnswer": {
-                        "@type": "Answer",
-                        "text": "The batch compressor applies the same quality to all images. If you need different settings for specific images, use the single Image Compressor for those files."
-                    }
-                }
-            ]
-        },
-        {
-            "@type": "BreadcrumbList",
-            "itemListElement": [
-                { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://compresslypro.com" },
-                { "@type": "ListItem", "position": 2, "name": "Batch Image Compressor", "item": "https://compresslypro.com/batch-compress" }
-            ]
-        }
-    ]
-}
-</script>
-@endverbatim
+@include('partials.seo.tool-schema', ['tool' => 'batch'])
 @endsection
 
 @section('content')
@@ -120,15 +25,17 @@
 
     <div class="text-center mb-10">
         <div class="inline-flex items-center gap-2 bg-blue-50 text-blue-700 text-sm font-semibold px-4 py-1.5 rounded-full mb-4">
-            📦 Up to 20 Images · ZIP Download · Free
+            📦 Up to 100 Images · ZIP Download · Free
         </div>
         <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight mb-4">
             Batch Compress Images <span class="gradient-text">Online Free</span>
         </h1>
         <p class="text-lg text-gray-500 max-w-2xl mx-auto leading-relaxed">
-            Upload <strong class="text-gray-700">up to 20 images at once</strong>, compress them all in parallel, and download everything as a single ZIP file. No signup required.
+            Add <strong class="text-gray-700">up to 100 images at once</strong>, compress them all in parallel in your browser, and download everything as a single ZIP file. No upload, no signup.
         </p>
     </div>
+
+    @include('partials.seo.tool-answer', ['tool' => 'batch'])
 
     <div id="tool" class="max-w-2xl mx-auto mb-14 scroll-mt-24">
         @include('partials.studio', ['tab'=>'export'])
@@ -136,42 +43,29 @@
 
     <div class="bg-white rounded-2xl border border-gray-200/60 shadow-sm p-8 sm:p-10 mb-10">
         <div class="prose max-w-none">
-            <h2>How Batch Compression Works</h2>
-            <ol>
-                <li><strong>Select multiple images.</strong> Drag and drop up to 20 JPG, PNG, or WebP files into the batch compressor, or click to browse and select multiple files at once.</li>
-                <li><strong>Set compression quality.</strong> Adjust the quality slider to your preferred level. The same quality setting applies to all images in the batch for consistency.</li>
-                <li><strong>Compress and download.</strong> Click "Compress All" to process every image simultaneously. Download individual results or get everything as a single ZIP archive.</li>
-            </ol>
+            @include('partials.seo.tool-steps', ['tool' => 'batch'])
 
             <h2>Why Use Batch Compression?</h2>
             <ul>
-                <li><strong>Save time.</strong> Process 20 images in the time it takes to compress one. Ideal for e-commerce product catalogues, blog images, and portfolios.</li>
+                <li><strong>Save time.</strong> Process a whole folder of images in one go. Ideal for e-commerce product catalogues, blog images, and portfolios.</li>
                 <li><strong>Consistent quality.</strong> Every image gets the same compression settings, ensuring a uniform look across your entire image set.</li>
                 <li><strong>ZIP download.</strong> Get all compressed images in a single ZIP file — no need to download them one by one.</li>
-                <li><strong>Parallel processing.</strong> All images are compressed simultaneously on our servers for maximum speed.</li>
+                <li><strong>Parallel processing.</strong> Images are compressed in parallel on your own device, so there is no upload wait and nothing leaves your computer.</li>
             </ul>
 
             <h2>Use Cases</h2>
             <table>
                 <thead><tr><th>Scenario</th><th>Typical Batch Size</th><th>Recommended Quality</th></tr></thead>
                 <tbody>
-                    <tr><td>E-commerce product photos</td><td>10–20 images</td><td>65–75%</td></tr>
+                    <tr><td>E-commerce product photos</td><td>10–100 images</td><td>65–75%</td></tr>
                     <tr><td>Blog post images</td><td>5–15 images</td><td>55–65%</td></tr>
-                    <tr><td>Client photo delivery</td><td>20 images per batch</td><td>70–80%</td></tr>
-                    <tr><td>Website migration</td><td>20 images per batch</td><td>60–70%</td></tr>
+                    <tr><td>Client photo delivery</td><td>up to 100 images per batch</td><td>70–80%</td></tr>
+                    <tr><td>Website migration</td><td>up to 100 images per batch</td><td>60–70%</td></tr>
                     <tr><td>Social media content</td><td>5–10 images</td><td>60–70%</td></tr>
                 </tbody>
             </table>
 
-            <h2>Frequently Asked Questions</h2>
-            <h3>What's the maximum number of images per batch?</h3>
-            <p>You can process up to 20 images per batch. For larger sets, simply run multiple batches.</p>
-
-            <h3>What's the maximum file size per image?</h3>
-            <p>Each individual image can be up to 20 MB. Large files use chunked uploading for reliable transfers.</p>
-
-            <h3>Can I set different quality levels for different images?</h3>
-            <p>The batch compressor applies the same quality to all images. If you need different settings for specific images, use the <a href="{{ route('tool.compress') }}">single Image Compressor</a> for those files.</p>
+            @include('partials.seo.tool-faq', ['tool' => 'batch'])
         </div>
     </div>
 
