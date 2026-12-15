@@ -17,9 +17,9 @@
     <link rel="manifest" href="{{ asset('manifest.json') }}">
 
     {{-- SEO Meta --}}
-    <title>Compress, Convert &amp; Resize Images Online Free | CompresslyPro</title>
-    <meta name="description" content="Free image compressor, converter, resizer and PDF tools that run in your browser. Files never upload. Live preview, batch ZIP, no signup.">
-    <meta name="keywords" content="compress image online free, image compressor, reduce image size, compress jpg online, compress png online, compress webp online, reduce image file size, image optimizer, image converter online, resize image online free, image to pdf converter free, pdf to image online, add watermark to image free, batch image compressor, compress image for email, compress image for website, compress photo online, reduce photo size, online image tool, free image compressor, image resizer online, compress image without losing quality, jpg to pdf online free, png to jpg converter, webp converter, compress image 50kb, compress image 100kb, compress image to 200kb">
+    <title>CompresslyPro — Free Image Compressor, Converter &amp; Resizer</title>
+    <meta name="description" content="CompresslyPro (Compressly Pro) is a free image compressor, converter, resizer and PDF toolkit that runs in your browser. Compress free: no upload, no signup.">
+    <meta name="keywords" content="compresslypro, compressly pro, compressly, compress free, compress image online free, image compressor, reduce image size, compress jpg online, compress png online, compress webp online, reduce image file size, image optimizer, image converter online, resize image online free, image to pdf converter free, pdf to image online, add watermark to image free, batch image compressor, compress image for email, compress image for website, compress photo online, reduce photo size, online image tool, free image compressor, image resizer online, compress image without losing quality, jpg to pdf online free, png to jpg converter, webp converter, compress image 50kb, compress image 100kb, compress image to 200kb">
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
     <meta name="author" content="CompresslyPro">
     <link rel="canonical" href="{{ url('/') }}">
@@ -46,8 +46,8 @@
 
     {{-- Open Graph --}}
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Compress, Convert &amp; Resize Images Online Free | CompresslyPro">
-    <meta property="og:description" content="Free image compressor, converter, resizer and PDF tools that run in your browser. Files never upload. Live preview, batch ZIP, no signup.">
+    <meta property="og:title" content="CompresslyPro — Free Image Compressor, Converter &amp; Resizer">
+    <meta property="og:description" content="CompresslyPro (Compressly Pro) is a free image compressor, converter, resizer and PDF toolkit that runs in your browser. Compress free: no upload, no signup.">
     <meta property="og:url" content="{{ url('/') }}">
     <meta property="og:site_name" content="CompresslyPro">
     <meta property="og:locale" content="en_US">
@@ -59,8 +59,8 @@
 
     {{-- Twitter Card --}}
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Compress, Convert &amp; Resize Images Online Free | CompresslyPro">
-    <meta name="twitter:description" content="Free image compressor, converter, resizer and PDF tools that run in your browser. Files never upload. Live preview, batch ZIP, no signup.">
+    <meta name="twitter:title" content="CompresslyPro — Free Image Compressor, Converter &amp; Resizer">
+    <meta name="twitter:description" content="CompresslyPro (Compressly Pro) is a free image compressor, converter, resizer and PDF toolkit that runs in your browser. Compress free: no upload, no signup.">
     <meta name="twitter:image" content="{{ asset('og-image.png') }}">
     <meta name="twitter:image:alt" content="CompresslyPro — Free Online Image Compressor and Converter">
     <meta name="twitter:creator" content="@compresslypro">
