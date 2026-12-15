@@ -1,12 +1,12 @@
 @extends('layouts.page')
 
-@section('title', 'GIF Compressor — Compress GIF Images & Animations Online Free | CompresslyPro')
-@section('description', 'Free online GIF image compressor. Reduce GIF file sizes up to 80% smaller while maintaining animation flow. No signup, free instant download.')
+@section('title', config('seo_tools.compress_gif.title'))
+@section('description', config('seo_tools.compress_gif.meta'))
 @section('keywords', 'gif compressor, compress gif online, reduce gif size, animated gif compressor, shrink gif file, gif optimizer online free')
 @section('canonical', route('tool.compress.gif'))
 @section('og_type', 'website')
-@section('og_title', 'GIF Compressor — Compress Animated GIF Images Online Free')
-@section('og_description', 'Compress GIF images online free. Reduce heavy GIF animation file sizes without losing animation smoothness.')
+@section('og_title', config('seo_tools.compress_gif.title'))
+@section('og_description', config('seo_tools.compress_gif.meta'))
 
 @section('breadcrumb')
     <li class="flex items-center gap-1.5">
