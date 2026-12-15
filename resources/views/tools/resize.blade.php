@@ -17,94 +17,7 @@
 @endsection
 
 @section('head')
-@verbatim
-<script type="application/ld+json">
-{
-    "@context": "https://schema.org",
-    "@graph": [
-        {
-            "@type": "SoftwareApplication",
-            "name": "CompresslyPro Image Resizer",
-            "description": "Free online image resizer. Resize by exact pixels, percentage, or maximum dimensions.",
-            "image": "https://compresslypro.com/og-image.png",
-            "url": "https://compresslypro.com/resize",
-            "applicationCategory": "MultimediaApplication",
-            "operatingSystem": "All",
-            "isAccessibleForFree": true,
-            "offers": {
-                "@type": "Offer",
-                "price": "0",
-                "priceCurrency": "USD",
-                "availability": "https://schema.org/InStock",
-                "priceValidUntil": "2030-12-31"
-            },
-            "aggregateRating": {
-                "@type": "AggregateRating",
-                "ratingValue": "4.7",
-                "reviewCount": "1,205",
-                "bestRating": "5",
-                "worstRating": "1"
-            }
-        },
-        {
-            "@type": "HowTo",
-            "name": "How to Resize Images Online",
-            "description": "Resize JPG, PNG, and WebP images by exact pixels, percentage, max width, or max height.",
-            "totalTime": "PT1M",
-            "tool": { "@type": "HowToTool", "name": "CompresslyPro Image Resizer" },
-            "step": [
-                {
-                    "@type": "HowToStep",
-                    "position": 1,
-                    "name": "Upload your image",
-                    "text": "Drag and drop or click to select a JPG, PNG, or WebP file up to 20 MB."
-                },
-                {
-                    "@type": "HowToStep",
-                    "position": 2,
-                    "name": "Choose resize method",
-                    "text": "Select from four options: resize by percentage, set a max width, set a max height, or enter exact pixel dimensions."
-                },
-                {
-                    "@type": "HowToStep",
-                    "position": 3,
-                    "name": "Download the resized image",
-                    "text": "Click Resize, then download your new image. The original remains unchanged."
-                }
-            ]
-        },
-        {
-            "@type": "FAQPage",
-            "mainEntity": [
-                {
-                    "@type": "Question",
-                    "name": "Does resizing reduce quality?",
-                    "acceptedAnswer": {
-                        "@type": "Answer",
-                        "text": "Downscaling (making smaller) generally maintains excellent quality. Upscaling (making larger) can introduce blurriness since the tool must generate new pixels. For best results, avoid enlarging images beyond their original dimensions."
-                    }
-                },
-                {
-                    "@type": "Question",
-                    "name": "Is the aspect ratio preserved?",
-                    "acceptedAnswer": {
-                        "@type": "Answer",
-                        "text": "Yes, by default. When you set a max width or max height, the other dimension adjusts proportionally. When using exact dimensions, both values are applied as specified."
-                    }
-                }
-            ]
-        },
-        {
-            "@type": "BreadcrumbList",
-            "itemListElement": [
-                { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://compresslypro.com" },
-                { "@type": "ListItem", "position": 2, "name": "Image Resizer", "item": "https://compresslypro.com/resize" }
-            ]
-        }
-    ]
-}
-</script>
-@endverbatim
+@include('partials.seo.tool-schema', ['tool' => 'resize'])
 @endsection
 
 @section('content')
@@ -122,18 +35,15 @@
         </p>
     </div>
 
+    @include('partials.seo.tool-answer', ['tool' => 'resize'])
+
     <div id="tool" class="max-w-2xl mx-auto mb-14 scroll-mt-24">
         @include('partials.studio', ['tab'=>'resize','resize'=>'box'])
     </div>
 
     <div class="bg-white rounded-2xl border border-gray-200/60 shadow-sm p-8 sm:p-10 mb-10">
         <div class="prose max-w-none">
-            <h2>How to Resize Images Online</h2>
-            <ol>
-                <li><strong>Upload your image.</strong> Drag and drop or click to select a JPG, PNG, or WebP file up to 20 MB.</li>
-                <li><strong>Choose resize method.</strong> Select from four options: resize by percentage, set a max width, set a max height, or enter exact pixel dimensions.</li>
-                <li><strong>Download the resized image.</strong> Click Resize, then download your new image. The original remains unchanged.</li>
-            </ol>
+            @include('partials.seo.tool-steps', ['tool' => 'resize'])
 
             <h2>Resize Methods Explained</h2>
             <table>
@@ -168,12 +78,7 @@
                 <li><strong>Social media compliance.</strong> Each platform has ideal image dimensions. Uploading the right size ensures your images display perfectly.</li>
             </ul>
 
-            <h2>Frequently Asked Questions</h2>
-            <h3>Does resizing reduce quality?</h3>
-            <p>Downscaling (making smaller) generally maintains excellent quality. Upscaling (making larger) can introduce blurriness since the tool must generate new pixels. For best results, avoid enlarging images beyond their original dimensions.</p>
-
-            <h3>Is the aspect ratio preserved?</h3>
-            <p>Yes, by default. When you set a max width or max height, the other dimension adjusts proportionally. When using exact dimensions, both values are applied as specified.</p>
+            @include('partials.seo.tool-faq', ['tool' => 'resize'])
         </div>
     </div>
 
@@ -193,7 +98,7 @@
             <a href="{{ route('tool.batch') }}" class="bg-white rounded-2xl border border-gray-200/60 p-5 hover:shadow-lg transition-shadow group text-center">
                 <div class="text-3xl mb-2">📦</div>
                 <h3 class="font-bold text-sm mb-1 group-hover:text-brand-600 transition-colors">Batch Compressor</h3>
-                <p class="text-xs text-gray-500">Compress up to 20 images at once</p>
+                <p class="text-xs text-gray-500">Compress up to 100 images at once</p>
             </a>
         </div>
     </div>
