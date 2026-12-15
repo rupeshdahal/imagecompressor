@@ -1,12 +1,12 @@
 @extends('layouts.page')
 
-@section('title', 'Image Resizer Online Free — Resize JPG PNG WebP by Pixels or Percentage | CompresslyPro')
-@section('description', 'Free online image resizer. Resize JPG, PNG, WebP images by exact pixels, percentage, or max dimensions. Aspect ratio preserved. No signup, no watermarks — instant results.')
+@section('title', config('seo_tools.resize.title'))
+@section('description', config('seo_tools.resize.meta'))
 @section('keywords', 'image resizer, resize image online free, resize image, resize jpg, resize png, resize photo, resize picture online, reduce image dimensions, change image size, resize image to specific size, resize image pixels, resize image for instagram, resize image for email, image resize tool, photo resizer online, bulk image resize')
 @section('canonical', route('tool.resize'))
 @section('og_type', 'website')
-@section('og_title', 'Image Resizer — Resize JPG PNG WebP Online Free, Exact Pixels or Percentage')
-@section('og_description', 'Resize images online for free. Set exact pixel dimensions, resize by percentage, or define max width/height. Supports JPG, PNG, WebP. No signup required.')
+@section('og_title', config('seo_tools.resize.title'))
+@section('og_description', config('seo_tools.resize.meta'))
 
 @section('breadcrumb')
     <li class="flex items-center gap-1.5">
