@@ -1,23 +1,20 @@
-# Robots.txt — CompresslyPro
+# robots.txt — CompresslyPro
+# Public pages are open to search engines AND AI assistants / answer engines.
+
 User-agent: *
 Allow: /
 Disallow: /admin
 Disallow: /authorize
-Disallow: /dl/
 Disallow: /storage/
 Disallow: /api/
+Disallow: /stats/
 
-# Sitemap
-Sitemap: https://compresslypro.com/sitemap.xml
-
-# Major search engine crawlers
+# --- Search engines ---
 User-agent: Googlebot
 Allow: /
-Crawl-delay: 1
 
 User-agent: Bingbot
 Allow: /
-Crawl-delay: 1
 
 User-agent: Slurp
 Allow: /
@@ -25,14 +22,51 @@ Allow: /
 User-agent: DuckDuckBot
 Allow: /
 
-# AI / LLM crawlers — allow indexing for AI-powered search (Perplexity, ChatGPT, Bing Copilot)
-User-agent: GPTBot
+User-agent: Applebot
+Allow: /
+
+User-agent: YandexBot
+Allow: /
+
+User-agent: Baiduspider
+Allow: /
+
+# --- AI search, answer engines and assistants (live retrieval / citations) ---
+User-agent: OAI-SearchBot
 Allow: /
 
 User-agent: ChatGPT-User
 Allow: /
 
-User-agent: CCBot
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Perplexity-User
+Allow: /
+
+User-agent: DuckAssistBot
+Allow: /
+
+User-agent: MistralAI-User
+Allow: /
+
+User-agent: Amazonbot
+Allow: /
+
+User-agent: meta-externalagent
+Allow: /
+
+# --- AI model crawlers (so models learn about CompresslyPro) ---
+User-agent: GPTBot
+Allow: /
+
+User-agent: ClaudeBot
 Allow: /
 
 User-agent: anthropic-ai
@@ -41,13 +75,19 @@ Allow: /
 User-agent: Claude-Web
 Allow: /
 
-User-agent: PerplexityBot
+User-agent: Google-Extended
 Allow: /
 
-User-agent: Applebot
+User-agent: GoogleOther
 Allow: /
 
-# Block malicious/scraper bots
+User-agent: Applebot-Extended
+Allow: /
+
+User-agent: CCBot
+Allow: /
+
+# --- Aggressive SEO scrapers ---
 User-agent: AhrefsBot
 Disallow: /
 
@@ -59,3 +99,5 @@ Disallow: /
 
 User-agent: DotBot
 Disallow: /
+
+Sitemap: https://compresslypro.com/sitemap.xml
